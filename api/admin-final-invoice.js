@@ -209,6 +209,7 @@ module.exports = async function handler(req, res) {
         deposit_paid:     String(depositPaid),
         remainder:        String(remainder),
         is_final_payment: "true",
+        ...(readyByFormatted ? { ready_by_formatted: readyByFormatted } : {}),
       },
       success_url: `${baseUrl}/success.html?ref=${ref}`,
       cancel_url:  `${baseUrl}/`,
@@ -225,7 +226,7 @@ module.exports = async function handler(req, res) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     await resend.emails.send({
       from:     "KnitFix <hello@knitfix.nl>",
-      reply_to: "hello@knitfix.nl",
+      reply_to: "hello.knitfix@gmail.com",
       to:       meta.customer_email,
       subject:  `KnitFix · je offerte & planning (${ref})`,
       html:     finalQuoteEmail(name, ref, meta.garment_type, totalPrice, depositPaid, remainder, payUrl, readyByFormatted),

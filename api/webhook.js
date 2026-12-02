@@ -20,6 +20,7 @@ async function isRepeatCustomer(stripe, email, currentSessionId) {
     return sessions.some(s =>
       s.id !== currentSessionId &&
       s.payment_status === "paid" &&
+      s.metadata?.is_final_payment !== "true" &&   // a paid balance is not a new booking
       s.metadata?.customer_email === email
     );
   } catch { return false; }
@@ -107,7 +108,7 @@ function ctaButton(text, url) {
 
 // ─── Customer booking confirmation ────────────────────────────────────────────
 
-function customerEmail(meta, address, repeat) {
+function customerEmail(meta, repeat) {
   const firstName = meta.customer_name.split(" ")[0];
   const greeting = repeat
     ? `Welkom terug ${firstName}! Fijn dat je KnitFix weer vertrouwt voor je reparatie.`
@@ -137,12 +138,12 @@ function customerEmail(meta, address, repeat) {
 
     </td></tr></table>
 
-    <!-- send-to section -->
+    <!-- next step: postnl label -->
     <table width="100%" cellpadding="0" cellspacing="0" border="0">
     <tr><td style="padding:0 40px 24px;">
-      ${sectionLabel("sturen naar")}
-      <p style="margin:0;font-family:${F};font-size:14px;color:${INK};line-height:1.7;">${address}<br>
-        <span style="color:${MUTED};font-size:12px;">Nederland</span></p>
+      ${sectionLabel("volgende stap")}
+      <p style="margin:0;font-family:${F};font-size:14px;color:${INK};line-height:1.7;">Binnen 48 uur ontvang je van ons een PostNL-verzendlabel per mail. Verzending heen en terug is inbegrepen.<br>
+        <span style="color:${MUTED};font-size:12px;">Meerdere stukken? Stuur ze samen in één pakket.</span></p>
     </td></tr></table>
 
     <!-- repair details -->
@@ -157,7 +158,7 @@ function customerEmail(meta, address, repeat) {
         ${detailRow("schade", meta.damage_type)}
         ${meta.damage_description ? detailRow("omschrijving", meta.damage_description) : ""}
         ${detailRow("reparatiestijl", meta.repair_preference)}
-        ${detailRow("aanbetaling", "€30 (incl. retourverzending)", true)}
+        ${detailRow("aanbetaling", "€30, verrekend met de eindprijs", true)}
       </table>
     </td></tr></table>
 
@@ -165,7 +166,7 @@ function customerEmail(meta, address, repeat) {
     <table width="100%" cellpadding="0" cellspacing="0" border="0">
     <tr><td style="padding:0 40px;border-top:1px solid ${RULE};">
       <p style="margin:24px 0 10px;font-family:${F};font-size:13px;font-weight:500;color:${INK};">hoe opsturen</p>
-      <p style="margin:0 0 20px;font-family:${F};font-size:13px;color:${SOFT};line-height:1.75;">Verpak het kledingstuk in een plastic zakje, daarna in een doos of stevige envelop. Voeg een briefje toe met je referentiecode. Verstuur via PostNL, DHL of een andere aanbieder — bewaar je bon, de verzendkosten worden vergoed.</p>
+      <p style="margin:0 0 20px;font-family:${F};font-size:13px;color:${SOFT};line-height:1.75;">Verpak je stuk(ken) in een plastic zakje, daarna in een doos of stevige envelop. Voeg een briefje toe met je referentiecode. Zodra het label binnen is, plak je het op het pakket of laat je het printen bij een PostNL-punt. Je hoeft niets te betalen.</p>
     </td></tr></table>
 
     <!-- whatsapp note -->
@@ -181,6 +182,28 @@ function customerEmail(meta, address, repeat) {
       </td></tr></table>
     </td></tr></table>`;
 
+  return shell(inner);
+}
+
+// ─── Balance paid (final quote) ───────────────────────────────────────────────
+
+function balancePaidEmail(name, ref, paid, readyBy, forAdmin = false) {
+  const intro = forAdmin
+    ? `${name} heeft het restbedrag voor ${ref} betaald. Je kunt aan de slag.`
+    : `Hoi ${name}, je betaling is binnen. We gaan nu aan de slag met je stuk(ken).`;
+  const inner = `
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td style="padding:36px 40px 28px;border-bottom:1px solid ${RULE};">
+      <p style="margin:0 0 12px;font-family:${F};font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:${ACCENT_LT};">${forAdmin ? "restbetaling ontvangen" : "betaling ontvangen"}</p>
+      <h1 style="margin:0 0 8px;font-family:${F};font-size:30px;font-weight:300;letter-spacing:0.02em;color:${INK};line-height:1.15;">${ref}</h1>
+      <p style="margin:0;font-family:${F};font-size:13px;color:${MUTED};">€${paid} ontvangen</p>
+    </td></tr></table>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td style="padding:28px 40px 36px;">
+      <p style="margin:0 0 ${readyBy ? "20px" : "0"};font-family:${F};font-size:14px;color:${INK};line-height:1.7;">${intro}</p>
+      ${readyBy ? detailRow("klaar op", readyBy, true) : ""}
+      ${forAdmin ? "" : `<p style="margin:20px 0 0;font-family:${F};font-size:13px;color:${SOFT};line-height:1.7;">Zodra alles klaar is, sturen we het terug met een behandelrapport en een track &amp; trace code.</p>`}
+    </td></tr></table>`;
   return shell(inner);
 }
 
@@ -251,22 +274,46 @@ module.exports = async function handler(req, res) {
   const meta = session.metadata;
   const resend = new Resend(process.env.RESEND_API_KEY);
 
+  /* ── balance payment for an existing order ── */
+  if (meta.is_final_payment === "true") {
+    const baseRef = String(meta.reference_code || "").replace(/-FINAL$/, "");
+    const paid = (session.amount_total / 100).toFixed(2).replace(".", ",");
+    const firstName = String(meta.customer_name || "").split(" ")[0];
+    try {
+      await resend.emails.send({
+        from: "KnitFix <hello@knitfix.nl>",
+        reply_to: "hello.knitfix@gmail.com",
+        to: meta.customer_email,
+        subject: `KnitFix · betaling ontvangen (${baseRef})`,
+        html: balancePaidEmail(firstName, baseRef, paid, meta.ready_by_formatted || ""),
+      });
+    } catch (err) {
+      console.error("Balance confirmation email failed:", err.message);
+    }
+    try {
+      await resend.emails.send({
+        from: "KnitFix Boekingen <hello@knitfix.nl>",
+        reply_to: "hello.knitfix@gmail.com",
+        to: process.env.KNITFIX_NOTIFY_EMAIL || "hello.knitfix@gmail.com",
+        subject: `Restbetaling binnen: ${baseRef} · €${paid} · ${meta.customer_name || ""}`,
+        html: balancePaidEmail(meta.customer_name || "", baseRef, paid, "", true),
+      });
+    } catch (err) {
+      console.error("Balance admin email failed:", err.message);
+    }
+    return res.status(200).json({ received: true, final: true });
+  }
+
   const repeat = await isRepeatCustomer(stripe, meta.customer_email, session.id);
 
-  const knitfixAddress = [
-    process.env.KNITFIX_STREET,
-    process.env.KNITFIX_HOUSE_NUMBER,
-    process.env.KNITFIX_POSTAL,
-    process.env.KNITFIX_CITY || "Amsterdam",
-  ].filter(Boolean).join(" ");
 
   try {
     await resend.emails.send({
       from: "KnitFix <hello@knitfix.nl>",
-      reply_to: "hello@knitfix.nl",
+      reply_to: "hello.knitfix@gmail.com",
       to: meta.customer_email,
       subject: `KnitFix · boeking bevestigd (${meta.reference_code})`,
-      html: customerEmail(meta, knitfixAddress, repeat),
+      html: customerEmail(meta, repeat),
     });
     console.log("Customer email sent, repeat:", repeat);
   } catch (err) {
@@ -276,8 +323,8 @@ module.exports = async function handler(req, res) {
   try {
     await resend.emails.send({
       from: "KnitFix Boekingen <hello@knitfix.nl>",
-      reply_to: "hello@knitfix.nl",
-      to: process.env.KNITFIX_NOTIFY_EMAIL || "hello@knitfix.nl",
+      reply_to: "hello.knitfix@gmail.com",
+      to: process.env.KNITFIX_NOTIFY_EMAIL || "hello.knitfix@gmail.com",
       subject: `${repeat ? "🔁 " : ""}Nieuwe boeking: ${meta.reference_code} · ${meta.garment_type}`,
       html: adminEmail(meta, repeat),
     });

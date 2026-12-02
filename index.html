@@ -3,210 +3,252 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="preload" as="image" href="/knitfix_logo.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-<script src="/consent.js"></script>
-<script defer src="/_vercel/insights/script.js"></script>
+  <script src="/consent.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <script>
     try {
       var l = localStorage.getItem("knitfix-lang");
       if (l === "en" || l === "nl") document.documentElement.lang = l;
     } catch(e) {}
   </script>
-  <title>knitfix – breiwerk reparatie atelier, amsterdam</title>
+  <title>knitfix · breiwerk reparatie atelier, amsterdam</title>
   <meta name="description" content="knitfix is een breiwerk reparatie atelier in amsterdam. motgaatjes, vermoeide boorden, ellebogen, met de hand hersteld. bezorging binnen nederland." />
   <meta name="description" lang="en" content="knitfix is a knitwear repair studio in amsterdam. moth holes, worn cuffs, elbows, repaired by hand. delivery within the netherlands." />
   <link rel="alternate" hreflang="nl" href="https://knitfix.nl/" />
   <link rel="alternate" hreflang="en" href="https://knitfix.nl/" />
   <link rel="alternate" hreflang="x-default" href="https://knitfix.nl/" />
-  <meta property="og:title" content="knitfix – breiwerk reparatie atelier amsterdam" />
+  <meta property="og:title" content="knitfix · breiwerk reparatie atelier amsterdam" />
   <meta property="og:description" content="breiwerk reparaties in amsterdam. motgaatjes, vermoeide boorden en meer. bezorging door heel nederland." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://knitfix.nl/" />
+  <meta property="og:image" content="https://knitfix.nl/images/cable-knit-1100.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f7f2ed; --ink: #1f1811; --soft: #7a5e50; --muted: #b0998a;
-      --line: #ede9e3; --accent: #b85c38; --accent-lt: #c8714a; --note: #fdf8f5; --white: #fff; --max: 940px;
+      --ink: #1a1714; --linen: #f5f2ee; --parchment: #e8e3db;
+      --terracotta: #b85c38; --clay: #d4795a; --ember: #8a3e22;
+      --stone: #7a7269; --dust: #c9c3b8;
+      --serif: "Fraunces", Georgia, serif;
+      --sans:  "Jost", system-ui, sans-serif;
+      --max: 1080px;
     }
     html { scroll-behavior: smooth; }
-    body { font-family: "Jost", system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.7; letter-spacing: 0.01em; }
+    body { font-family: var(--sans); background: var(--linen); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.65; letter-spacing: 0.005em; }
     a { color: inherit; text-decoration: none; }
-    h1, h2 { font-weight: normal; letter-spacing: 0.04em; }
-    h1 { line-height: 1.2; }
-    .shell { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    em { font-style: italic; }
 
-    header { position: sticky; top: 0; z-index: 200; background: rgba(247,242,237,0.97); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(237,233,227,0.6); }
-    .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-    .header-left { display: flex; align-items: center; gap: 20px; }
-    .header-center { display: flex; justify-content: center; }
+    /* ── header ── */
+    header { position: sticky; top: 0; z-index: 200; background: rgba(245,242,238,0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--parchment); }
+    .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 68px; max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+    .header-left { display: flex; align-items: center; gap: 22px; }
     .header-right { display: flex; align-items: center; justify-content: flex-end; }
-    .logo-link { display: flex; align-items: center; transition: opacity 0.18s; }
-    .logo-link:hover { opacity: 0.75; }
-    .logo-link img { display: block; width: 68px; height: 68px; }
-    .nav-link { font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; color: var(--muted); transition: color 0.18s; white-space: nowrap; }
-    .nav-link:hover { color: var(--accent); }
-    .cta-pill { display: inline-flex; align-items: center; padding: 9px 22px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent) !important; font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; transition: background 0.18s, color 0.18s, transform 0.18s, box-shadow 0.18s; white-space: nowrap; }
-    .cta-pill:hover { background: var(--accent); color: var(--bg) !important; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(184,92,56,0.22); }
-    .lang-toggle { display: inline-flex; align-items: center; gap: 1px; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
-    .lang-button { border: none; background: transparent; padding: 3px 9px; border-radius: 999px; cursor: pointer; text-transform: lowercase; color: var(--muted); font: inherit; font-size: 11px; transition: background 0.18s, color 0.18s; }
-    .lang-button.active { background: var(--accent); color: var(--bg); }
-    @media (max-width: 600px) { .nav-link { display: none; } .lang-toggle { display: none; } .header-inner { height: 60px; padding: 0 16px; } }
+    .wordmark { font-family: var(--serif); font-weight: 400; font-size: 22px; letter-spacing: 0.005em; color: var(--ink); transition: color 0.18s; }
+    .wordmark em { color: var(--terracotta); }
+    .wordmark:hover { color: var(--ember); }
+    .nav-link { font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; color: var(--stone); transition: color 0.18s; white-space: nowrap; }
+    .nav-link:hover { color: var(--terracotta); }
+    .cta-pill { display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--terracotta); color: var(--terracotta) !important; font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; transition: background 0.18s, color 0.18s, transform 0.18s, box-shadow 0.18s; white-space: nowrap; }
+    .cta-pill:hover { background: var(--terracotta); color: var(--linen) !important; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(184,92,56,0.22); }
+    .lang-toggle { display: inline-flex; align-items: center; gap: 1px; padding: 3px; border-radius: 999px; border: 1px solid var(--parchment); }
+    .lang-button { border: none; background: transparent; padding: 3px 9px; border-radius: 999px; cursor: pointer; text-transform: lowercase; color: var(--stone); font: inherit; font-size: 11px; transition: background 0.18s, color 0.18s; }
+    .lang-button.active { background: var(--terracotta); color: var(--linen); }
+    @media (max-width: 640px) { .nav-link, .lang-toggle { display: none; } .header-inner { height: 60px; padding: 0 18px; } .wordmark { font-size: 20px; } }
 
-    main { flex: 1; }
-    section { padding: 88px 28px 72px; border-bottom: 1px solid var(--line); background: var(--bg); }
-    section:last-of-type { border-bottom: none; }
-    .section-inner { max-width: var(--max); margin: 0 auto; }
-    .section-eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--accent-lt); margin-bottom: 14px; }
-    .section-title { font-size: 20px; text-transform: lowercase; margin-bottom: 18px; }
-    .section-lead { font-size: 14px; color: var(--soft); max-width: 500px; margin-bottom: 28px; line-height: 1.8; }
+    /* ── masthead ── */
+    .masthead { border-bottom: 1px solid var(--parchment); background: var(--linen); }
+    .masthead-inner { max-width: var(--max); margin: 0 auto; padding: 11px 32px; display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 24px; align-items: center; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); }
+    .masthead-center { font-family: var(--serif); font-style: italic; font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--ink); }
+    .masthead-right { text-align: right; }
+    @media (max-width: 720px) { .masthead-inner { grid-template-columns: 1fr auto; font-size: 9px; padding: 9px 18px; gap: 12px; } .masthead-center, .masthead-date { display: none; } }
 
-    .hero { padding-top: 110px; padding-bottom: 90px; background: var(--bg); }
-    .hero-inner { max-width: var(--max); margin: 0 auto; }
-    .hero-main { max-width: 540px; }
-    .hero-eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--accent-lt); margin-bottom: 18px; }
-    .hero-headline { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.25; text-transform: lowercase; margin-bottom: 24px; font-weight: 300; }
-    .hero-sub { font-size: 14px; color: var(--soft); max-width: 400px; line-height: 1.8; }
+    /* ── hero ── */
+    .hero { padding: 0; }
+    .hero-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0; }
+    .hero-text { padding: 72px 44px 64px 32px; border-right: 1px solid var(--parchment); }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta); font-weight: 500; margin-bottom: 24px; }
+    .hero-headline { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 28px; }
+    .hero-headline em { color: var(--ember); font-style: italic; font-weight: 300; }
+    .hero-lead { font-size: 14px; color: var(--stone); line-height: 1.8; max-width: 400px; margin-bottom: 28px; }
+    .hero-quote { border-left: 2px solid var(--terracotta); padding: 6px 0 6px 18px; margin: 28px 0 32px; }
+    .hero-quote p { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 18px; line-height: 1.45; color: var(--ink); margin: 0; }
+    .hero-quote cite { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: 0.14em; color: var(--stone); text-transform: uppercase; }
+    .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: var(--terracotta); color: var(--linen) !important; border: 1px solid var(--terracotta); font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; transition: background 0.18s, transform 0.18s, box-shadow 0.18s; }
+    .btn-primary:hover { background: var(--ember); border-color: var(--ember); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(138,62,34,0.24); }
+    .btn-ghost { font-size: 12px; letter-spacing: 0.06em; color: var(--stone); text-transform: lowercase; border-bottom: 1px solid var(--dust); padding-bottom: 2px; transition: color 0.18s, border-color 0.18s; }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
 
-    .steps-list { list-style: none; display: grid; gap: 0; margin-top: 8px; }
-    .step-item { padding: 28px 28px 28px 0; border-bottom: 1px solid var(--line); }
-    .step-item:first-child { border-top: 1px solid var(--line); }
-    @media (min-width: 640px) { .steps-list { grid-template-columns: repeat(2, 1fr); } .step-item { border-top: 1px solid var(--line); border-bottom: none; padding: 32px 32px 32px 0; } .step-item:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 40px; } .step-item:nth-child(even) { padding-left: 40px; padding-right: 0; } .step-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); } }
-    @media (min-width: 860px) { .steps-list { grid-template-columns: repeat(4, 1fr); } .step-item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 32px 24px 32px 0; } .step-item:last-child { border-right: none; } .step-item:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 24px; } .step-item:nth-child(even) { padding-left: 0; } }
-    .step-number { font-size: 11px; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 14px; }
-    .step-title { font-size: 14px; letter-spacing: 0.04em; text-transform: lowercase; margin-bottom: 8px; }
-    .step-desc { font-size: 12px; color: var(--soft); line-height: 1.75; }
-    .steps-note { margin-top: 24px; font-size: 11px; color: var(--soft); letter-spacing: 0.04em; border-left: 3px solid var(--accent); background: var(--note); border-radius: 0 8px 8px 0; padding: 12px 16px; line-height: 1.7; }
+    .hero-plate { padding: 72px 32px 64px 44px; display: flex; flex-direction: column; }
+    .plate-frame { aspect-ratio: 4/5; background: var(--parchment); border-radius: 3px; position: relative; overflow: hidden; margin-bottom: 16px; }
+    .plate-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .plate-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .plate-meta { position: absolute; bottom: 10px; right: 10px; font-size: 9px; letter-spacing: 0.14em; color: var(--stone); text-transform: uppercase; background: rgba(245,242,238,0.9); padding: 4px 9px; border-radius: 2px; }
+    .plate-caption { font-size: 11px; color: var(--stone); line-height: 1.65; letter-spacing: 0.01em; }
+    .plate-caption b { color: var(--terracotta); font-weight: 500; }
+    .plate-caption em { font-family: var(--serif); font-style: italic; color: var(--ink); }
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-text { border-right: none; border-bottom: 1px solid var(--parchment); padding: 56px 24px 48px; }
+      .hero-plate { padding: 48px 24px 56px; }
+    }
 
-    .step-indicator { display: flex; align-items: center; margin-bottom: 40px; }
-    .step-dot { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); text-transform: lowercase; transition: color 0.3s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), font-weight 0.2s; flex-shrink: 0; }
-    .step-dot.active { color: var(--accent); transform: scale(1.15); font-weight: 600; }
-    .step-dot.done { color: var(--ink); }
-    .step-line { flex: 1; height: 1px; background: var(--line); margin: 0 14px; position: relative; overflow: hidden; }
-    .step-line::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+    /* ── section frame ── */
+    .section { max-width: var(--max); margin: 0 auto; border-top: 1px solid var(--parchment); padding: 72px 32px; }
+    .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 32px; margin-bottom: 48px; align-items: baseline; }
+    .section-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta); font-weight: 500; }
+    .section-label-sub { display: block; margin-top: 6px; font-family: var(--serif); font-style: italic; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--stone); font-weight: 400; }
+    .section-title { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; letter-spacing: -0.005em; color: var(--ink); }
+    .section-title em { color: var(--ember); }
+    @media (max-width: 720px) { .section { padding: 56px 24px; } .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; } }
+
+    /* ── steps ── */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--parchment); }
+    .step { padding: 32px 24px 28px 0; border-right: 1px solid var(--parchment); }
+    .step:last-child { border-right: none; padding-right: 0; }
+    .step-num { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 28px; color: var(--terracotta); line-height: 1; margin-bottom: 18px; letter-spacing: -0.01em; }
+    .step-num::before { content: "nº "; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); vertical-align: 6px; margin-right: 4px; }
+    .step-title { font-family: var(--serif); font-weight: 400; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 8px; line-height: 1.3; }
+    .step-desc { font-size: 12px; color: var(--stone); line-height: 1.7; }
+    @media (max-width: 820px) { .steps { grid-template-columns: repeat(2, 1fr); } .step { padding: 28px 20px 24px 0; border-bottom: 1px solid var(--parchment); } .step:nth-child(even) { border-right: none; padding-right: 0; } .step:nth-child(odd) { padding-right: 20px; } .step:nth-last-child(-n+2) { border-bottom: none; } }
+    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .step { border-right: none !important; border-bottom: 1px solid var(--parchment); padding: 24px 0; } .step:last-child { border-bottom: none; } }
+    .steps-note { margin-top: 28px; padding: 14px 18px; background: #fdf8f5; border-left: 3px solid var(--terracotta); border-radius: 0 6px 6px 0; font-size: 12px; color: var(--stone); line-height: 1.7; }
+    .steps-note em { font-family: var(--serif); color: var(--ink); }
+
+    /* ── booking form ── */
+    #book { background: var(--linen); }
+    .step-indicator { display: flex; align-items: center; margin: 0 0 44px; max-width: 520px; }
+    .step-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--dust); background: var(--linen); color: var(--stone); transition: color 0.3s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1); flex-shrink: 0; }
+    .step-dot.active { border-color: var(--terracotta); background: var(--terracotta); transform: scale(1.25); }
+    .step-dot.done { border-color: var(--ink); background: var(--ink); }
+    .step-line { flex: 1; height: 1px; background: var(--parchment); margin: 0 14px; position: relative; overflow: hidden; }
+    .step-line::after { content: ""; position: absolute; inset: 0; background: var(--terracotta); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
     .step-line.filled::after { transform: scaleX(1); }
+
     .form-step { display: none; }
     .form-step.active { display: block; animation: stepIn 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
     .form-step.active.going-back { animation: stepBack 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
-    @keyframes stepIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes stepBack { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
-    .form-step-label { font-size: 11px; letter-spacing: 0.14em; text-transform: lowercase; color: var(--muted); margin-bottom: 32px; }
-    .form-group { margin-bottom: 28px; }
-    .form-label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: lowercase; color: var(--muted); margin-bottom: 8px; }
-    .form-input, .form-select, .form-textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line); padding: 8px 0; font: inherit; font-size: 14px; color: var(--ink); outline: none; transition: border-color 0.18s; border-radius: 0; -webkit-appearance: none; appearance: none; }
-    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); }
-    .form-textarea { resize: vertical; min-height: 72px; line-height: 1.6; }
-    .form-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23918b84'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; padding-right: 24px; }
-    .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); opacity: 0.6; font-size: 13px; }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes stepBack { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+    .form-step-label { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--stone); margin-bottom: 32px; letter-spacing: 0; }
+    .form-group { margin-bottom: 26px; }
+    .form-label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); margin-bottom: 8px; font-weight: 500; }
+    .form-input, .form-select, .form-textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--parchment); padding: 8px 0; font: inherit; font-size: 14px; color: var(--ink); outline: none; transition: border-color 0.18s; border-radius: 0; -webkit-appearance: none; appearance: none; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--terracotta); }
+    .form-textarea { resize: vertical; min-height: 68px; line-height: 1.6; }
+    .form-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a7269'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; padding-right: 24px; }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--stone); opacity: 0.55; font-size: 13px; }
     .form-radio-group { display: flex; gap: 10px; padding: 8px 0; flex-wrap: wrap; }
     .form-radio { cursor: pointer; }
     .form-radio input[type="radio"] { display: none; }
-    .form-radio span { display: inline-block; padding: 8px 20px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 12px; letter-spacing: 0.04em; text-transform: lowercase; color: var(--muted); background: transparent; transition: all 0.18s; }
-    .form-radio:hover span { border-color: var(--accent); color: var(--accent); }
-    .form-radio input[type="radio"]:checked + span { background: var(--accent); border-color: var(--accent); color: var(--white); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .form-radio span { display: inline-block; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--parchment); font-size: 12px; letter-spacing: 0.04em; color: var(--stone); background: transparent; transition: all 0.18s; }
+    .form-radio:hover span { border-color: var(--terracotta); color: var(--terracotta); }
+    .form-radio input[type="radio"]:checked + span { background: var(--terracotta); border-color: var(--terracotta); color: var(--linen); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
-    .address-heading { font-size: 10px; letter-spacing: 0.14em; text-transform: lowercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; margin-bottom: 20px; margin-top: 4px; }
-    .form-actions { display: flex; align-items: center; gap: 18px; margin-top: 36px; flex-wrap: wrap; }
-    .btn-back { background: none; border: none; font: inherit; font-size: 12px; letter-spacing: 0.06em; color: var(--muted); cursor: pointer; padding: 0; text-transform: lowercase; transition: color 0.18s; }
+    .address-heading { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); border-top: 1px solid var(--parchment); padding-top: 24px; margin-top: 4px; margin-bottom: 18px; font-weight: 500; }
+    .form-actions { display: flex; align-items: center; gap: 18px; margin-top: 34px; flex-wrap: wrap; }
+    .btn-back { background: none; border: none; font: inherit; font-size: 12px; letter-spacing: 0.06em; color: var(--stone); cursor: pointer; padding: 0; text-transform: lowercase; transition: color 0.18s; }
     .btn-back:hover { color: var(--ink); }
-    .btn-next, .btn-submit { display: inline-flex; align-items: center; padding: 10px 24px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); font: inherit; font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; cursor: pointer; transition: opacity 0.18s, transform 0.18s, box-shadow 0.18s; white-space: nowrap; }
-    .btn-next:hover, .btn-submit:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(184,92,56,0.28); }
+    .btn-next, .btn-submit { display: inline-flex; align-items: center; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--terracotta); background: var(--terracotta); color: var(--linen); font: inherit; font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; cursor: pointer; transition: background 0.18s, transform 0.18s, box-shadow 0.18s; white-space: nowrap; }
+    .btn-next:hover, .btn-submit:hover { background: var(--ember); border-color: var(--ember); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(138,62,34,0.24); }
     .btn-next:active, .btn-submit:active { transform: translateY(0); box-shadow: none; }
     .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-    .form-summary { padding: 20px 0; margin-bottom: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .form-summary { padding: 22px 0; margin-bottom: 24px; border-top: 1px solid var(--parchment); border-bottom: 1px solid var(--parchment); }
     .summary-row { display: flex; gap: 16px; padding: 5px 0; font-size: 13px; }
-    .summary-label { font-size: 10px; letter-spacing: 0.1em; text-transform: lowercase; color: var(--muted); width: 130px; flex-shrink: 0; padding-top: 2px; }
+    .summary-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); width: 130px; flex-shrink: 0; padding-top: 3px; font-weight: 500; }
     .summary-value { color: var(--ink); line-height: 1.5; }
-    .deposit-box { display: flex; justify-content: space-between; align-items: center; background: var(--note); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 18px 20px; margin-bottom: 28px; }
+    .deposit-box { display: flex; justify-content: space-between; align-items: center; background: #fdf8f5; border-left: 3px solid var(--terracotta); border-radius: 0 10px 10px 0; padding: 18px 20px; margin-bottom: 28px; }
     .deposit-name { font-size: 13px; color: var(--ink); }
-    .deposit-name small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
-    .deposit-amount { font-size: 20px; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; margin-left: 20px; }
-    .form-error { border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--note); color: var(--ink); padding: 12px 16px; font-size: 13px; margin-bottom: 20px; display: none; line-height: 1.6; }
+    .deposit-name small { display: block; font-size: 11px; color: var(--stone); margin-top: 3px; line-height: 1.5; }
+    .deposit-amount { font-family: var(--serif); font-size: 24px; color: var(--terracotta); letter-spacing: 0; flex-shrink: 0; margin-left: 20px; font-weight: 400; }
+    .form-error { border-left: 3px solid var(--terracotta); border-radius: 0 8px 8px 0; background: #fdf8f5; color: var(--ink); padding: 12px 16px; font-size: 13px; margin-bottom: 20px; display: none; line-height: 1.6; }
     .form-error.visible { display: block; }
-    .contact-alt { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .contact-alt-text { font-size: 12px; color: var(--muted); text-transform: lowercase; }
-    .wa-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); padding: 11px 24px; font: inherit; font-size: 13px; text-transform: lowercase; text-decoration: none; cursor: pointer; transition: opacity 0.18s; }
-    .wa-btn:hover { opacity: 0.85; }
+
+    .contact-alt { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--parchment); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .contact-alt-text { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--stone); letter-spacing: 0; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid var(--terracotta); background: var(--terracotta); color: var(--linen); padding: 10px 22px; font: inherit; font-size: 13px; text-transform: lowercase; text-decoration: none; cursor: pointer; transition: background 0.18s; }
+    .wa-btn:hover { background: var(--ember); border-color: var(--ember); }
     .wa-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-    .contact-links { display: flex; flex-direction: column; margin-top: 20px; }
-    .contact-link { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); transition: color 0.18s; }
-    .contact-link:first-child { border-top: 1px solid var(--line); }
-    .contact-link:hover .contact-link-val { color: var(--accent); }
-    .contact-link-label { font-size: 11px; letter-spacing: 0.12em; text-transform: lowercase; color: var(--muted); width: 80px; flex-shrink: 0; }
-    .contact-link-val { font-size: 12px; color: var(--ink); font-family: ui-monospace, monospace; }
 
-    footer { border-top: 1px solid rgba(237,233,227,0.6); font-size: 11px; color: var(--muted); padding: 28px 0; }
-    .footer-inner { display: flex; flex-direction: column; gap: 10px; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    .contact-links { display: flex; flex-direction: column; margin-top: 22px; }
+    .contact-link { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--parchment); transition: color 0.18s; }
+    .contact-link:first-child { border-top: 1px solid var(--parchment); }
+    .contact-link:hover .contact-link-val { color: var(--terracotta); }
+    .contact-link-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); width: 80px; flex-shrink: 0; font-weight: 500; }
+    .contact-link-val { font-size: 13px; color: var(--ink); }
+
+    /* ── footer ── */
+    footer { border-top: 1px solid var(--parchment); font-size: 11px; color: var(--stone); padding: 28px 0; }
+    .footer-inner { display: flex; flex-direction: column; gap: 10px; max-width: var(--max); margin: 0 auto; padding: 0 32px; }
     .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: 10px; padding-top: 10px; border-top: 1px solid rgba(237,233,227,0.4); }
+    .footer-top em { font-family: var(--serif); font-style: italic; color: var(--ink); letter-spacing: 0; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: 10px; padding-top: 10px; border-top: 1px solid var(--parchment); text-transform: uppercase; letter-spacing: 0.08em; }
     .footer-legal span { display: flex; gap: 6px; align-items: center; }
-    .footer-legal .lbl { opacity: 0.65; text-transform: lowercase; }
+    .footer-legal .lbl { opacity: 0.7; }
+    @media (max-width: 560px) { .footer-inner { padding: 0 18px; } .footer-legal { flex-direction: column; gap: 8px; } }
 
-    @media (max-width: 560px) { section { padding: 72px 20px 56px; } .shell { padding: 0 20px; } .hero { padding: 80px 20px 64px; } .footer-legal { flex-direction: column; gap: 8px; } .nav-panel-inner { padding: 24px 20px 28px; } }
-
-    .js-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    /* ── reveal ── */
+    .js-ready .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
     .js-ready .reveal.visible { opacity: 1; transform: none; }
-    .js-ready .reveal-d1 { transition-delay: 0.14s; }
-    .js-ready .reveal-d2 { transition-delay: 0.28s; }
-    .js-ready .reveal-d3 { transition-delay: 0.42s; }
+    .js-ready .reveal-d1 { transition-delay: 0.12s; }
+    .js-ready .reveal-d2 { transition-delay: 0.24s; }
+    .js-ready .reveal-d3 { transition-delay: 0.36s; }
+    .thread { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding-top: 36px; margin-left: 212px; }
+    .thread::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; border-top: 1px dashed var(--terracotta); }
+    .knot { position: relative; }
+    .knot::before { content: ""; position: absolute; top: -33px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--linen); border: 1.5px solid var(--terracotta); }
+    .knot small { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember); }
+    .knot h3 { font-family: var(--serif); font-weight: 300; font-size: 21px; line-height: 1.2; margin: 6px 0 8px; }
+    .knot p { font-size: 13px; color: var(--stone); line-height: 1.7; }
+    #how-it-works .steps-note { margin-left: 212px; }
+    @media (max-width: 860px) { .thread, #how-it-works .steps-note { margin-left: 0; } .thread { grid-template-columns: 1fr; gap: 26px; padding: 0 0 0 30px; } .thread::before { top: 4px; bottom: 4px; left: 5px; right: auto; border-top: 0; border-left: 1px dashed var(--terracotta); } .knot::before { top: 6px; left: -30px; } }
+    .price-list { margin-left: 212px; border-top: 1px solid var(--ink); }
+    .price-row { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--parchment); }
+    .price-name span { font-family: var(--serif); font-weight: 300; font-size: 22px; }
+    .price-name small { display: block; font-size: 13px; color: var(--stone); margin-top: 2px; }
+    .price-dots { border-bottom: 1px dotted var(--dust); transform: translateY(-6px); min-width: 24px; }
+    .price-amt { font-family: var(--serif); font-size: 20px; color: var(--ember); white-space: nowrap; }
+    .price-incl { margin: 26px 0 0 212px; max-width: 560px; font-size: 13px; color: var(--stone); line-height: 1.75; }
+    .price-incl em { font-family: var(--serif); color: var(--ink); }
+    @media (max-width: 860px) { .price-list, .price-incl { margin-left: 0; } .price-incl { grid-template-columns: 1fr; gap: 12px; } .price-name span { font-size: 19px; } }
+    .item-row { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 10px; border-bottom: 1px solid var(--parchment); }
+    .item-row .form-select { border-bottom: 0; }
+    .item-num { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--terracotta); }
+    .item-remove { width: 44px; height: 44px; background: none; border: 0; font-size: 20px; color: var(--stone); cursor: pointer; }
+    .item-remove:hover { color: var(--ember); }
+    .add-item { margin-top: 12px; background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; font-size: 13px; color: var(--ember); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .add-item[hidden], .item-remove[hidden] { visibility: hidden; }
+    .add-item[hidden] { display: none; }
+    .care-grid { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 32px; align-items: start; }
+    .care-text { grid-column: 2; font-size: 14px; color: var(--stone); line-height: 1.8; }
+    .care-text p + p { margin-top: 14px; }
+    .report-card { grid-column: 3; background: #fdf8f5; border: 1px solid var(--dust); border-radius: 3px; padding: 26px 26px 20px; transform: rotate(-1deg); box-shadow: 0 14px 34px rgba(26,23,20,0.08); }
+    .report-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--serif); font-size: 19px; font-weight: 300; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--ink); }
+    .report-head span + span { font-family: var(--sans); font-size: 11px; letter-spacing: 0.1em; color: var(--stone); align-self: center; }
+    .report-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--parchment); font-size: 13px; }
+    .report-row span:first-child { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); padding-top: 2px; }
+    .report-row span:last-child { text-align: right; }
+    .report-foot { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 12px; color: var(--stone); }
+    @media (max-width: 860px) { .care-grid { grid-template-columns: 1fr; } .care-text, .report-card { grid-column: auto; } }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "KnitFix",
-    "description": "Breiwerk reparatie atelier in Amsterdam. Motgaatjes, vermoeide boorden, rafelige randen — met de hand hersteld. Bezorging binnen Nederland.",
+    "description": "Breiwerk reparatie atelier in Amsterdam. Motgaatjes, vermoeide boorden en rafelige randen met de hand hersteld, altijd met lanolinewas. Per post vanuit heel Nederland.",
     "url": "https://knitfix.nl",
-    "email": "hello@knitfix.nl",
+    "email": "hello.knitfix@gmail.com",
     "telephone": "+31616120895",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Amsterdam",
-      "addressCountry": "NL"
-    },
-    "areaServed": {
-      "@type": "Country",
-      "name": "Netherlands"
-    },
-    "priceRange": "€35+",
-    "openingHoursSpecification": [],
-    "sameAs": [
-      "https://instagram.com/knitfix.nl"
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Reparatie diensten",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Breiwerk reparatie",
-            "description": "Motgaatjes, uitgetrokken steken, versleten ellebogen en boorden, rafelige randen."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Aanpassingen en maatwijziging",
-            "description": "Innemen, uitlaten, mouwen of lengte verkorten, halslijn aanpassen."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Kledingverzorging advies",
-            "description": "Wassen, blokkeren, opbergen en pillen voor wol, kasjmier en mohair."
-          }
-        }
-      ]
-    }
+    "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" },
+    "areaServed": { "@type": "Country", "name": "Netherlands" },
+    "priceRange": "€85,50+",
+    "sameAs": ["https://instagram.com/knitfix.nl"]
   }
   </script>
 </head>
@@ -221,11 +263,10 @@
       </div>
       <a href="/services.html" class="nav-link t" data-en="services" data-nl="diensten">diensten</a>
       <a href="/about.html" class="nav-link t" data-en="about" data-nl="over">over</a>
+      <a href="#prices" class="nav-link t" data-en="prices" data-nl="tarieven">tarieven</a>
     </div>
     <div class="header-center">
-      <a href="/" class="logo-link" aria-label="knitfix — home">
-        <img src="/knitfix_logo.png" alt="knitfix" width="68" height="68" style="font-size:0;color:transparent;">
-      </a>
+      <a href="/" class="wordmark" aria-label="knitfix · home">knit<em>fix</em></a>
     </div>
     <div class="header-right">
       <a class="cta-pill t" href="#book" data-en="book a repair" data-nl="reparatie boeken">reparatie boeken</a>
@@ -233,231 +274,290 @@
   </div>
 </header>
 
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-left">no. 01</span>
+    <span class="masthead-center t" data-en="a journal of hand repair" data-nl="een tijdschrift van handwerk">een tijdschrift van handwerk</span>
+    <span class="masthead-section t" data-en="the atelier" data-nl="het atelier">het atelier</span>
+    <span class="masthead-date t" data-en="winter 2026" data-nl="winter 2026">winter 2026</span>
+  </div>
+</div>
 
+<main>
 
-  <main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow t reveal" data-en="knitwear repair studio, amsterdam" data-nl="breiwerk reparatie atelier, amsterdam">breiwerk reparatie atelier, amsterdam</div>
+        <h1 class="hero-headline t reveal reveal-d1" data-en="knitwear you love,<br><em>repaired with care.</em>" data-nl="breiwerk dat je liefhebt,<br><em>zorgvuldig hersteld.</em>">breiwerk dat je liefhebt,<br><em>zorgvuldig hersteld.</em></h1>
+        <p class="hero-lead t reveal reveal-d1" data-en="moth holes, worn cuffs, fraying edges. repaired by hand in our atelier in amsterdam, and every piece goes back after a lanolin wash. everything by post, from anywhere in the netherlands." data-nl="motgaatjes, vermoeide boorden, rafelige randen. met de hand hersteld in ons atelier in amsterdam, en elk stuk gaat terug na een lanolinewas. alles per post, vanuit heel nederland.">motgaatjes, vermoeide boorden, rafelige randen. met de hand hersteld in ons atelier in amsterdam, en elk stuk gaat terug na een lanolinewas. alles per post, vanuit heel nederland.</p>
 
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-main">
-          <div class="hero-eyebrow t reveal" data-en="knitwear repair studio, amsterdam" data-nl="breiwerk reparatie atelier, amsterdam">breiwerk reparatie atelier, amsterdam</div>
-          <h1 class="hero-headline t reveal reveal-d1" data-en="knitwear you love, repaired with care." data-nl="breiwerk dat je liefhebt, zorgvuldig hersteld.">breiwerk dat je liefhebt, zorgvuldig hersteld.</h1>
-          <p class="hero-sub t reveal reveal-d1" data-en="moth holes, worn cuffs, fraying edges, repaired by hand. also alterations, garment care advice and workshops." data-nl="motgaatjes, vermoeide boorden, rafelige randen, met de hand hersteld. ook aanpassingen, kledingverzorging en workshops.">motgaatjes, vermoeide boorden, rafelige randen, met de hand hersteld. ook aanpassingen, kledingverzorging en workshops.</p>
+        <div class="hero-actions reveal reveal-d2">
+          <a href="#book" class="btn-primary t" data-en="book a repair →" data-nl="reparatie boeken →">reparatie boeken →</a>
+          <a href="/services.html" class="btn-ghost t" data-en="see what we repair" data-nl="wat we repareren">wat we repareren</a>
         </div>
       </div>
-    </section>
 
-    <section id="how-it-works">
-      <div class="section-inner">
-        <div class="section-eyebrow t" data-en="how it works" data-nl="hoe het werkt">hoe het werkt</div>
-        <h2 class="section-title t" data-en="simple from start to finish." data-nl="eenvoudig van begin tot eind.">eenvoudig van begin tot eind.</h2>
-        <p class="section-lead t" data-en="you don't need to be in amsterdam. send from anywhere in the netherlands and we handle the rest." data-nl="je hoeft niet in amsterdam te zijn. stuur vanuit heel nederland en wij regelen de rest.">je hoeft niet in amsterdam te zijn. stuur vanuit heel nederland en wij regelen de rest.</p>
-        <ul class="steps-list">
-          <li class="step-item reveal">
-            <div class="step-number">01</div>
-            <div class="step-title t" data-en="fill in the form" data-nl="vul het formulier in">vul het formulier in</div>
-            <div class="step-desc t" data-en="describe your garment and damage. takes about two minutes. pay a €30 deposit to confirm your booking, return shipping included." data-nl="beschrijf je kledingstuk en de schade. duurt zo'n twee minuten. betaal een aanbetaling van €30 om je boeking te bevestigen, retourverzending inbegrepen.">beschrijf je kledingstuk en de schade. duurt zo'n twee minuten. betaal een aanbetaling van €30 om je boeking te bevestigen, retourverzending inbegrepen.</div>
-          </li>
-          <li class="step-item reveal reveal-d1">
-            <div class="step-number">02</div>
-            <div class="step-title t" data-en="send photos and pack" data-nl="stuur foto's en verpak">stuur foto's en verpak</div>
-            <div class="step-desc t" data-en="you'll receive a confirmation email with your reference code and our address. send 2 to 4 photos via whatsapp, then pack and ship your piece." data-nl="je ontvangt een bevestigingsmail met je referentiecode en ons adres. stuur 2 tot 4 foto's via whatsapp, verpak daarna je kledingstuk en stuur het op.">je ontvangt een bevestigingsmail met je referentiecode en ons adres. stuur 2 tot 4 foto's via whatsapp, verpak daarna je kledingstuk en stuur het op.</div>
-          </li>
-          <li class="step-item reveal reveal-d2">
-            <div class="step-number">03</div>
-            <div class="step-title t" data-en="we assess and repair" data-nl="wij beoordelen en repareren">wij beoordelen en repareren</div>
-            <div class="step-desc t" data-en="we assess your piece in detail at the studio and begin the repair. every stitch is done by hand." data-nl="we beoordelen je kledingstuk in detail in het atelier en starten de reparatie. elke steek is met de hand.">we beoordelen je kledingstuk in detail in het atelier en starten de reparatie. elke steek is met de hand.</div>
-          </li>
-          <li class="step-item reveal reveal-d3">
-            <div class="step-number">04</div>
-            <div class="step-title t" data-en="pay remainder, get it back" data-nl="betaal restbedrag, ontvang het terug">betaal restbedrag, ontvang het terug</div>
-            <div class="step-desc t" data-en="you receive an invoice for the remainder. once paid, we ship your piece back via courier." data-nl="je ontvangt een factuur voor het restbedrag. na betaling sturen we je kledingstuk terug via koerier.">je ontvangt een factuur voor het restbedrag. na betaling sturen we je kledingstuk terug via koerier.</div>
-          </li>
-        </ul>
-        <p class="steps-note t" data-en="prefer to drop off in person? we're happy to arrange that too. just mention it when you book." data-nl="liever persoonlijk langsbrengen? ook dat is goed te regelen. vermeld het bij het boeken.">liever persoonlijk langsbrengen? ook dat is goed te regelen. vermeld het bij het boeken.</p>
-      </div>
-    </section>
-
-    <section id="book">
-      <div class="section-inner">
-        <div class="section-eyebrow t" data-en="book a repair" data-nl="reparatie boeken">reparatie boeken</div>
-        <h2 class="section-title t" data-en="start your repair." data-nl="start je reparatie.">start je reparatie.</h2>
-        <p class="section-lead t" data-en="fill in the form below. you'll get a confirmation email with your reference code and everything you need to send your piece." data-nl="vul het formulier in. je ontvangt een bevestigingsmail met je referentiecode en alles wat je nodig hebt om je kledingstuk op te sturen.">vul het formulier in. je ontvangt een bevestigingsmail met je referentiecode en alles wat je nodig hebt om je kledingstuk op te sturen.</p>
-
-        <div class="step-indicator">
-          <span class="step-dot active" data-step="1">01</span>
-          <span class="step-line"></span>
-          <span class="step-dot" data-step="2">02</span>
-          <span class="step-line"></span>
-          <span class="step-dot" data-step="3">03</span>
+      <div class="hero-plate">
+        <div class="plate-frame reveal reveal-d1">
+          <picture><source type="image/webp" srcset="/images/cable-knit-640.webp 640w, /images/cable-knit-1100.webp 1100w" sizes="(max-width: 900px) 92vw, 520px"><img src="/images/cable-knit-1100.jpg" srcset="/images/cable-knit-640.jpg 640w, /images/cable-knit-1100.jpg 1100w" sizes="(max-width: 900px) 92vw, 520px" width="1100" height="1375" alt="grey cable knit sweater after repair, with a ball of matching wool" fetchpriority="high" decoding="async"></picture>
         </div>
-
-        <div id="form-error" class="form-error"></div>
-
-        <form id="booking-form" novalidate>
-          <div class="form-step active" data-step="1">
-            <p class="form-step-label t" data-en="step 1 — your garment" data-nl="stap 1 — je kledingstuk">stap 1 — je kledingstuk</p>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label t" data-en="garment type" data-nl="type kledingstuk">type kledingstuk</label>
-                <select class="form-select" name="garment_type">
-                  <option value="">— kies —</option>
-                  <option value="sweater / trui">sweater / trui</option>
-                  <option value="cardigan / vest">cardigan / vest</option>
-                  <option value="jumper / pullover">jumper / pullover</option>
-                  <option value="coat / jas">coat / jas</option>
-                  <option value="sleeveless vest">mouwloos vest</option>
-                  <option value="socks / sokken">sokken</option>
-                  <option value="other knitwear">anders</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label t" data-en="material" data-nl="materiaal">materiaal</label>
-                <select class="form-select" name="material">
-                  <option value="">— kies —</option>
-                  <option value="wool">wool / wol</option>
-                  <option value="merino wool">merino wool</option>
-                  <option value="cashmere">cashmere / kasjmier</option>
-                  <option value="cotton">cotton / katoen</option>
-                  <option value="mohair">mohair</option>
-                  <option value="silk">silk / zijde</option>
-                  <option value="blend">blend / mix</option>
-                  <option value="unknown">niet zeker</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label t" data-en="type of damage" data-nl="type schade">type schade</label>
-              <select class="form-select" name="damage_type">
-                <option value="">— kies —</option>
-                <option value="moth holes">moth holes / motgaatjes</option>
-                <option value="pulled or snagged thread">pulled / snagged thread</option>
-                <option value="worn elbows or cuffs">worn elbows / cuffs</option>
-                <option value="seam repair">seam repair / naad</option>
-                <option value="fraying edges">fraying edges / rafelig</option>
-                <option value="unravelled stitches">unravelled stitches</option>
-                <option value="other">other / anders</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label t" data-en="extra details (optional)" data-nl="extra details (optioneel)">extra details (optioneel)</label>
-              <textarea class="form-textarea" name="damage_description" maxlength="300" placeholder="kleur, patroon, hoe het is ontstaan..."></textarea>
-            </div>
-            <div class="form-group">
-              <label class="form-label t" data-en="repair style" data-nl="reparatiestijl">reparatiestijl</label>
-              <div class="form-radio-group">
-                <label class="form-radio">
-                  <input type="radio" name="repair_preference" value="invisible" />
-                  <span class="t" data-en="invisible — blend in" data-nl="onzichtbaar — opnemen">onzichtbaar — opnemen</span>
-                </label>
-                <label class="form-radio">
-                  <input type="radio" name="repair_preference" value="visible is fine" />
-                  <span class="t" data-en="visible is fine" data-nl="zichtbaar is ok">zichtbaar is ok</span>
-                </label>
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="button" class="btn-next t" data-en="continue →" data-nl="verder →">verder →</button>
-            </div>
-          </div>
-
-          <div class="form-step" data-step="2">
-            <p class="form-step-label t" data-en="step 2 — your details" data-nl="stap 2 — jouw gegevens">stap 2 — jouw gegevens</p>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label t" data-en="full name" data-nl="volledige naam">volledige naam</label>
-                <input class="form-input" type="text" name="name" autocomplete="name" />
-              </div>
-              <div class="form-group">
-                <label class="form-label t" data-en="email address" data-nl="e-mailadres">e-mailadres</label>
-                <input class="form-input" type="email" name="email" autocomplete="email" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label t" data-en="phone (optional)" data-nl="telefoon (optioneel)">telefoon (optioneel)</label>
-              <input class="form-input" type="tel" name="phone" autocomplete="tel" placeholder="+31 6 ..." />
-            </div>
-            <p class="address-heading t" data-en="return address" data-nl="retouradres">retouradres</p>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label t" data-en="street name" data-nl="straatnaam">straatnaam</label>
-                <input class="form-input" type="text" name="street" autocomplete="address-line1" />
-              </div>
-              <div class="form-group">
-                <label class="form-label t" data-en="house number" data-nl="huisnummer">huisnummer</label>
-                <input class="form-input" type="text" name="house_number" placeholder="42A" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label t" data-en="postal code" data-nl="postcode">postcode</label>
-                <input class="form-input" type="text" name="postal_code" placeholder="1234 AB" autocomplete="postal-code" />
-              </div>
-              <div class="form-group">
-                <label class="form-label t" data-en="city" data-nl="woonplaats">woonplaats</label>
-                <input class="form-input" type="text" name="city" autocomplete="address-level2" />
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="button" class="btn-back t" data-en="← back" data-nl="← terug">← terug</button>
-              <button type="button" class="btn-next t" data-en="review →" data-nl="overzicht →">overzicht →</button>
-            </div>
-          </div>
-
-          <div class="form-step" data-step="3">
-            <p class="form-step-label t" data-en="step 3 — review & pay" data-nl="stap 3 — overzicht & betaling">stap 3 — overzicht & betaling</p>
-            <div class="form-summary" id="form-summary-content"></div>
-            <div class="deposit-box">
-              <div class="deposit-name">
-                <span class="t" data-en="repair deposit" data-nl="reparatie aanbetaling">reparatie aanbetaling</span>
-                <small class="t" data-en="return shipping included. remainder invoiced after assessment." data-nl="retourverzending inbegrepen. restbedrag gefactureerd na beoordeling.">retourverzending inbegrepen. restbedrag na beoordeling.</small>
-              </div>
-              <div class="deposit-amount">€30</div>
-            </div>
-            <div class="form-actions">
-              <button type="button" class="btn-back t" data-en="← back" data-nl="← terug">← terug</button>
-              <button type="submit" class="btn-next" id="submit-btn">
-                <span class="t" data-en="pay deposit" data-nl="betaal aanbetaling">betaal aanbetaling</span>
-              </button>
-            </div>
-          </div>
-        </form>
-
-        <div class="contact-alt reveal">
-          <span class="contact-alt-text t" data-en="prefer to message directly?" data-nl="liever direct berichten?">liever direct berichten?</span>
-          <a class="wa-btn" href="https://wa.me/31616120895?text=Hi%2C%20I%27d%20like%20a%20repair%20quote.%20I%27ll%20send%20some%20photos." target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.118 1.528 5.847L.057 23.886a.5.5 0 0 0 .611.61l6.084-1.46A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.504-5.23-1.383l-.374-.218-3.873.93.958-3.801-.236-.385A9.946 9.946 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-            whatsapp
-          </a>
-        </div>
-
-        <div class="contact-links">
-          <a href="mailto:hello@knitfix.nl" class="contact-link"><span class="contact-link-label">email</span><span class="contact-link-val">hello@knitfix.nl</span></a>
-          <a href="https://instagram.com/knitfix.nl" target="_blank" rel="noreferrer" class="contact-link">
-            <span class="contact-link-label">instagram</span>
-            <span class="contact-link-val">@knitfix.nl</span>
-          </a>
+        <div class="plate-caption reveal reveal-d2">
+          <b>fig. 01,</b> <em class="t" data-en="a cable knit sweater, repaired and back from the atelier." data-nl="een kabeltrui, hersteld en terug uit het atelier.">een kabeltrui, hersteld en terug uit het atelier.</em>
+          <span class="t" data-en=" the goal is always to give a garment more life." data-nl=" het doel is altijd om een kledingstuk meer leven te geven."> het doel is altijd om een kledingstuk meer leven te geven.</span>
         </div>
       </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-        <div class="footer-top">
-          <span>© <span id="year">2026</span> knitfix</span>
-          <span class="t" data-en="amsterdam — nl delivery only" data-nl="amsterdam — alleen bezorging in nl"></span>
-          <a href="/privacy.html" class="t" data-en="privacy policy" data-nl="privacybeleid" style="font-size:10px;color:var(--muted);letter-spacing:0.06em;text-transform:lowercase;">privacybeleid</a>
-        </div>
-        <div class="footer-legal">
-          <span><span class="lbl t" data-en="trade name" data-nl="handelsnaam">handelsnaam</span> knitfix</span>
-          <span><span class="lbl">kvk</span> 42013270</span>
-          <span><span class="lbl t" data-en="vat" data-nl="btw">btw</span> NL005433323B97</span>
-          <span><span class="lbl t" data-en="legal form" data-nl="rechtsvorm">rechtsvorm</span> <span class="t" data-en="sole trader" data-nl="eenmanszaak">eenmanszaak</span></span>
-        </div>
     </div>
-  </footer>
+  </section>
+
+  <section id="how-it-works" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-label t" data-en="how it works" data-nl="hoe het werkt">hoe het werkt</div>
+        <span class="section-label-sub t" data-en="one thread, four knots" data-nl="één draad, vier knopen">één draad, vier knopen</span>
+      </div>
+      <h2 class="section-title t" data-en="from your wardrobe to the atelier, <em>and back.</em>" data-nl="van je kast naar het atelier, <em>en terug.</em>">van je kast naar het atelier, <em>en terug.</em></h2>
+    </div>
+
+    <div class="thread">
+      <div class="knot reveal">
+        <small class="t" data-en="book" data-nl="boeken">boeken</small>
+        <h3 class="t" data-en="online, in two minutes" data-nl="online, in twee minuten">online, in twee minuten</h3>
+        <p class="t" data-en="one piece or several: one deposit, one parcel. it&rsquo;s deducted from the final price." data-nl="één stuk of meerdere: één aanbetaling, één pakket. die gaat van de eindprijs af.">één stuk of meerdere: één aanbetaling, één pakket. die gaat van de eindprijs af.</p>
+      </div>
+      <div class="knot reveal reveal-d1">
+        <small class="t" data-en="send" data-nl="versturen">versturen</small>
+        <h3 class="t" data-en="with a postnl label" data-nl="met een postnl-label">met een postnl-label</h3>
+        <p class="t" data-en="we email you the label. no printer needed, just drop it at a postnl point." data-nl="je krijgt het label per mail. geen printer nodig, gewoon afgeven bij een postnl-punt.">je krijgt het label per mail. geen printer nodig, gewoon afgeven bij een postnl-punt.</p>
+      </div>
+      <div class="knot reveal reveal-d2">
+        <small class="t" data-en="proposal" data-nl="voorstel">voorstel</small>
+        <h3 class="t" data-en="price up front" data-nl="prijs vooraf">prijs vooraf</h3>
+        <p class="t" data-en="after assessment you get a treatment proposal. we only start once you agree." data-nl="na beoordeling krijg je een behandelvoorstel. pas na je akkoord beginnen we.">na beoordeling krijg je een behandelvoorstel. pas na je akkoord beginnen we.</p>
+      </div>
+      <div class="knot reveal reveal-d3">
+        <small class="t" data-en="back" data-nl="terug">terug</small>
+        <h3 class="t" data-en="with a report" data-nl="met rapport">met rapport</h3>
+        <p class="t" data-en="repaired, lanolin wash, blocked. back by post with a treatment report." data-nl="hersteld, lanolinewas, geblokt. per post terug met een behandelrapport.">hersteld, lanolinewas, geblokt. per post terug met een behandelrapport.</p>
+      </div>
+    </div>
+    <p class="steps-note t" data-en="<em>can i drop it off or have it collected?</em> no, the atelier isn&rsquo;t a shop, so everything goes by post." data-nl="<em>kan ik het langsbrengen of laten ophalen?</em> nee, het atelier is geen winkel, dus alles gaat per post."><em>kan ik het langsbrengen of laten ophalen?</em> nee, het atelier is geen winkel, dus alles gaat per post.</p>
+  </section>
+
+  <section id="every-repair" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-label t" data-en="aftercare" data-nl="nazorg">nazorg</div>
+        <span class="section-label-sub t" data-en="lanolin &amp; report" data-nl="lanoline &amp; rapport">lanoline &amp; rapport</span>
+      </div>
+      <h2 class="section-title t" data-en="every piece goes back <em>washed and documented.</em>" data-nl="elk stuk gaat terug, <em>gewassen en gedocumenteerd.</em>">elk stuk gaat terug, <em>gewassen en gedocumenteerd.</em></h2>
+    </div>
+    <div class="care-grid">
+      <div class="care-text reveal">
+        <p class="t" data-en="lanolin is the natural grease in wool. a lanolin bath makes the fibres soft and supple again and gives them back a little water resistance. afterwards every piece is blocked back into its original shape." data-nl="lanoline is het natuurlijke vet in wol. een lanolinebad maakt de vezels weer zacht en soepel en geeft ze een beetje waterafstoting terug. daarna wordt elk stuk in zijn oorspronkelijke vorm geblokt.">lanoline is het natuurlijke vet in wol. een lanolinebad maakt de vezels weer zacht en soepel en geeft ze een beetje waterafstoting terug. daarna wordt elk stuk in zijn oorspronkelijke vorm geblokt.</p>
+        <p class="t" data-en="you see everything in writing: a treatment proposal with the price before we start, and a treatment report when your piece comes back. what was done, which technique, and how to care for it." data-nl="en je ziet alles zwart op wit: een behandelvoorstel met de prijs voordat we beginnen, en een behandelrapport als je stuk terugkomt. wat er gedaan is, met welke techniek, en hoe je het verzorgt.">en je ziet alles zwart op wit: een behandelvoorstel met de prijs voordat we beginnen, en een behandelrapport als je stuk terugkomt. wat er gedaan is, met welke techniek, en hoe je het verzorgt.</p>
+      </div>
+      <div class="report-card reveal reveal-d1" aria-label="voorbeeld behandelrapport">
+        <div class="report-head"><span class="t" data-en="treatment report" data-nl="behandelrapport">behandelrapport</span><span>KF-2610-····</span></div>
+        <div class="report-row"><span class="t" data-en="piece" data-nl="kledingstuk">kledingstuk</span><span class="t" data-en="fair isle cardigan, wool" data-nl="fair isle vest, wol">fair isle vest, wol</span></div>
+        <div class="report-row"><span class="t" data-en="technique" data-nl="techniek">techniek</span><span class="t" data-en="duplicate stitch, darning" data-nl="dupliceersteek, stopwerk">dupliceersteek, stopwerk</span></div>
+        <div class="report-row"><span class="t" data-en="wash" data-nl="was">was</span><span class="t" data-en="lanolin bath, blocked" data-nl="lanolinebad, geblokt">lanolinebad, geblokt</span></div>
+        <div class="report-row"><span class="t" data-en="care" data-nl="verzorging">verzorging</span><span class="t" data-en="air out, store folded" data-nl="luchten, gevouwen bewaren">luchten, gevouwen bewaren</span></div>
+        <div class="report-foot t" data-en="fig. 02, detail from a real report" data-nl="fig. 02, detail uit een echt rapport">fig. 02, detail uit een echt rapport</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-label t" data-en="prices" data-nl="tarieven">tarieven</div>
+        <span class="section-label-sub t" data-en="winter 2026" data-nl="winter 2026">winter 2026</span>
+      </div>
+      <h2 class="section-title t" data-en="what it <em>costs.</em>" data-nl="wat het <em>kost.</em>">wat het <em>kost.</em></h2>
+    </div>
+    <div class="price-list">
+      <div class="price-row reveal">
+        <div class="price-name"><span class="t" data-en="small repair" data-nl="kleine reparatie">kleine reparatie</span><small class="t" data-en="one or two moth holes, a pulled thread, a loose stitch" data-nl="een of twee motgaatjes, een uitgetrokken draad, een losse steek">een of twee motgaatjes, een uitgetrokken draad, een losse steek</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €85.50" data-nl="vanaf €85,50">vanaf €85,50</span>
+      </div>
+      <div class="price-row reveal reveal-d1">
+        <div class="price-name"><span class="t" data-en="extended repair" data-nl="uitgebreide reparatie">uitgebreide reparatie</span><small class="t" data-en="several holes, worn elbows or cuffs, a reknitted edge" data-nl="meerdere gaten, versleten ellebogen of boorden, een opnieuw gebreide rand">meerdere gaten, versleten ellebogen of boorden, een opnieuw gebreide rand</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €125" data-nl="vanaf €125">vanaf €125</span>
+      </div>
+      <div class="price-row reveal reveal-d2">
+        <div class="price-name"><span class="t" data-en="restoration" data-nl="restauratie">restauratie</span><small class="t" data-en="fair isle, cashmere, reweaving over a larger area" data-nl="fair isle, kasjmier, herweven over een groter oppervlak">fair isle, kasjmier, herweven over een groter oppervlak</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €185" data-nl="vanaf €185">vanaf €185</span>
+      </div>
+      <div class="price-row reveal reveal-d3">
+        <div class="price-name"><span class="t" data-en="wash &amp; block" data-nl="was &amp; blokken">was &amp; blokken</span><small class="t" data-en="lanolin bath and blocking, no repair. depends on the piece." data-nl="lanolinebad en blokken, zonder reparatie. hangt af van het stuk.">lanolinebad en blokken, zonder reparatie. hangt af van het stuk.</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €45" data-nl="vanaf €45">vanaf €45</span>
+      </div>
+      <div class="price-row reveal reveal-d3">
+        <div class="price-name"><span class="t" data-en="alterations" data-nl="aanpassingen">aanpassingen</span><small class="t" data-en="taking in, shortening, neckline" data-nl="innemen, korter maken, halslijn">innemen, korter maken, halslijn</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="on quote" data-nl="op offerte">op offerte</span>
+      </div>
+    </div>
+    <div class="price-incl">
+      <p class="t" data-en="several pieces? one €30 deposit and one parcel for all of them. the exact price is in your treatment proposal, before we start." data-nl="meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.">meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.</p>
+    </div>
+  </section>
+
+  <section id="book" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-label t" data-en="book a repair" data-nl="reparatie boeken">reparatie boeken</div>
+        <span class="section-label-sub t" data-en="in two minutes" data-nl="in twee minuten">in twee minuten</span>
+      </div>
+      <h2 class="section-title t" data-en="start your <em>repair.</em>" data-nl="start je <em>reparatie.</em>">start je <em>reparatie.</em></h2>
+    </div>
+
+    <div class="step-indicator">
+      <span class="step-dot active" data-step="1"></span>
+      <span class="step-line"></span>
+      <span class="step-dot" data-step="2"></span>
+      <span class="step-line"></span>
+      <span class="step-dot" data-step="3"></span>
+    </div>
+
+    <div id="form-error" class="form-error"></div>
+
+    <form id="booking-form" novalidate>
+      <div class="form-step active" data-step="1">
+        <p class="form-step-label t" data-en="what are you sending?" data-nl="wat stuur je op?">wat stuur je op?</p>
+        <div class="form-group">
+          <span class="form-label t" data-en="pieces" data-nl="stukken">stukken</span>
+          <div id="items">
+            <div class="item-row" data-item>
+              <select class="form-select" data-field="garment_type" aria-label="kledingstuk">
+              <option value="" class="t" data-en="choose…" data-nl="kies…">kies…</option>
+              <option value="sweater / trui" class="t" data-en="sweater" data-nl="sweater / trui">sweater / trui</option>
+              <option value="cardigan / vest" class="t" data-en="cardigan" data-nl="cardigan / vest">cardigan / vest</option>
+              <option value="jumper / pullover" class="t" data-en="jumper / pullover" data-nl="jumper / pullover">jumper / pullover</option>
+              <option value="coat / jas" class="t" data-en="coat" data-nl="coat / jas">coat / jas</option>
+              <option value="sleeveless vest" class="t" data-en="sleeveless vest" data-nl="mouwloos vest">mouwloos vest</option>
+              <option value="socks / sokken" class="t" data-en="socks" data-nl="sokken">sokken</option>
+              <option value="hat, scarf or accessory" class="t" data-en="hat / scarf / accessory" data-nl="muts / sjaal / accessoire">muts / sjaal / accessoire</option>
+              <option value="other knitwear" class="t" data-en="other" data-nl="anders">anders</option>
+            </select>
+              <button type="button" class="item-remove" aria-label="verwijderen" hidden>×</button>
+            </div>
+          </div>
+          <button type="button" id="add-item" class="add-item t" data-en="+ another piece" data-nl="+ nog een stuk">+ nog een stuk</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label t" for="damage_description" data-en="what needs doing?" data-nl="wat moet er gebeuren?">wat moet er gebeuren?</label>
+          <textarea class="form-textarea" id="damage_description" name="damage_description" maxlength="450" data-placeholder-en="e.g. sweater: two moth holes on the sleeve. cardigan: just wash and block." data-placeholder-nl="bv. trui: twee motgaatjes op de mouw. vest: alleen wassen en blokken." placeholder="bv. trui: twee motgaatjes op de mouw. vest: alleen wassen en blokken."></textarea>
+        </div>
+        <div class="form-group">
+          <span class="form-label t" data-en="repair style" data-nl="reparatiestijl">reparatiestijl</span>
+          <div class="form-radio-group">
+            <label class="form-radio"><input type="radio" name="repair_preference" value="invisible" /><span class="t" data-en="invisible" data-nl="onzichtbaar">onzichtbaar</span></label>
+            <label class="form-radio"><input type="radio" name="repair_preference" value="visible is fine" /><span class="t" data-en="visible is fine" data-nl="zichtbaar is ok">zichtbaar is ok</span></label>
+            <label class="form-radio"><input type="radio" name="repair_preference" value="no repair / not sure" /><span class="t" data-en="no repair / not sure" data-nl="geen reparatie / weet ik nog niet">geen reparatie / weet ik nog niet</span></label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-next t" data-en="continue →" data-nl="verder →">verder →</button>
+        </div>
+      </div>
+
+      <div class="form-step" data-step="2">
+        <p class="form-step-label t" data-en="your details" data-nl="jouw gegevens">jouw gegevens</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label t" data-en="full name" data-nl="volledige naam">volledige naam</label>
+            <input class="form-input" type="text" name="name" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label t" data-en="email address" data-nl="e-mailadres">e-mailadres</label>
+            <input class="form-input" type="email" name="email" autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label t" data-en="phone (optional)" data-nl="telefoon (optioneel)">telefoon (optioneel)</label>
+          <input class="form-input" type="tel" name="phone" autocomplete="tel" placeholder="+31 6 ..." />
+        </div>
+        <p class="address-heading t" data-en="your address (for the label and the return)" data-nl="jouw adres (voor het label en de retour)">jouw adres (voor het label en de retour)</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label t" data-en="street name" data-nl="straatnaam">straatnaam</label>
+            <input class="form-input" type="text" name="street" autocomplete="address-line1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label t" data-en="house number" data-nl="huisnummer">huisnummer</label>
+            <input class="form-input" type="text" name="house_number" placeholder="42A" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label t" data-en="postal code" data-nl="postcode">postcode</label>
+            <input class="form-input" type="text" name="postal_code" placeholder="1234 AB" autocomplete="postal-code" />
+          </div>
+          <div class="form-group">
+            <label class="form-label t" data-en="city" data-nl="woonplaats">woonplaats</label>
+            <input class="form-input" type="text" name="city" autocomplete="address-level2" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-back t" data-en="← back" data-nl="← terug">← terug</button>
+          <button type="button" class="btn-next t" data-en="review →" data-nl="overzicht →">overzicht →</button>
+        </div>
+      </div>
+
+      <div class="form-step" data-step="3">
+        <p class="form-step-label t" data-en="review & pay" data-nl="overzicht & betaling">overzicht & betaling</p>
+        <div class="form-summary" id="form-summary-content"></div>
+        <div class="deposit-box">
+          <div class="deposit-name">
+            <span class="t" data-en="deposit, for all pieces" data-nl="aanbetaling, voor alle stukken">aanbetaling, voor alle stukken</span>
+            <small class="t" data-en="deducted from the final price. you only pay the rest once you agree to the treatment proposal." data-nl="gaat van de eindprijs af. het restbedrag betaal je pas als je akkoord bent met het behandelvoorstel.">gaat van de eindprijs af. het restbedrag betaal je pas als je akkoord bent met het behandelvoorstel.</small>
+          </div>
+          <div class="deposit-amount">€30</div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-back t" data-en="← back" data-nl="← terug">← terug</button>
+          <button type="submit" class="btn-next" id="submit-btn"><span class="t" data-en="pay deposit" data-nl="betaal aanbetaling">betaal aanbetaling</span></button>
+        </div>
+      </div>
+    </form>
+
+    <div class="contact-alt reveal">
+      <span class="contact-alt-text t" data-en="prefer to message directly?" data-nl="liever direct berichten?">liever direct berichten?</span>
+      <a class="wa-btn" href="https://wa.me/31616120895?text=Hi%2C%20I%27d%20like%20a%20repair%20quote.%20I%27ll%20send%20some%20photos." target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.118 1.528 5.847L.057 23.886a.5.5 0 0 0 .611.61l6.084-1.46A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.504-5.23-1.383l-.374-.218-3.873.93.958-3.801-.236-.385A9.946 9.946 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        whatsapp
+      </a>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:hello.knitfix@gmail.com" class="contact-link"><span class="contact-link-label">email</span><span class="contact-link-val">hello.knitfix@gmail.com</span></a>
+      <a href="https://instagram.com/knitfix.nl" target="_blank" rel="noreferrer" class="contact-link"><span class="contact-link-label">instagram</span><span class="contact-link-val">@knitfix.nl</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span>© <span id="year">2026</span> knitfix</span>
+      <em class="t" data-en="all by hand. no machines." data-nl="alles met de hand. geen machines.">alles met de hand. geen machines.</em>
+      <a href="/privacy.html" class="t" data-en="privacy policy" data-nl="privacybeleid" style="font-size:10px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">privacybeleid</a>
+    </div>
+    <div class="footer-legal">
+      <span><span class="lbl t" data-en="trade name" data-nl="handelsnaam">handelsnaam</span> knitfix</span>
+      <span><span class="lbl">kvk</span> 42013270</span>
+      <span><span class="lbl t" data-en="vat" data-nl="btw">btw</span> NL005433323B97</span>
+      <span><span class="lbl t" data-en="legal form" data-nl="rechtsvorm">rechtsvorm</span> <span class="t" data-en="sole trader" data-nl="eenmanszaak">eenmanszaak</span></span>
+    </div>
+  </div>
+</footer>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -465,10 +565,21 @@
   (function () {
     var buttons = document.querySelectorAll(".lang-button");
     var els = document.querySelectorAll(".t");
+    var placeholderEls = document.querySelectorAll("[data-placeholder-en],[data-placeholder-nl]");
     function setLang(lang) {
       document.documentElement.lang = lang;
       buttons.forEach(function (btn) { btn.classList.toggle("active", btn.dataset.lang === lang); });
-      els.forEach(function (el) { var val = el.dataset[lang]; if (val !== undefined) el.textContent = val; });
+      document.querySelectorAll(".t").forEach(function (el) {
+        var val = el.dataset[lang];
+        if (val === undefined) return;
+        if (el.tagName === "OPTION") el.textContent = val;
+        else el.innerHTML = val;
+      });
+      placeholderEls.forEach(function (el) {
+        var key = "placeholder" + lang.charAt(0).toUpperCase() + lang.slice(1);
+        var val = el.dataset[key];
+        if (val !== undefined) el.setAttribute("placeholder", val);
+      });
       try { localStorage.setItem("knitfix-lang", lang); } catch (e) {}
     }
     buttons.forEach(function (btn) { btn.addEventListener("click", function () { setLang(btn.dataset.lang); }); });
@@ -476,8 +587,6 @@
     try { var s = localStorage.getItem("knitfix-lang"); if (s === "nl" || s === "en") init = s; } catch (e) {}
     setLang(init);
   })();
-
-
 
   (function () {
     document.body.classList.add("js-ready");
@@ -494,27 +603,48 @@
     var currentStep = 1;
     function showStep(n) {
       var back = n < currentStep;
-      document.querySelectorAll(".form-step").forEach(function (s) { s.classList.remove("active","going-back"); });
+      document.querySelectorAll(".form-step").forEach(function (s) { s.classList.remove("active", "going-back"); });
       var next = document.querySelector('.form-step[data-step="' + n + '"]');
       if (back) next.classList.add("going-back");
       next.classList.add("active");
       document.querySelectorAll(".step-dot").forEach(function (d) { var ds = parseInt(d.dataset.step); d.classList.toggle("active", ds === n); d.classList.toggle("done", ds < n); });
-      document.querySelectorAll(".step-line").forEach(function (l,i){ l.classList.toggle("filled", i < n-1); });
+      document.querySelectorAll(".step-line").forEach(function (l, i) { l.classList.toggle("filled", i < n - 1); });
       currentStep = n;
       var section = document.getElementById("book");
-      if (section) window.scrollTo({ top: section.offsetTop - 72, behavior: "smooth" });
+      if (section) { var rect = section.getBoundingClientRect(); if (rect.top < 0) window.scrollTo({ top: section.offsetTop - 72, behavior: "smooth" }); }
     }
     function showError(msg) { errEl.textContent = msg; errEl.classList.add("visible"); window.clearTimeout(errEl._t); errEl._t = window.setTimeout(function () { errEl.classList.remove("visible"); }, 5000); }
+    var MAX_ITEMS = 8;
+    var itemsEl = document.getElementById("items");
+    var addBtn = document.getElementById("add-item");
+    var tpl = itemsEl.querySelector("[data-item]").cloneNode(true);
+    function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function rows() { return Array.prototype.slice.call(itemsEl.querySelectorAll("[data-item]")); }
+    function renumber() {
+      var list = rows();
+      list.forEach(function (r, i) { r.querySelector(".item-remove").hidden = list.length === 1; });
+      addBtn.hidden = list.length >= MAX_ITEMS;
+    }
+    function wire(r) { r.querySelector(".item-remove").addEventListener("click", function () { r.remove(); renumber(); }); }
+    wire(rows()[0]);
+    addBtn.addEventListener("click", function () {
+      var r = tpl.cloneNode(true);
+      var lang = document.documentElement.lang === "en" ? "en" : "nl";
+      r.querySelectorAll(".t").forEach(function (el) { var v = el.dataset[lang]; if (v !== undefined) el.textContent = v; });
+      itemsEl.appendChild(r); wire(r); renumber();
+      r.querySelector("select").focus();
+    });
+    function readItems() { return rows().map(function (r) { return { garment_type: r.querySelector("select").value }; }); }
     function collectData() {
       var data = {};
       form.querySelectorAll("[name]").forEach(function (el) { if (el.type === "radio") { if (el.checked) data[el.name] = el.value; } else data[el.name] = el.value.trim(); });
+      data.items = readItems();
       return data;
     }
     function validateStep1() {
       var d = collectData();
-      if (!d.garment_type) { showError("Kies een type kledingstuk."); return false; }
-      if (!d.material) { showError("Kies het materiaal."); return false; }
-      if (!d.damage_type) { showError("Kies het type schade."); return false; }
+      for (var i = 0; i < d.items.length; i++) { if (!d.items[i].garment_type) { showError("Kies een kledingstuk in elke regel."); return false; } }
+      if (!d.damage_description) { showError("Beschrijf kort wat er moet gebeuren."); return false; }
       if (!d.repair_preference) { showError("Kies een reparatiestijl."); return false; }
       return true;
     }
@@ -531,14 +661,14 @@
     function buildSummary() {
       var d = collectData();
       var rows = [
-        ["kledingstuk", d.garment_type], ["materiaal", d.material], ["schade", d.damage_type],
-        d.damage_description ? ["omschrijving", d.damage_description] : null,
-        ["reparatiestijl", d.repair_preference], ["naam", d.name], ["e-mail", d.email],
+        [d.items.length > 1 ? d.items.length + " stukken" : "kledingstuk", d.items.map(function (it) { return it.garment_type; }).join(", ")],
+        ["omschrijving", d.damage_description],
+        ["reparatiestijl", ({ "invisible": "onzichtbaar", "visible is fine": "zichtbaar is ok", "no repair / not sure": "geen reparatie / weet ik nog niet" })[d.repair_preference] || d.repair_preference], ["naam", d.name], ["e-mail", d.email],
         d.phone ? ["telefoon", d.phone] : null,
-        ["retouradres", d.street + " " + d.house_number + ", " + d.postal_code + " " + d.city],
+        ["adres", d.street + " " + d.house_number + ", " + d.postal_code + " " + d.city],
       ].filter(Boolean);
       document.getElementById("form-summary-content").innerHTML = rows.map(function (r) {
-        return '<div class="summary-row"><span class="summary-label">' + r[0] + '</span><span class="summary-value">' + r[1] + '</span></div>';
+        return '<div class="summary-row"><span class="summary-label">' + esc(r[0]) + '</span><span class="summary-value">' + esc(r[1]) + '</span></div>';
       }).join("");
     }
     document.querySelectorAll(".btn-next").forEach(function (btn) {
@@ -565,21 +695,12 @@
       })
         .then(function (res) { return res.json(); })
         .then(function (json) {
-          if (json.url) {
-            window.location.href = json.url;
-          } else {
-            showError(json.error || "Er is iets misgegaan. Probeer opnieuw.");
-            btn.textContent = "bevestig & betaal →";
-            btn.disabled = false;
-          }
+          if (json.url) { window.location.href = json.url; }
+          else { showError(json.error || "Er is iets misgegaan. Probeer opnieuw."); btn.textContent = "bevestig & betaal →"; btn.disabled = false; }
         })
-        .catch(function () {
-          showError("Er is iets misgegaan. Probeer opnieuw.");
-          btn.textContent = "bevestig & betaal →";
-          btn.disabled = false;
-        });
+        .catch(function () { showError("Er is iets misgegaan. Probeer opnieuw."); btn.textContent = "bevestig & betaal →"; btn.disabled = false; });
     });
   })();
-  </script>
+</script>
 </body>
 </html>

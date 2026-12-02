@@ -27,6 +27,20 @@ function generateRef() {
   return `KF-${yymm}-${rand}`;
 }
 
+/* ── several pieces under one deposit ──
+   the form sends items: [{ garment_type }] plus one shared description and
+   repair style. we fold them into the existing single-garment fields so the
+   admin panel, emails and moneybird keep working unchanged. */
+const MAX_ITEMS = 8;
+const clip = (v, n) => String(v || "").substring(0, n);
+
+function readItems(body) {
+  if (Array.isArray(body.items)) {
+    return body.items.slice(0, MAX_ITEMS).map((it) => String((it && it.garment_type) || "").trim());
+  }
+  return [String(body.garment_type || "").trim()]; // old single-garment payload
+}
+
 module.exports = async function handler(req, res) {
   // GET = long-lived emailed payment link (/api/pay is rewritten here)
   if (req.method === "GET") return payHandler(req, res);
@@ -39,14 +53,19 @@ module.exports = async function handler(req, res) {
   try { body = await parseBody(req); }
   catch { return res.status(400).json({ error: "Invalid request body" }); }
 
-  const {
-    name, email, phone,
-    garment_type, material, damage_type, damage_description, repair_preference,
-    street, house_number, postal_code, city,
-  } = body;
+  const { name, email, phone, damage_description, repair_preference, street, house_number, postal_code, city } = body;
+
+  /* ── pieces ── */
+  const garments = readItems(body);
+  if (!garments.length || garments.some((g) => !g)) {
+    return res.status(400).json({ error: "Kies een kledingstuk voor elk stuk." });
+  }
+  const garment_type = garments.length === 1 ? garments[0] : clip(`${garments.length} stuks: ${garments.join(" + ")}`, 300);
+  const material = body.material || "n.t.b.";       // assessed in the atelier
+  const damage_type = body.damage_type || "zie omschrijving";
 
   /* ── validation ── */
-  const required = { name, email, garment_type, material, damage_type, repair_preference, street, house_number, postal_code, city };
+  const required = { name, email, damage_description, repair_preference, street, house_number, postal_code, city };
   for (const [key, val] of Object.entries(required)) {
     if (!val || !String(val).trim()) {
       return res.status(400).json({ error: `Veld verplicht: ${key}` });
@@ -70,8 +89,8 @@ module.exports = async function handler(req, res) {
           price_data: {
             currency: "eur",
             product_data: {
-              name: "KnitFix — Reparatie Aanbetaling",
-              description: `${garment_type} (${material}) · retourverzending inbegrepen`,
+              name: "KnitFix · aanbetaling",
+              description: clip(`${garment_type} · verzending heen en terug inbegrepen`, 300),
             },
             unit_amount: 3000, // €30.00
           },
@@ -89,7 +108,8 @@ module.exports = async function handler(req, res) {
         garment_type:       garment_type,
         material:           material,
         damage_type:        damage_type,
-        damage_description: String(damage_description || "").substring(0, 490),
+        damage_description: clip(damage_description, 490),
+        item_count:         String(garments.length),
         repair_preference:  repair_preference,
         street:             street,
         house_number:       house_number,

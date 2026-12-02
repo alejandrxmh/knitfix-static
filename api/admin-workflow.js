@@ -20,6 +20,8 @@
  *   shipped_at                  number   (ms timestamp, or null/0 to clear)
  *   final_invoice_sent_at       number   (ms timestamp, or null/0 to clear)
  *   final_total                 number   (total price in €)
+ *   arrived_at                  number   (ms timestamp the piece arrived, or null/0 to clear)
+ *   repaired_at                 number   (ms timestamp the repair was finished, or null/0 to clear)
  *   review_sent                 boolean  (sets kf_review_sent + kf_review_sent_at)
  *   review_sent_at              number   (ms timestamp, or null/0 to clear)
  *
@@ -113,6 +115,16 @@ module.exports = async function handler(req, res) {
       }
       meta.kf_final_total = String(n);
     }
+  }
+
+  // 6b. Piece arrived at the atelier (ms timestamp, or null/0 to clear)
+  if (b.arrived_at !== undefined) {
+    meta.kf_arrived_at = tsString(b.arrived_at);
+  }
+
+  // 6c. Repair finished (ms timestamp, or null/0 to clear)
+  if (b.repaired_at !== undefined) {
+    meta.kf_repaired_at = tsString(b.repaired_at);
   }
 
   // 7. Outbound tracking

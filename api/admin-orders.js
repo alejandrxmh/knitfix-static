@@ -95,8 +95,24 @@ module.exports = async function handler(req, res) {
 
   const orders = [];
 
+  // A final quote is paid through its own checkout session (ref "KF-xxxx-FINAL",
+  // a copy of the original metadata). Collect those first and attach them to
+  // the original order instead of listing them as a separate order.
+  const isFinal = (s) => s.metadata?.is_final_payment === "true" || /-FINAL$/.test(s.metadata?.reference_code || "");
+  const finals = {};
+  for (const s of allSessions) {
+    if (s.payment_status !== "paid" || !isFinal(s)) continue;
+    const base = s.metadata.reference_code.replace(/-FINAL$/, "");
+    if (!finals[base] || s.created > finals[base].created) finals[base] = { created: s.created, amount: s.amount_total };
+  }
+  const seen = new Set();
+
   for (const s of allSessions) {
     if (s.payment_status !== "paid" || !s.metadata?.reference_code) continue;
+    if (isFinal(s)) continue;                       // shown on the original order
+    if (seen.has(s.metadata.reference_code)) continue; // a ref paid twice: list once
+    seen.add(s.metadata.reference_code);
+    const fin = finals[s.metadata.reference_code] || null;
 
     const pi = s.payment_intent;
     const status     = pi?.metadata?.kf_status || "ontvangen";
@@ -107,6 +123,8 @@ module.exports = async function handler(req, res) {
     const inboundTracking  = pi?.metadata?.kf_inbound_tracking  || null;
     const inboundLabelSent = pi?.metadata?.kf_inbound_label_sent ? parseInt(pi.metadata.kf_inbound_label_sent) : null;
     const outboundTracking = pi?.metadata?.kf_outbound_tracking || null;
+    const arrivedAt        = pi?.metadata?.kf_arrived_at ? parseInt(pi.metadata.kf_arrived_at) : null;
+    const repairedAt       = pi?.metadata?.kf_repaired_at ? parseInt(pi.metadata.kf_repaired_at) : null;
     const finalInvoiceSent = pi?.metadata?.kf_final_invoice_sent ? parseInt(pi.metadata.kf_final_invoice_sent) : null;
     const finalTotal       = pi?.metadata?.kf_final_total ? parseFloat(pi.metadata.kf_final_total) : null;
     const archived         = pi?.metadata?.kf_archived === "true";
@@ -121,7 +139,7 @@ module.exports = async function handler(req, res) {
         const name = (s.metadata.customer_name || "").split(" ")[0];
         await resend.emails.send({
           from:     "KnitFix <hello@knitfix.nl>",
-          reply_to: "hello@knitfix.nl",
+          reply_to: "hello.knitfix@gmail.com",
           to:       s.metadata.customer_email,
           subject:  "Hoe was je KnitFix ervaring?",
           html:     reviewEmailHtml(name, s.metadata.reference_code),
@@ -162,11 +180,17 @@ module.exports = async function handler(req, res) {
       inbound_tracking:    inboundTracking,
       inbound_label_sent:  inboundLabelSent,
       outbound_tracking:   outboundTracking,
+      arrived_at:          arrivedAt,
+      repaired_at:         repairedAt,
       final_invoice_sent:  finalInvoiceSent,
       final_total:         finalTotal,
       shipped_at:          shippedAt,
       archived,
       archived_at:         archivedAt,
+      item_count:          parseInt(s.metadata.item_count || "1", 10) || 1,
+      final_paid:          !!fin,
+      final_paid_at:       fin ? fin.created * 1000 : null,
+      final_paid_amount:   fin ? (fin.amount / 100).toFixed(2) : null,
     });
   }
 

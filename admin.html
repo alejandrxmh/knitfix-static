@@ -6,7 +6,7 @@
 <title>KnitFix · Dashboard</title>
 <link rel="icon" href="/favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -62,7 +62,7 @@ body{font-family:var(--font);background:var(--linen);color:var(--ink);min-height
 .pill .pill-count{display:inline-block;margin-left:6px;padding:1px 6px;background:var(--parchment);color:var(--stone);border-radius:999px;font-size:10px;font-weight:500}
 .pill.active .pill-count{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)}
 .filter-spacer{flex:1}
-.archive-toggle{font-size:11px;letter-spacing:0.06em;color:var(--stone);cursor:pointer;border:none;background:none;font:inherit;padding:6px 0;transition:color 0.15s;display:flex;align-items:center;gap:6px}
+.archive-toggle{font:inherit;font-size:11px;letter-spacing:0.06em;color:var(--stone);cursor:pointer;border:none;background:none;padding:6px 0;transition:color 0.15s;display:flex;align-items:center;gap:6px}
 .archive-toggle:hover{color:var(--ink)}
 .archive-toggle.on{color:var(--terracotta)}
 .archive-toggle-dot{width:6px;height:6px;border-radius:50%;background:var(--dust)}
@@ -87,7 +87,14 @@ td{padding:12px 14px;vertical-align:middle;overflow:hidden;text-overflow:ellipsi
 .col-customer{width:20%}
 .col-next{width:180px}
 .col-amount{width:80px}
-.col-date{width:70px}
+.col-date{width:96px}
+tr.group-row{cursor:default;background:var(--linen)!important;border-bottom:0.5px solid var(--dust)}
+tr.group-row td{padding:16px 14px 8px}
+.group-title{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.group-count{display:inline-block;min-width:18px;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--white);border:0.5px solid var(--dust);font-size:10px;color:var(--stone);text-align:center}
+.group-sub{font-size:11px;color:var(--stone);margin-left:10px;text-transform:none;letter-spacing:0}
+.wait{font-size:12px;color:var(--stone);white-space:nowrap}
+.wait.late{color:var(--terracotta);font-weight:500}
 
 /* Status + next-action combo in table */
 .next-action{display:flex;flex-direction:column;gap:3px}
@@ -201,6 +208,80 @@ td{padding:12px 14px;vertical-align:middle;overflow:hidden;text-overflow:ellipsi
   #detail-panel{width:100%}
   .col-next{display:none}
 }
+
+/* ── ORDERS TABLE (restyled) ────────────────────────────────────────
+   same layout as before: stats, filter pills, one table.
+   terracotta only means "late" or "needs you". */
+:root{--paper:#fbfaf7;--rule:#e4ded5;--muted:#6b645c;--serif:'Fraunces',Georgia,serif}
+.topbar{background:var(--paper);border-bottom:1px solid var(--rule);padding:14px 32px}
+.logo{font-family:var(--serif);font-size:21px;letter-spacing:0;text-transform:none;font-weight:400}
+.logo span{color:var(--ink)}
+.logo em{font-style:italic;color:var(--terracotta)}
+.logo small{font-family:var(--font);font-size:13px;color:var(--muted);margin-left:10px}
+.topbar-actions{gap:10px}
+.search{font:inherit;font-size:13px;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--linen);width:230px;color:var(--ink)}
+.search:focus{outline:none;border-color:var(--ink)}
+.new-quote-btn,.logout-btn{font:inherit;font-size:13px;letter-spacing:0;text-transform:none;min-height:36px;padding:7px 16px;border-radius:999px;cursor:pointer}
+.new-quote-btn{background:#efe8de;color:var(--ink);border:1px solid #d8cdbf}
+.new-quote-btn:hover{background:#efe8de;color:var(--ink);border-color:var(--ink)}
+.logout-btn{background:none;border:0;color:var(--muted)}
+.logout-btn:hover{color:var(--ink)}
+.page{max-width:1360px;margin:0 auto;padding:28px 32px 60px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.kpi{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px 22px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s}
+.kpi:hover{border-color:var(--ink)}
+.kpi-label{font-size:13px;color:var(--muted)}
+.kpi-val{font-family:var(--serif);font-weight:300;font-size:38px;line-height:1.1;margin:6px 0 4px}
+.kpi-sub{font-size:12px;color:var(--muted)}
+.kpi-sub.late{color:var(--terracotta)}
+.kpi.hot{border-color:var(--terracotta)}
+.kpi.on{box-shadow:0 0 0 2px #cbbfae}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.pill{font:inherit;font-size:13px;letter-spacing:0;padding:7px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.pill:hover:not(.active){border-color:var(--ink)}
+.pill.active{background:#ece5da;color:var(--ink);border-color:#cbbfae}
+.pill .pill-count{background:none;padding:0;font-size:12px;color:var(--muted);font-weight:400;margin:0}
+.pill.active .pill-count{color:var(--muted);background:none}
+.phase{font-size:12px;color:var(--muted);margin:0 2px 0 12px;padding-left:12px;border-left:1px solid var(--rule)}
+.pill .late-dot{width:7px;height:7px;border-radius:50%;background:var(--terracotta)}
+.toolbar .spacer{flex:1}
+.toolbar .link{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.toolbar .link:hover,.toolbar .link.on{color:var(--ink)}
+
+.tbl{background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.tbl thead th{background:var(--linen);text-align:left;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.tbl tbody tr{border-bottom:1px solid var(--rule);cursor:pointer}
+.tbl tbody tr:last-child{border-bottom:0}
+.tbl tbody tr:hover{background:#f7f4ef}
+.tbl td{padding:14px 16px;vertical-align:middle;overflow:hidden}
+.tbl tr.dim{opacity:.55}
+.c-who{width:24%}.c-what{width:auto}.c-status{width:250px}.c-paid{width:96px;text-align:right}.c-when{width:160px}
+th.c-paid{text-align:right}
+.who{font-family:var(--serif);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.what{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref{font-family:var(--font);font-size:12px;color:var(--muted)}
+.status{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stage{display:inline-flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.stage i{width:8px;height:8px;border-radius:50%;background:var(--dust);flex:none}
+.stage.you i{background:var(--ink)}
+.stage.late i{background:var(--terracotta)}
+.stage.done i{background:#8aa07a}
+.go{font:inherit;font-size:12px;background:#efe8de;color:var(--ink);border:1px solid #d8cdbf;border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
+.go:hover{border-color:var(--ink)}
+.go.q{background:transparent;color:var(--ink);border:1px solid var(--rule);text-decoration:none}
+.go.q:hover{border-color:var(--ink)}
+.paid{font-family:var(--serif);font-size:15px;text-align:right;white-space:nowrap}
+.when{font-size:12px;color:var(--muted);line-height:1.35}
+.when.late{color:var(--terracotta)}
+.empty-row td{padding:40px;text-align:center;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:15px;cursor:default}
+.go:focus-visible,.pill:focus-visible,.kpi:focus-visible,.tbl tbody tr:focus-visible{outline:2px solid var(--terracotta);outline-offset:2px}
+@media (max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.c-what{display:none}.search{width:150px}}
+@media (max-width:640px){.page{padding:20px 14px 50px}.c-when,.c-paid{display:none}.c-who{width:auto}.c-status{width:132px}.who{white-space:normal}.go{display:none}.search{display:none}.logo small{display:none}.kpi-val{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -219,72 +300,38 @@ td{padding:12px 14px;vertical-align:middle;overflow:hidden;text-overflow:ellipsi
 <!-- DASHBOARD -->
 <div id="dashboard">
   <div class="topbar">
-    <div class="logo"><span>knitfix</span> · orders</div>
+    <div class="logo"><span>knit</span><em>fix</em><small>orders</small></div>
     <div class="topbar-actions">
-      <button class="new-quote-btn" onclick="toggleQuotePanel()">+ new quote</button>
-      <button class="logout-btn" onclick="logout()">Sign out</button>
+      <input class="search" id="search" type="search" placeholder="find a name or ref" aria-label="find an order" oninput="applyFilter()"/>
+      <button class="new-quote-btn" onclick="toggleQuotePanel()">new quote</button>
+      <button class="logout-btn" onclick="logout()">sign out</button>
     </div>
   </div>
 
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-label">Total</div>
-      <div class="stat-val" id="s-total">&mdash;</div>
-      <div class="stat-sub">active orders</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Needs action</div>
-      <div class="stat-val" id="s-action">&mdash;</div>
-      <div class="stat-sub">waiting on you</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Awaiting quote</div>
-      <div class="stat-val" id="s-quote-pending">&mdash;</div>
-      <div class="stat-sub">paid, no quote sent</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">Revenue</div>
-      <div class="stat-val" id="s-revenue">&mdash;</div>
-      <div class="stat-sub">deposits received</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="filter-bar">
-      <button class="pill active" data-filter="all" onclick="filter('all',this)">All <span class="pill-count" id="c-all">0</span></button>
-      <button class="pill" data-filter="action" onclick="filter('action',this)">Needs action <span class="pill-count" id="c-action">0</span></button>
-      <button class="pill" data-filter="ontvangen" onclick="filter('ontvangen',this)">Received <span class="pill-count" id="c-ontvangen">0</span></button>
-      <button class="pill" data-filter="quoted" onclick="filter('quoted',this)">Quoted <span class="pill-count" id="c-quoted">0</span></button>
-      <button class="pill" data-filter="verzonden" onclick="filter('verzonden',this)">Shipped <span class="pill-count" id="c-verzonden">0</span></button>
-      <div class="filter-spacer"></div>
-      <button class="archive-toggle" id="export-csv-btn" onclick="exportOrdersCsv()" title="Download visible orders as CSV" style="margin-right:14px">
-        <span class="archive-toggle-dot" style="background:var(--terracotta)"></span>
-        <span>Export CSV</span>
-      </button>
-      <button class="archive-toggle" id="archive-toggle" onclick="toggleArchived()">
-        <span class="archive-toggle-dot"></span>
-        <span id="archive-toggle-text">Show archived</span>
-      </button>
+  <main class="page">
+    <div class="kpis">
+      <button class="kpi" id="k-you" data-f="you" onclick="filter('you')"><div class="kpi-label">needs you</div><div class="kpi-val" id="v-you">0</div><div class="kpi-sub" id="s-you"></div></button>
+      <button class="kpi" data-f="quote" onclick="filter('quote')"><div class="kpi-label">to quote</div><div class="kpi-val" id="v-quote">0</div><div class="kpi-sub" id="s-quote">pieces at the atelier</div></button>
+      <button class="kpi" data-f="unpaid" onclick="filter('unpaid')"><div class="kpi-label">quotes not paid yet</div><div class="kpi-val" id="v-unpaid">&euro;0</div><div class="kpi-sub" id="s-unpaid"></div></button>
+      <div class="kpi" style="cursor:default"><div class="kpi-label" id="l-month">received this month</div><div class="kpi-val" id="v-month">&euro;0</div><div class="kpi-sub">deposits and balances</div></div>
     </div>
 
-    <div class="table-wrap">
-      <div class="loading" id="loading">Loading orders...</div>
-      <table id="orders-table" style="display:none">
-        <thead>
-          <tr>
-            <th class="col-ref">Ref</th>
-            <th class="col-order">Order</th>
-            <th class="col-customer">Customer</th>
-            <th class="col-next">Next step</th>
-            <th class="col-amount">Deposit</th>
-            <th class="col-date">Date</th>
-          </tr>
-        </thead>
-        <tbody id="orders-body"></tbody>
+    <div class="toolbar" id="pills"></div>
+
+    <div class="loading" id="loading">loading orders</div>
+    <div class="tbl">
+      <table>
+        <thead><tr>
+          <th class="c-who">customer</th>
+          <th class="c-what">order</th>
+          <th class="c-status">status</th>
+          <th class="c-paid">paid</th>
+          <th class="c-when">waiting</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
       </table>
-      <div class="empty" id="empty" style="display:none;padding:40px;text-align:center;color:var(--stone);font-size:13px">No orders found</div>
     </div>
-  </div>
+  </main>
 </div>
 
 <!-- DETAIL PANEL -->
@@ -573,6 +620,68 @@ function fmtShortDate(ts){
  * longer shows in-progress / ready as separate states — the quote IS the
  * commitment, and the next visible step is shipping.
  */
+// ─── WHERE AN ORDER IS ──────────────────────────────────────────────────
+// Decided only by what has actually happened.
+const DAY = 86400000, HOUR = 3600000;
+function arrived(o){ return !!o.arrived_at || !!o.final_invoice_sent || (STATUS_RANK[o.status] || 0) >= 1; }
+function stageOf(o){
+  if (o.status === 'verzonden') return 'shipped';
+  if (o.final_paid) return o.repaired_at ? 'ready' : 'repair';
+  if (o.final_invoice_sent) return 'unpaid';
+  if (arrived(o)) return 'quote';
+  if (o.inbound_label_sent) return 'transit';
+  return 'label';
+}
+function readyTs(o){ return o.ready_by ? new Date(o.ready_by + 'T12:00:00').getTime() : null; }
+function totalPaid(o){ return parseFloat(o.amount) + (o.final_paid_amount ? parseFloat(o.final_paid_amount) : 0); }
+function first(o){ return String(o.name || '').split(' ')[0] || 'someone'; }
+function piece(o){
+  const g = String(o.garment || '');
+  const m = g.match(/^(\d+) stuks/);
+  if (m) return WORDS[+m[1]] + ' pieces';
+  return g.split(' / ')[0].replace('other knitwear','piece').replace('hat, scarf or accessory','accessory');
+}
+const WORDS = ['no','one','two','three','four','five','six','seven','eight','nine','ten'];
+function word(n){ return WORDS[n] || String(n); }
+function dayName(ts){ return new Date(ts).toLocaleDateString('en-GB',{weekday:'long'}).toLowerCase(); }
+function shortDate(ts){ return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).toLowerCase(); }
+function ago(ts){
+  const ms = Date.now() - ts;
+  if (ms < HOUR) return 'just now';
+  if (ms < DAY) { const h = Math.floor(ms/HOUR); return h + (h === 1 ? ' hour ago' : ' hours ago'); }
+  const d = Math.floor(ms/DAY); return d === 1 ? 'yesterday' : d + ' days ago';
+}
+function whenReady(ts){
+  const days = Math.round((new Date(new Date(ts).toDateString()) - new Date(new Date().toDateString())) / DAY);
+  if (days < 0) return { text: 'was due ' + shortDate(ts), late: true };
+  if (days === 0) return { text: 'due today', late: false };
+  if (days === 1) return { text: 'due tomorrow', late: false };
+  if (days < 7) return { text: 'due ' + dayName(ts), late: false };
+  return { text: 'due ' + shortDate(ts), late: false };
+}
+// what to say under each order, and whether it is late
+function noteFor(o){
+  const st = stageOf(o), now = Date.now();
+  if (st === 'label') {
+    const due = o.paid_at + 2*DAY, left = due - now;
+    if (left < 0) return { text: 'deposit paid ' + ago(o.paid_at) + '. label is late.', late: true };
+    const h = Math.ceil(left / HOUR);
+    return { text: 'deposit paid ' + ago(o.paid_at) + '. label due within ' + h + ' hours.', late: false };
+  }
+  if (st === 'transit') return { text: 'label sent ' + ago(o.inbound_label_sent) + (o.inbound_tracking ? '' : '. no tracking code saved') , late: now - o.inbound_label_sent > 10*DAY };
+  if (st === 'quote')   { const t = o.arrived_at || o.inbound_label_sent || o.paid_at; return { text: (o.arrived_at ? 'arrived ' : 'with you since ') + ago(t) + '. work starts the week after arrival.', late: now - t > 7*DAY }; }
+  if (st === 'unpaid')  return { text: 'quote sent, not paid yet', late: false };
+  if (st === 'ready')   return { text: 'repaired ' + ago(o.repaired_at) + '. ready to ship.', late: false };
+  if (st === 'repair')  { if (!o.ready_by) return { text: 'paid ' + ago(o.final_paid_at) + '. no ready-by date set.', late: false }; const r = whenReady(readyTs(o)); return { text: 'paid. ' + r.text + '.', late: r.late }; }
+  if (st === 'shipped') {
+    if (o.review_sent) return { text: 'sent ' + shortDate(o.shipped_at) + ', review asked', late: false };
+    const rd = (o.shipped_at || now) + 14*DAY;
+    return rd < now ? { text: 'sent ' + shortDate(o.shipped_at) + ', review email did not go out', late: true } : { text: 'sent ' + shortDate(o.shipped_at) + ', review email on ' + shortDate(rd), late: false };
+  }
+  return { text: '', late: false };
+}
+function fmtEur(n){ return (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0).replace('.', ','); }
+
 function buildSteps(o){
   const hasLabelSent   = !!o.inbound_label_sent;
   const hasFinalQuote  = !!o.final_invoice_sent;
@@ -595,7 +704,10 @@ function buildSteps(o){
   const steps = [
     { key:'paid',     label:'Paid',        state:'done', time: fmtShortDate(o.paid_at) },
     { key:'label',    label:'Label sent',  state: hasLabelSent ? 'done' : (isPastLabel ? 'skipped' : 'future'), time: hasLabelSent ? fmtShortDate(o.inbound_label_sent) : '' },
+    { key:'arrived',  label:'Arrived',     state: arrived(o) ? 'done' : 'future', time: o.arrived_at ? fmtShortDate(o.arrived_at) : '' },
     { key:'quote',    label:'Final quote', state: hasFinalQuote ? 'done' : 'future', time: hasFinalQuote ? fmtShortDate(o.final_invoice_sent) : '', extra: readyByExtra },
+    { key:'balance',  label:'Balance paid', state: o.final_paid ? 'done' : 'future', time: o.final_paid ? fmtShortDate(o.final_paid_at) : '' },
+    { key:'repaired', label:'Repaired',    state: o.repaired_at || o.status === 'verzonden' ? 'done' : 'future', time: o.repaired_at ? fmtShortDate(o.repaired_at) : '' },
     { key:'shipped',  label:'Shipped',     state: isShipped ? 'done' : 'future', time: isShipped ? fmtShortDate(o.shipped_at) : '' },
     { key:'review',   label:'Review sent', state: hasReviewSent ? 'done' : (o.archived ? 'skipped' : 'future'), time: hasReviewSent ? fmtShortDate(o.review_sent_at) : '' },
     { key:'done',     label:'Archived',    state: o.archived ? 'done' : 'future', time: o.archived ? fmtShortDate(o.archived_at) : '' },
@@ -631,13 +743,26 @@ function nextAction(o){
     return { key:'unarchive', label:'Restore from archive', type:'unarchive', hint:'This order is archived and hidden from the main view.' };
   }
   if (o.status === 'ontvangen' && !o.inbound_label_sent){
-    return { key:'send-label', label:'Send shipping label', type:'modal-label', hint:"Email the customer a PostNL label so they can send their garment to you. Or skip this if they're bringing it in person." };
+    return { key:'send-label', label:'Send shipping label', type:'modal-label', hint:"Email the customer a PostNL label so they can send their pieces to you. Promised within 48 hours of the deposit." };
+  }
+  // Label sent, parcel not here yet
+  if (o.inbound_label_sent && !arrived(o)){
+    return { key:'mark-arrived', label:'Mark as arrived', type:'arrived', hint:'Tap this when the parcel is at the atelier. The order then moves to your to-do list as a quote to write.' };
   }
   // Ready for final quote — garment is here (label sent or in-person), quote not yet sent
   if (!o.final_invoice_sent && (o.status === 'ontvangen' || o.status === 'in behandeling' || o.status === 'klaar')){
     return { key:'final-quote', label:'Send final quote', type:'modal-invoice', hint:'Inspect the garment, then send the customer a quote with the total price and the date it will be ready by. Repair starts once they pay the balance.' };
   }
-  // Quote sent, waiting to ship
+  // Quote sent, balance not paid yet: nothing to do but wait
+  if (o.final_invoice_sent && !o.final_paid && o.status !== 'verzonden'){
+    const d = Math.floor((Date.now() - o.final_invoice_sent) / DAY);
+    return { key:'await-payment', label:'Waiting for payment', type:'wait', hint:`Quote sent, balance not paid yet. The repair starts once it is paid. (Paid outside Stripe? Ship from the workflow editor.)` };
+  }
+  // Balance paid, repair not finished yet
+  if (o.final_paid && !o.repaired_at && o.status !== 'verzonden'){
+    return { key:'mark-repaired', label:'Mark as repaired', type:'repaired', hint:'Tap this when the repair is finished. The order then moves to "ready to ship".' };
+  }
+  // Balance paid, repair and ship back
   if (o.final_invoice_sent && (o.status === 'in behandeling' || o.status === 'klaar')){
     return { key:'ship', label:'Ship to customer', type:'modal-ship', hint:'Upload the outbound PostNL label PDF and tracking code. Sends the customer an email with tracking + marks the order as shipped.' };
   }
@@ -665,12 +790,13 @@ function nextActionShort(o){
     'final-quote':    'Send quote',
     'ship':           'Ship to customer',
     'request-review': 'Request review',
+    'await-payment':  'Awaiting payment',
     'archive':        'Archive',
     'unarchive':      'Archived',
     'noop':           'Done',
   };
   // Review within the 14-day auto-send window: show as passive wait, not "todo"
-  let done = a.key === 'noop' || a.key === 'unarchive';
+  let done = a.key === 'noop' || a.key === 'unarchive' || a.key === 'await-payment';
   let text = SHORT[a.key] || a.label;
   if (a.key === 'request-review') {
     const days = o.shipped_at ? Math.floor((Date.now() - o.shipped_at) / 86400000) : 0;
@@ -710,93 +836,163 @@ async function loadOrders(){
   const {orders} = await res.json();
   allOrders = orders || [];
   document.getElementById('loading').style.display='none';
-  document.getElementById('orders-table').style.display='table';
   updateStats();
   applyFilter();
 }
 
+function needsYou(o){
+  if (o.archived) return false;
+  const st = stageOf(o);
+  if (st === 'label' || st === 'quote' || st === 'repair' || st === 'ready') return true;
+  if (st === 'shipped') return !o.review_sent && o.shipped_at && Date.now() - o.shipped_at >= 14*DAY;
+  return false;
+}
+function urgency(o){
+  const st = stageOf(o), n = noteFor(o);
+  let due;
+  if (st === 'label') due = o.paid_at + 2*DAY;
+  else if (st === 'repair') due = readyTs(o) || (o.final_paid_at + 14*DAY);
+  else if (st === 'ready') due = o.repaired_at;
+  else if (st === 'quote') due = (o.arrived_at || o.inbound_label_sent || o.paid_at) + 7*DAY;
+  else if (st === 'transit') due = o.inbound_label_sent + 30*DAY;
+  else if (st === 'unpaid') due = o.final_invoice_sent + 30*DAY;
+  else due = (o.shipped_at || 0) + 60*DAY;
+  // needs-you first (late first), then waiting, then sent
+  const band = needsYou(o) ? (n.late ? 0 : 1) : (st === 'shipped' ? 3 : 2);
+  return band * 1e14 + due;
+}
+const STAGE_NAME = { label:'send label', transit:'on its way', quote:'write quote', unpaid:'quote sent', repair:'to repair', ready:'ready to ship', shipped:'sent' };
+// pills, grouped by where the piece physically is
+const PHASES = [
+  { key:'incoming', name:'incoming',       keys:['label','transit'] },
+  { key:'atelier',  name:'in the atelier', keys:['quote','unpaid','repair','ready'] },
+  { key:'sent',     name:'sent',           keys:['shipped'] },
+];
+const GO = { label:'send label', quote:'write quote', repair:'mark repaired', ready:'ship back' };
+
+function matches(o, q){
+  if (!q) return true;
+  return [o.name, o.ref, o.garment, o.email, o.description].join(' ').toLowerCase().includes(q);
+}
+function inFilter(o, f){
+  if (f === 'all') return true;
+  if (f === 'you') return needsYou(o);
+  const ph = PHASES.find(p => p.key === f);
+  if (ph) return ph.keys.includes(stageOf(o));
+  return stageOf(o) === f;
+}
 function updateStats(){
-  const active = allOrders.filter(o=>!o.archived);
-  const needsAction = active.filter(o=>{
-    const a = nextAction(o);
-    // 'archive' and 'unarchive' are end-states, not action-needed
-    if (a.type === 'noop' || a.type === 'archive' || a.type === 'unarchive') return false;
-    // Review request within the 14-day auto-send window isn't "needs action"
-    // — the cron will handle it. Only flag if past the window (auto-send stuck).
-    if (a.type === 'review') {
-      const daysSinceShipped = o.shipped_at ? Math.floor((Date.now() - o.shipped_at) / 86400000) : 0;
-      return daysSinceShipped >= 14;
-    }
-    return true;
-  });
-  const inProgress = active.filter(o=>o.status==='in behandeling');
-  const quotePending = active.filter(o => !o.final_invoice_sent && (o.status === 'ontvangen' || o.status === 'in behandeling'));
-  const rev = active.reduce((a,o)=>a+parseFloat(o.amount),0);
+  const open = allOrders.filter(o => !o.archived);
+  const you = open.filter(needsYou), late = you.filter(o => noteFor(o).late);
+  document.getElementById('v-you').textContent = you.length;
+  const sy = document.getElementById('s-you');
+  sy.textContent = late.length ? late.length + ' late' : (you.length ? 'nothing late' : 'all clear');
+  sy.classList.toggle('late', late.length > 0);
+  document.getElementById('k-you').classList.toggle('hot', late.length > 0);
 
-  document.getElementById('s-total').textContent = active.length;
-  document.getElementById('s-action').textContent = needsAction.length;
-  document.getElementById('s-quote-pending').textContent = quotePending.length;
-  document.getElementById('s-revenue').textContent = '\u20ac'+rev.toFixed(0);
+  document.getElementById('v-quote').textContent = open.filter(o => stageOf(o) === 'quote').length;
+  const transit = open.filter(o => stageOf(o) === 'transit').length;
+  document.getElementById('s-quote').textContent = 'at the atelier' + (transit ? ', ' + transit + ' more on the way' : '');
 
-  // Pill counts — "Quoted" = quote has been sent, order not yet shipped
-  document.getElementById('c-all').textContent = active.length;
-  document.getElementById('c-action').textContent = needsAction.length;
-  document.getElementById('c-ontvangen').textContent = active.filter(o => o.status === 'ontvangen').length;
-  document.getElementById('c-quoted').textContent = active.filter(o => o.final_invoice_sent && o.status !== 'verzonden').length;
-  document.getElementById('c-verzonden').textContent = active.filter(o => o.status === 'verzonden').length;
+  const unpaid = open.filter(o => stageOf(o) === 'unpaid');
+  const owed = unpaid.reduce((a,o)=>a + Math.max(0,(o.final_total||0) - parseFloat(o.amount)),0);
+  document.getElementById('v-unpaid').textContent = '€' + fmtEur(owed);
+  document.getElementById('s-unpaid').textContent = unpaid.length ? unpaid.length + (unpaid.length === 1 ? ' quote' : ' quotes') : 'all quotes paid';
+
+  const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const month = allOrders.reduce((a,o)=> a + (o.paid_at >= m0 ? parseFloat(o.amount) : 0) + (o.final_paid_at && o.final_paid_at >= m0 ? parseFloat(o.final_paid_amount||0) : 0), 0);
+  document.getElementById('v-month').textContent = '€' + fmtEur(month);
+  document.getElementById('l-month').textContent = 'received in ' + now.toLocaleDateString('en-GB',{month:'long'}).toLowerCase();
+
+  // pills
+  const pill = (key, label, list) => {
+    const lateHere = list.some(o => noteFor(o).late && needsYou(o));
+    return `<button class="pill ${activeFilter===key?'active':''}" onclick="filter('${key}')">${label} <span class="pill-count">${list.length}</span>${lateHere ? '<span class="late-dot" title="something late"></span>' : ''}</button>`;
+  };
+  document.getElementById('pills').innerHTML =
+    pill('all','all', open) +
+    PHASES.map(ph => pill(ph.key, ph.name, open.filter(o => ph.keys.includes(stageOf(o))))).join('') +
+    `<span class="spacer"></span><button class="link ${showArchived?'on':''}" id="archive-toggle" onclick="toggleArchived()"><span id="archive-toggle-text">${showArchived?'hide archived':'show archived'}</span></button><button class="link" id="export-csv-btn" onclick="exportOrdersCsv()">download csv</button>`;
+}
+function filteredList(){
+  const q = (document.getElementById('search').value || '').trim().toLowerCase();
+  return allOrders.filter(o => (activeFilter === 'all' ? true : !o.archived) && inFilter(o, activeFilter) && matches(o, q));
+}
+function applyFilter(){ updateStats(); render(filteredList()); }
+function filter(f){
+  activeFilter = (activeFilter === f && f !== 'all') ? 'all' : f;   // clicking an active card again clears it
+  applyFilter();
+  document.querySelectorAll('.kpi[data-f]').forEach(k => k.classList.toggle('on', k.dataset.f === activeFilter));
 }
 
-function applyFilter(){
-  let list;
-  if (activeFilter === 'all') {
-    list = allOrders;
-  } else if (activeFilter === 'action') {
-    list = allOrders.filter(o => {
-      if (o.archived) return false;
-      const a = nextAction(o);
-      if (a.type === 'noop' || a.type === 'archive' || a.type === 'unarchive') return false;
-      if (a.type === 'review') {
-        const daysSinceShipped = o.shipped_at ? Math.floor((Date.now() - o.shipped_at) / 86400000) : 0;
-        return daysSinceShipped >= 14;
-      }
-      return true;
-    });
-  } else if (activeFilter === 'quoted') {
-    list = allOrders.filter(o => o.final_invoice_sent && o.status !== 'verzonden' && !o.archived);
-  } else {
-    list = allOrders.filter(o => o.status === activeFilter);
+function shortWhen(o){
+  const n = noteFor(o), st = stageOf(o), now = Date.now();
+  const rel = (ts) => { const d = Math.floor((now-ts)/DAY); return d < 1 ? Math.max(1,Math.floor((now-ts)/HOUR)) + 'h' : d + (d === 1 ? ' day' : ' days'); };
+  if (st === 'label')   return { text: n.late ? 'late, ' + rel(o.paid_at) : 'label due in ' + Math.max(1,Math.ceil((o.paid_at + 2*DAY - now)/HOUR)) + 'h', late: n.late };
+  if (st === 'transit') return { text: 'label sent ' + shortDate(o.inbound_label_sent), late: n.late };
+  if (st === 'quote')   return { text: 'here for ' + rel(o.arrived_at || o.inbound_label_sent || o.paid_at), late: n.late };
+  if (st === 'unpaid')  return { text: 'quote sent ' + shortDate(o.final_invoice_sent), late: false };
+  if (st === 'ready')   return { text: 'repaired ' + shortDate(o.repaired_at), late: false };
+  if (st === 'repair')  return o.ready_by ? (()=>{ const r = whenReady(readyTs(o)); return { text: r.text, late: r.late }; })() : { text: 'no ready-by date', late: false };
+  if (st === 'shipped') return { text: o.review_sent ? 'sent ' + shortDate(o.shipped_at) + ', reviewed' : 'sent ' + shortDate(o.shipped_at), late: n.late };
+  return { text: '', late: false };
+}
+function statusHtml(o){
+  const st = stageOf(o), w = shortWhen(o), you = needsYou(o);
+  const cls = o.archived ? '' : (w.late && you ? 'late' : you ? 'you' : st === 'shipped' ? 'done' : '');
+  let btn = '';
+  if (!o.archived) {
+    if (st === 'repair') btn = `<button class="go" onclick="event.stopPropagation();markRepaired('${o.ref}')">${GO[st]}</button>`;
+    else if (you && GO[st]) btn = `<button class="go" onclick="event.stopPropagation();cardAction('${o.ref}')">${GO[st]}</button>`;
+    else if (st === 'transit') btn = `<button class="go q" onclick="event.stopPropagation();markArrived('${o.ref}')">arrived</button>`;
+    else if (st === 'shipped' && you) btn = `<button class="go" onclick="event.stopPropagation();cardAction('${o.ref}')">ask review</button>`;
+    else if (st === 'shipped' && o.review_sent) btn = `<button class="go q" onclick="event.stopPropagation();quickArchive('${o.ref}')">archive</button>`;
   }
-  render(list);
+  return `<div class="status"><span class="stage ${cls}"><i></i>${o.archived ? 'archived' : STAGE_NAME[st]}</span>${btn}</div>`;
 }
-
 function render(list){
-  const body = document.getElementById('orders-body');
-  const empty = document.getElementById('empty');
-  if(!list.length){body.innerHTML='';empty.style.display='block';return;}
-  empty.style.display='none';
-  body.innerHTML = list.map(o=>{
-    const next = nextActionShort(o);
-    return `
-    <tr class="${o.archived?'archived-row':''}" onclick="openPanel('${o.ref}')">
-      <td class="col-ref"><span class="ref">${o.ref}</span></td>
-      <td class="col-order">
-        <div class="garment-name">${escapeHtml(o.garment)}</div>
-        <div class="garment-sub">${escapeHtml(o.material)} &middot; ${escapeHtml(o.damage)}</div>
-      </td>
-      <td class="col-customer">
-        <div class="garment-name">${escapeHtml(o.name)}</div>
-        <div class="garment-sub">${escapeHtml(o.email)}</div>
-      </td>
-      <td class="col-next">
-        <div class="next-action">
-          <div class="next-action-label">${STATUS_EN[o.status] || o.status}${o.archived?' &middot; archived':''}</div>
-          <div class="next-action-text ${next.done?'done':'todo'}">${next.text}</div>
-        </div>
-      </td>
-      <td class="col-amount">&euro;${o.amount}</td>
-      <td class="col-date" style="color:var(--stone)">${o.date}</td>
+  const rows = list.slice().sort((a,b) => urgency(a) - urgency(b));
+  const body = document.getElementById('rows');
+  if (!rows.length) {
+    const q = (document.getElementById('search').value || '').trim();
+    body.innerHTML = `<tr class="empty-row"><td colspan="5">${q ? 'no order matches “' + escapeHtml(q) + '”' : 'nothing here right now'}</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map(o => {
+    const w = shortWhen(o), paid = totalPaid(o);
+    const desc = o.description || [o.material, o.damage].filter(v => v && v !== 'n.t.b.' && v !== 'zie omschrijving').join(', ');
+    return `<tr class="${o.archived ? 'dim' : ''}" tabindex="0" onclick="openPanel('${o.ref}')" onkeydown="if(event.key==='Enter')openPanel('${o.ref}')">
+      <td class="c-who"><div class="who">${escapeHtml(o.name)}</div><div class="sub">${escapeHtml(o.email)}</div></td>
+      <td class="c-what"><div class="what">${escapeHtml(o.garment)}</div><div class="sub">${escapeHtml(desc)}${desc ? ', ' : ''}<span class="ref">${o.ref}</span></div></td>
+      <td class="c-status">${statusHtml(o)}</td>
+      <td class="c-paid"><div class="paid">€${fmtEur(paid)}</div><div class="sub" style="text-align:right">${o.final_paid ? 'paid in full' : o.final_invoice_sent ? 'not paid' : 'deposit'}</div></td>
+      <td class="c-when"><div class="when ${w.late && !o.archived ? 'late' : ''}">${w.text}</div></td>
     </tr>`;
   }).join('');
+}
+function cardAction(ref){ openPanel(ref); doPrimaryAction(); }
+async function markArrived(ref){
+  const o = allOrders.find(x => x.ref === ref); if (!o) return;
+  const res = await fetch('/api/admin-workflow', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ref, arrived_at: Date.now() }) });
+  if (!res.ok) { alert('could not mark ' + ref + ' as arrived. try again.'); return; }
+  o.arrived_at = Date.now();
+  if (currentOrder && currentOrder.ref === ref) { renderStepper(o); renderPrimaryAction(o); }
+  applyFilter();
+}
+async function markRepaired(ref){
+  const o = allOrders.find(x => x.ref === ref); if (!o) return;
+  const res = await fetch('/api/admin-workflow', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ref, repaired_at: Date.now() }) });
+  if (!res.ok) { alert('could not mark ' + ref + ' as repaired. try again.'); return; }
+  o.repaired_at = Date.now();
+  if (currentOrder && currentOrder.ref === ref) { renderStepper(o); renderPrimaryAction(o); }
+  applyFilter();
+}
+async function quickArchive(ref){
+  const res = await fetch('/api/admin-archive', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ref, archived: true }) });
+  if (!res.ok) { alert('could not archive ' + ref + '. try again.'); return; }
+  const o = allOrders.find(x => x.ref === ref); if (o) { o.archived = true; o.archived_at = Date.now(); }
+  if (!showArchived) allOrders = allOrders.filter(x => x.ref !== ref);
+  applyFilter();
 }
 
 function escapeHtml(s){
@@ -804,18 +1000,12 @@ function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function filter(status, btn){
-  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-  activeFilter = status;
-  applyFilter();
-}
 
 function toggleArchived(){
   showArchived = !showArchived;
   const t = document.getElementById('archive-toggle');
   t.classList.toggle('on', showArchived);
-  document.getElementById('archive-toggle-text').textContent = showArchived ? 'Hide archived' : 'Show archived';
+  document.getElementById('archive-toggle-text').textContent = showArchived ? 'hide archived' : 'show archived';
   loadOrders();
 }
 
@@ -1036,7 +1226,12 @@ function renderPrimaryAction(o){
   btn.classList.remove('completed','archived');
   btn.disabled = false;
 
-  if (a.type === 'noop'){
+  if (a.type === 'wait'){
+    label.textContent = 'Status';
+    btn.innerHTML = a.label;
+    btn.classList.add('completed');
+    btn.disabled = true;
+  } else if (a.type === 'noop'){
     label.textContent = 'Status';
     btn.innerHTML = 'All done &check;';
     btn.classList.add('completed');
@@ -1133,6 +1328,8 @@ function renderCustomerInfo(o){
 async function doPrimaryAction(){
   if(!currentOrder) return;
   const a = nextAction(currentOrder);
+  if (a.type === 'arrived')       return markArrived(currentOrder.ref);
+  if (a.type === 'repaired')      return markRepaired(currentOrder.ref);
   if (a.type === 'modal-label')   return openSendLabel();
   if (a.type === 'modal-invoice') return openFinalInvoice();
   if (a.type === 'modal-ship')    return openShip();
@@ -1553,20 +1750,7 @@ function printOrderSummary(){
  * logic the table uses, so what you see is what you export.
  */
 function exportOrdersCsv(){
-  // Mirror the filtering used by applyFilter()
-  let list;
-  if (activeFilter === 'all') {
-    list = allOrders;
-  } else if (activeFilter === 'action') {
-    list = allOrders.filter(o => {
-      const a = nextAction(o);
-      return a && a.priority && !o.archived;
-    });
-  } else if (activeFilter === 'quoted') {
-    list = allOrders.filter(o => o.final_invoice_sent && o.status !== 'verzonden' && !o.archived);
-  } else {
-    list = allOrders.filter(o => o.status === activeFilter);
-  }
+  let list = filteredList();
 
   if (!list || !list.length) {
     alert('No orders to export with the current filter.');

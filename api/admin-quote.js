@@ -175,7 +175,7 @@ module.exports = async function handler(req, res) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   await resend.emails.send({
     from: "KnitFix <hello@knitfix.nl>",
-    reply_to: "hello@knitfix.nl",
+    reply_to: "hello.knitfix@gmail.com",
     to: email,
     subject: `KnitFix · je offerte (${ref})`,
     html: quoteEmail(name.split(" ")[0], ref, garment, material || "—", damage || "—", price, payUrl),
