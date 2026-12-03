@@ -106,6 +106,31 @@
       .header-inner { padding: 0 20px; }
       .footer-inner { padding: 0 20px; }
     }
+  
+    /* ── mobile menu + phone polish ── */
+    .menu-btn { display: none; width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: #1a1714; cursor: pointer; align-items: center; justify-content: center; border-radius: 50%; }
+    .menu-btn svg { width: 24px; height: 24px; }
+    .menu-btn:focus-visible { outline: 2px solid #b85c38; outline-offset: 1px; }
+    .mobile-menu { display: none; }
+    @media (max-width: 640px) {
+      .menu-btn { display: inline-flex; }
+      .header-inner .cta-pill { padding: 9px 14px; font-size: 12px; letter-spacing: 0.03em; }
+      .mobile-menu:not([hidden]) { display: block; position: absolute; top: 100%; left: 0; right: 0; background: #f5f2ee; border-bottom: 1px solid #e8e3db; box-shadow: 0 14px 24px rgba(26,23,20,0.08); padding: 6px 18px 18px; }
+      .mobile-menu a.mm-link { display: flex; align-items: center; min-height: 52px; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 300; color: #1a1714; border-bottom: 1px solid #e8e3db; text-decoration: none; }
+      .mobile-menu a.mm-link:hover, .mobile-menu a.mm-link.current { color: #b85c38; }
+      .mobile-menu .lang-toggle { display: inline-flex; margin-top: 16px; }
+      .mobile-menu .lang-button { padding: 8px 16px; font-size: 13px; min-height: 36px; }
+      input, select, textarea { font-size: 16px !important; }
+      select { min-height: 48px; }
+      footer a { display: inline-block; padding: 13px 0; font-size: 12px !important; }
+      .btn-ghost { display: inline-block; padding: 14px 0 12px; }
+      .faq-foot a { display: inline-block; padding: 12px 0; }
+      .section-label, .hero-eyebrow, .form-label, .knot small, .contact-link-label, .lbl, .service-num, .service-tag, .service-price, .plate-meta, .service-plate-meta, .masthead-inner, .footer-legal, .step-num::before { font-size: 11.5px !important; letter-spacing: 0.12em; }
+      .report-row span, .report-head span, .page-eyebrow, .contact-strip-eyebrow, .values-head-eyebrow, .eyebrow, .last-updated, .footer-top span, .footer-top em { font-size: 12px !important; }
+      .wordmark { display: inline-block; padding: 12px 0; }
+      .header-inner .cta-pill { padding: 11px 14px; }
+      .plate-caption, .service-plate-caption, .report-foot, .steps-note, .price-name small { font-size: 12.5px !important; }
+    }
   </style>
 </head>
 <body>
@@ -113,6 +138,7 @@
 <header>
   <div class="header-inner">
     <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
       <div class="lang-toggle">
         <button class="lang-button active" data-lang="nl" type="button">nl</button>
         <button class="lang-button" data-lang="en" type="button">en</button>
@@ -129,6 +155,11 @@
       <a class="cta-pill" href="/#book">reparatie boeken</a>
     </div>
   </div>
+<nav class="mobile-menu" id="mobile-menu" hidden aria-label="menu">
+      <a href="/services.html" class="mm-link">diensten</a>
+      <a href="/about.html" class="mm-link">over</a>
+      <a href="/#prices" class="mm-link">tarieven</a>
+    </nav>
 </header>
 
 <div class="page">
@@ -181,6 +212,7 @@
     <li><strong>Resend</strong>: e-mailverzending (resend.com/privacy)</li>
     <li><strong>MyParcel / PostNL</strong>: verzending en bezorging van pakketten</li>
     <li><strong>Vercel</strong>: hostingprovider van onze website (vercel.com/legal/privacy-policy)</li>
+    <li><strong>PDOK (Kadaster)</strong>: tijdens het invullen van je adres sturen we je postcode en huisnummer naar deze overheidsdienst om straatnaam en woonplaats alvast in te vullen</li>
   </ul>
   <p>Al deze partijen verwerken gegevens uitsluitend op basis van onze instructies en zijn gebonden aan verwerkersovereenkomsten.</p>
 
@@ -246,5 +278,17 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
+
+<script>
+(function () {
+  var btn = document.querySelector(".menu-btn"), menu = document.getElementById("mobile-menu");
+  if (!btn || !menu) return;
+  function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function () { var open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a.mm-link")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest("header")) close(); });
+})();
+</script>
 </body>
 </html>

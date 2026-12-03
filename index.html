@@ -75,6 +75,7 @@
     .hero-quote { border-left: 2px solid var(--terracotta); padding: 6px 0 6px 18px; margin: 28px 0 32px; }
     .hero-quote p { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 18px; line-height: 1.45; color: var(--ink); margin: 0; }
     .hero-quote cite { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: 0.14em; color: var(--stone); text-transform: uppercase; }
+    .hero-price { margin-top: 22px; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--stone); }
     .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
     .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: var(--terracotta); color: var(--linen) !important; border: 1px solid var(--terracotta); font-size: 12px; letter-spacing: 0.06em; text-transform: lowercase; transition: background 0.18s, transform 0.18s, box-shadow 0.18s; }
     .btn-primary:hover { background: var(--ember); border-color: var(--ember); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(138,62,34,0.24); }
@@ -244,6 +245,9 @@
     @media (max-width: 860px) { .faq-list, .faq-foot { margin-left: 0; } .faq summary { font-size: 18px; } }
     .price-incl { margin: 26px 0 0 212px; max-width: 560px; font-size: 13px; color: var(--stone); line-height: 1.75; }
     .price-incl em { font-family: var(--serif); color: var(--ink); }
+    .price-intro { margin: 0 0 22px 212px; }
+    @media (max-width: 860px) { .price-intro { margin-left: 0; } }
+    .form-hint { font-size: 12.5px; color: var(--stone); margin: -4px 0 12px; line-height: 1.6; }
     @media (max-width: 860px) { .price-list, .price-incl { margin-left: 0; } .price-incl { grid-template-columns: 1fr; gap: 12px; } .price-name span { font-size: 19px; } }
     .item-row { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 10px; border-bottom: 1px solid var(--parchment); }
     .item-row .form-select { border-bottom: 0; }
@@ -264,6 +268,31 @@
     .report-row span:last-child { text-align: right; }
     .report-foot { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 12px; color: var(--stone); }
     @media (max-width: 860px) { .care-grid { grid-template-columns: 1fr; } .care-text, .report-card { grid-column: auto; } }
+  
+    /* ── mobile menu + phone polish ── */
+    .menu-btn { display: none; width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: #1a1714; cursor: pointer; align-items: center; justify-content: center; border-radius: 50%; }
+    .menu-btn svg { width: 24px; height: 24px; }
+    .menu-btn:focus-visible { outline: 2px solid #b85c38; outline-offset: 1px; }
+    .mobile-menu { display: none; }
+    @media (max-width: 640px) {
+      .menu-btn { display: inline-flex; }
+      .header-inner .cta-pill { padding: 9px 14px; font-size: 12px; letter-spacing: 0.03em; }
+      .mobile-menu:not([hidden]) { display: block; position: absolute; top: 100%; left: 0; right: 0; background: #f5f2ee; border-bottom: 1px solid #e8e3db; box-shadow: 0 14px 24px rgba(26,23,20,0.08); padding: 6px 18px 18px; }
+      .mobile-menu a.mm-link { display: flex; align-items: center; min-height: 52px; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 300; color: #1a1714; border-bottom: 1px solid #e8e3db; text-decoration: none; }
+      .mobile-menu a.mm-link:hover, .mobile-menu a.mm-link.current { color: #b85c38; }
+      .mobile-menu .lang-toggle { display: inline-flex; margin-top: 16px; }
+      .mobile-menu .lang-button { padding: 8px 16px; font-size: 13px; min-height: 36px; }
+      input, select, textarea { font-size: 16px !important; }
+      select { min-height: 48px; }
+      footer a { display: inline-block; padding: 13px 0; font-size: 12px !important; }
+      .btn-ghost { display: inline-block; padding: 14px 0 12px; }
+      .faq-foot a { display: inline-block; padding: 12px 0; }
+      .section-label, .hero-eyebrow, .form-label, .knot small, .contact-link-label, .lbl, .service-num, .service-tag, .service-price, .plate-meta, .service-plate-meta, .masthead-inner, .footer-legal, .step-num::before { font-size: 11.5px !important; letter-spacing: 0.12em; }
+      .report-row span, .report-head span, .page-eyebrow, .contact-strip-eyebrow, .values-head-eyebrow, .eyebrow, .last-updated, .footer-top span, .footer-top em { font-size: 12px !important; }
+      .wordmark { display: inline-block; padding: 12px 0; }
+      .header-inner .cta-pill { padding: 11px 14px; }
+      .plate-caption, .service-plate-caption, .report-foot, .steps-note, .price-name small { font-size: 12.5px !important; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -286,6 +315,7 @@
 <header>
   <div class="header-inner">
     <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
       <div class="lang-toggle">
         <button class="lang-button" data-lang="en" type="button">en</button>
         <button class="lang-button active" data-lang="nl" type="button">nl</button>
@@ -301,16 +331,13 @@
       <a class="cta-pill t" href="#book" data-en="book a repair" data-nl="reparatie boeken">reparatie boeken</a>
     </div>
   </div>
+<nav class="mobile-menu" id="mobile-menu" hidden aria-label="menu">
+      <a href="/services.html" class="mm-link t" data-en="services" data-nl="diensten">diensten</a>
+      <a href="/about.html" class="mm-link t" data-en="about" data-nl="over">over</a>
+      <a href="#prices" class="mm-link t" data-en="prices" data-nl="tarieven">tarieven</a>
+      <div class="lang-toggle"><button class="lang-button" data-lang="en" type="button">en</button><button class="lang-button active" data-lang="nl" type="button">nl</button></div>
+    </nav>
 </header>
-
-<div class="masthead">
-  <div class="masthead-inner">
-    <span class="masthead-left">no. 01</span>
-    <span class="masthead-center t" data-en="a journal of hand repair" data-nl="een tijdschrift van handwerk">een tijdschrift van handwerk</span>
-    <span class="masthead-section t" data-en="the atelier" data-nl="het atelier">het atelier</span>
-    <span class="masthead-date t" data-en="winter 2026" data-nl="winter 2026">winter 2026</span>
-  </div>
-</div>
 
 <main>
 
@@ -318,13 +345,14 @@
     <div class="hero-inner">
       <div class="hero-text">
         <div class="hero-eyebrow t reveal" data-en="knitwear repair studio, amsterdam" data-nl="breiwerk reparatie atelier, amsterdam">breiwerk reparatie atelier, amsterdam</div>
-        <h1 class="hero-headline t reveal reveal-d1" data-en="knitwear you love,<br><em>repaired with care.</em>" data-nl="breiwerk dat je liefhebt,<br><em>zorgvuldig hersteld.</em>">breiwerk dat je liefhebt,<br><em>zorgvuldig hersteld.</em></h1>
-        <p class="hero-lead t reveal reveal-d1" data-en="moth holes, worn cuffs, fraying edges. repaired by hand in our atelier in amsterdam, and every piece goes back after a lanolin wash. everything by post, from anywhere in the netherlands." data-nl="motgaatjes, vermoeide boorden, rafelige randen. met de hand hersteld in ons atelier in amsterdam, en elk stuk gaat terug na een lanolinewas. alles per post, vanuit heel nederland.">motgaatjes, vermoeide boorden, rafelige randen. met de hand hersteld in ons atelier in amsterdam, en elk stuk gaat terug na een lanolinewas. alles per post, vanuit heel nederland.</p>
+        <h1 class="hero-headline t reveal reveal-d1" data-en="a moth hole isn&rsquo;t<br><em>the end of your sweater.</em>" data-nl="een motgaatje is niet<br><em>het einde van je trui.</em>">een motgaatje is niet<br><em>het einde van je trui.</em></h1>
+        <p class="hero-lead t reveal reveal-d1" data-en="we repair moth holes, worn elbows and frayed cuffs by hand, stitch by stitch in the pattern of your sweater. then a lanolin wash, and your piece comes back to you by post." data-nl="we herstellen motgaatjes, versleten ellebogen en rafelige boorden met de hand, steek voor steek in het patroon van je trui. daarna een lanolinewas, en je stuk gaat per post weer naar jou.">we herstellen motgaatjes, versleten ellebogen en rafelige boorden met de hand, steek voor steek in het patroon van je trui. daarna een lanolinewas, en je stuk gaat per post weer naar jou.</p>
 
         <div class="hero-actions reveal reveal-d2">
           <a href="#book" class="btn-primary t" data-en="book a repair →" data-nl="reparatie boeken →">reparatie boeken →</a>
           <a href="/services.html" class="btn-ghost t" data-en="see what we repair" data-nl="wat we repareren">wat we repareren</a>
         </div>
+        <p class="hero-price t reveal reveal-d3" data-en="repairs from €64. shipping both ways included." data-nl="reparaties vanaf €64. verzending heen en terug inbegrepen.">reparaties vanaf €64. verzending heen en terug inbegrepen.</p>
       </div>
 
       <div class="hero-plate">
@@ -332,8 +360,7 @@
           <picture><source type="image/webp" srcset="/images/cable-knit-640.webp 640w, /images/cable-knit-1100.webp 1100w" sizes="(max-width: 900px) 92vw, 520px"><img src="/images/cable-knit-1100.jpg" srcset="/images/cable-knit-640.jpg 640w, /images/cable-knit-1100.jpg 1100w" sizes="(max-width: 900px) 92vw, 520px" width="1100" height="1375" alt="grey cable knit sweater after repair, with a ball of matching wool" fetchpriority="high" decoding="async"></picture>
         </div>
         <div class="plate-caption reveal reveal-d2">
-          <b>fig. 01,</b> <em class="t" data-en="a cable knit sweater, repaired and back from the atelier." data-nl="een kabeltrui, hersteld en terug uit het atelier.">een kabeltrui, hersteld en terug uit het atelier.</em>
-          <span class="t" data-en=" the goal is always to give a garment more life." data-nl=" het doel is altijd om een kledingstuk meer leven te geven."> het doel is altijd om een kledingstuk meer leven te geven.</span>
+          <b>fig. 01,</b> <em class="t" data-en="a cable knit sweater after repair." data-nl="een kabeltrui na herstel.">een kabeltrui na herstel.</em>
         </div>
       </div>
     </div>
@@ -354,7 +381,7 @@
         <div class="knot-card">
         <small class="t" data-en="book" data-nl="boeken">boeken</small>
         <h3 class="t" data-en="online, in two minutes" data-nl="online, in twee minuten">online, in twee minuten</h3>
-        <p class="t" data-en="one piece or several: one deposit, one parcel. it&rsquo;s deducted from the final price." data-nl="één stuk of meerdere: één aanbetaling, één pakket. die gaat van de eindprijs af.">één stuk of meerdere: één aanbetaling, één pakket. die gaat van de eindprijs af.</p>
+        <p class="t" data-en="choose your piece, describe what&rsquo;s wrong and pay a €30 deposit. several pieces? one deposit, one parcel." data-nl="kies je stuk, beschrijf wat er mis is en betaal €30 aanbetaling. meerdere stukken? één aanbetaling, één pakket.">kies je stuk, beschrijf wat er mis is en betaal €30 aanbetaling. meerdere stukken? één aanbetaling, één pakket.</p>
         </div>
       </div>
       <div class="knot reveal reveal-d1">
@@ -362,7 +389,7 @@
         <div class="knot-card">
         <small class="t" data-en="send" data-nl="versturen">versturen</small>
         <h3 class="t" data-en="with a postnl label" data-nl="met een postnl-label">met een postnl-label</h3>
-        <p class="t" data-en="we email you the label. no printer needed, just drop it at a postnl point." data-nl="je krijgt het label per mail. geen printer nodig, gewoon afgeven bij een postnl-punt.">je krijgt het label per mail. geen printer nodig, gewoon afgeven bij een postnl-punt.</p>
+        <p class="t" data-en="we email you the label within 48 hours. no printer needed: a postnl point prints it for you." data-nl="binnen 48 uur mailen we je het label. geen printer nodig: bij een postnl-punt printen ze het voor je.">binnen 48 uur mailen we je het label. geen printer nodig: bij een postnl-punt printen ze het voor je.</p>
         </div>
       </div>
       <div class="knot reveal reveal-d2">
@@ -370,7 +397,7 @@
         <div class="knot-card">
         <small class="t" data-en="proposal" data-nl="voorstel">voorstel</small>
         <h3 class="t" data-en="price up front" data-nl="prijs vooraf">prijs vooraf</h3>
-        <p class="t" data-en="after assessment you get a treatment proposal. we only start once you agree." data-nl="na beoordeling krijg je een behandelvoorstel. pas na je akkoord beginnen we.">na beoordeling krijg je een behandelvoorstel. pas na je akkoord beginnen we.</p>
+        <p class="t" data-en="we look at your piece and email a fixed proposal with the price. we only start once you agree." data-nl="we bekijken je stuk en mailen een vast voorstel met de prijs. pas als jij akkoord bent, beginnen we.">we bekijken je stuk en mailen een vast voorstel met de prijs. pas als jij akkoord bent, beginnen we.</p>
         </div>
       </div>
       <div class="knot reveal reveal-d3">
@@ -378,7 +405,7 @@
         <div class="knot-card">
         <small class="t" data-en="back" data-nl="terug">terug</small>
         <h3 class="t" data-en="with a report" data-nl="met rapport">met rapport</h3>
-        <p class="t" data-en="repaired, lanolin wash, blocked. back by post with a treatment report." data-nl="hersteld, lanolinewas, geblokt. per post terug met een behandelrapport.">hersteld, lanolinewas, geblokt. per post terug met een behandelrapport.</p>
+        <p class="t" data-en="repaired, washed and blocked, back at your door with track &amp; trace." data-nl="hersteld, gewassen en geblokt, met track &amp; trace terug bij je thuis.">hersteld, gewassen en geblokt, met track &amp; trace terug bij je thuis.</p>
         </div>
       </div>
     </div>
@@ -395,8 +422,8 @@
     </div>
     <div class="care-grid">
       <div class="care-text reveal">
-        <p class="t" data-en="lanolin is the natural grease in wool. a lanolin bath makes the fibres soft and supple again and gives them back a little water resistance. afterwards every piece is blocked back into its original shape." data-nl="lanoline is het natuurlijke vet in wol. een lanolinebad maakt de vezels weer zacht en soepel en geeft ze een beetje waterafstoting terug. daarna wordt elk stuk in zijn oorspronkelijke vorm geblokt.">lanoline is het natuurlijke vet in wol. een lanolinebad maakt de vezels weer zacht en soepel en geeft ze een beetje waterafstoting terug. daarna wordt elk stuk in zijn oorspronkelijke vorm geblokt.</p>
-        <p class="t" data-en="you see everything in writing: a treatment proposal with the price before we start, and a treatment report when your piece comes back. what was done, which technique, and how to care for it." data-nl="en je ziet alles zwart op wit: een behandelvoorstel met de prijs voordat we beginnen, en een behandelrapport als je stuk terugkomt. wat er gedaan is, met welke techniek, en hoe je het verzorgt.">en je ziet alles zwart op wit: een behandelvoorstel met de prijs voordat we beginnen, en een behandelrapport als je stuk terugkomt. wat er gedaan is, met welke techniek, en hoe je het verzorgt.</p>
+        <p class="t" data-en="lanolin is the natural grease in wool. in a lanolin bath the fibres become soft and supple again and get a little water resistance back. then we block the piece back into its original shape." data-nl="lanoline is het natuurlijke vet in wol. in een lanolinebad worden de vezels weer zacht en soepel en krijgen ze een beetje waterafstoting terug. daarna blokken we het stuk terug in zijn oorspronkelijke vorm.">lanoline is het natuurlijke vet in wol. in een lanolinebad worden de vezels weer zacht en soepel en krijgen ze een beetje waterafstoting terug. daarna blokken we het stuk terug in zijn oorspronkelijke vorm.</p>
+        <p class="t" data-en="every piece comes with a report: what was wrong, which technique we used and how to care for it afterwards." data-nl="bij elk stuk krijg je een rapport: wat er mis was, welke techniek we gebruikten en hoe je het stuk daarna het best verzorgt.">bij elk stuk krijg je een rapport: wat er mis was, welke techniek we gebruikten en hoe je het stuk daarna het best verzorgt.</p>
       </div>
       <div class="report-card reveal reveal-d1" aria-label="voorbeeld behandelrapport">
         <div class="report-head"><span class="t" data-en="treatment report" data-nl="behandelrapport">behandelrapport</span><span>KF-2610-····</span></div>
@@ -413,7 +440,7 @@
     <div class="section-head">
       <div>
         <div class="section-label t" data-en="book a repair" data-nl="reparatie boeken">reparatie boeken</div>
-        <span class="section-label-sub t" data-en="in two minutes" data-nl="in twee minuten">in twee minuten</span>
+        <span class="section-label-sub t" data-en="no account needed" data-nl="geen account nodig">geen account nodig</span>
       </div>
       <h2 class="section-title t" data-en="start your <em>repair.</em>" data-nl="start je <em>reparatie.</em>">start je <em>reparatie.</em></h2>
     </div>
@@ -457,6 +484,7 @@
         </div>
         <div class="form-group">
           <span class="form-label t" data-en="repair style" data-nl="reparatiestijl">reparatiestijl</span>
+          <p class="form-hint t" data-en="same price, you choose how it looks. not sure? we&rsquo;ll advise you in the proposal." data-nl="zelfde prijs, jij kiest hoe het eruitziet. twijfel je? we adviseren je in het voorstel.">zelfde prijs, jij kiest hoe het eruitziet. twijfel je? we adviseren je in het voorstel.</p>
           <div class="form-radio-group">
             <label class="form-radio"><input type="radio" name="repair_preference" value="invisible" /><span class="t" data-en="invisible" data-nl="onzichtbaar">onzichtbaar</span></label>
             <label class="form-radio"><input type="radio" name="repair_preference" value="visible is fine" /><span class="t" data-en="visible is fine" data-nl="zichtbaar is ok">zichtbaar is ok</span></label>
@@ -487,18 +515,18 @@
         <p class="address-heading t" data-en="your address (for the label and the return)" data-nl="jouw adres (voor het label en de retour)">jouw adres (voor het label en de retour)</p>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label t" data-en="street name" data-nl="straatnaam">straatnaam</label>
-            <input class="form-input" type="text" name="street" autocomplete="address-line1" />
+            <label class="form-label t" data-en="postal code" data-nl="postcode">postcode</label>
+            <input class="form-input" type="text" name="postal_code" placeholder="1234 AB" autocomplete="postal-code" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" />
           </div>
           <div class="form-group">
             <label class="form-label t" data-en="house number" data-nl="huisnummer">huisnummer</label>
-            <input class="form-input" type="text" name="house_number" placeholder="42A" />
+            <input class="form-input" type="text" name="house_number" placeholder="42A" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label t" data-en="postal code" data-nl="postcode">postcode</label>
-            <input class="form-input" type="text" name="postal_code" placeholder="1234 AB" autocomplete="postal-code" />
+            <label class="form-label t" data-en="street name" data-nl="straatnaam">straatnaam</label>
+            <input class="form-input" type="text" name="street" autocomplete="address-line1" />
           </div>
           <div class="form-group">
             <label class="form-label t" data-en="city" data-nl="woonplaats">woonplaats</label>
@@ -517,7 +545,7 @@
         <div class="deposit-box">
           <div class="deposit-name">
             <span class="t" data-en="deposit, for all pieces" data-nl="aanbetaling, voor alle stukken">aanbetaling, voor alle stukken</span>
-            <small class="t" data-en="deducted from the final price. you only pay the rest once you agree to the treatment proposal." data-nl="gaat van de eindprijs af. het restbedrag betaal je pas als je akkoord bent met het behandelvoorstel.">gaat van de eindprijs af. het restbedrag betaal je pas als je akkoord bent met het behandelvoorstel.</small>
+            <small class="t" data-en="counts towards the final price. the balance follows only after you agree." data-nl="telt mee in de eindprijs. het restbedrag volgt pas na je akkoord.">telt mee in de eindprijs. het restbedrag volgt pas na je akkoord.</small>
           </div>
           <div class="deposit-amount">€30</div>
         </div>
@@ -546,10 +574,11 @@
     <div class="section-head">
       <div>
         <div class="section-label t" data-en="prices" data-nl="tarieven">tarieven</div>
-        <span class="section-label-sub t" data-en="winter 2026" data-nl="winter 2026">winter 2026</span>
+        <span class="section-label-sub t" data-en="guide prices" data-nl="richtprijzen">richtprijzen</span>
       </div>
       <h2 class="section-title t" data-en="what it <em>costs.</em>" data-nl="wat het <em>kost.</em>">wat het <em>kost.</em></h2>
     </div>
+    <p class="price-incl price-intro t" data-en="these are guide prices. what your piece costs depends on the damage and is fixed in your proposal. every price includes the lanolin wash, the blocking and the report." data-nl="dit zijn richtprijzen. wat jouw stuk kost hangt af van de schade en staat vast in je voorstel. in elke prijs zit de lanolinewas, het blokken en het rapport.">dit zijn richtprijzen. wat jouw stuk kost hangt af van de schade en staat vast in je voorstel. in elke prijs zit de lanolinewas, het blokken en het rapport.</p>
     <div class="price-list">
       <div class="price-row reveal">
         <div class="price-name"><span class="t" data-en="small repair" data-nl="kleine reparatie">kleine reparatie</span><small class="t" data-en="one or two moth holes, a pulled thread, a loose stitch" data-nl="een of twee motgaatjes, een uitgetrokken draad, een losse steek">een of twee motgaatjes, een uitgetrokken draad, een losse steek</small></div>
@@ -567,7 +596,7 @@
         <span class="price-amt t" data-en="from €139" data-nl="vanaf €139">vanaf €139</span>
       </div>
       <div class="price-row reveal reveal-d3">
-        <div class="price-name"><span class="t" data-en="wash &amp; block" data-nl="was &amp; blokken">was &amp; blokken</span><small class="t" data-en="lanolin bath and blocking, no repair. depends on the piece." data-nl="lanolinebad en blokken, zonder reparatie. hangt af van het stuk.">lanolinebad en blokken, zonder reparatie. hangt af van het stuk.</small></div>
+        <div class="price-name"><span class="t" data-en="wash &amp; block" data-nl="was &amp; blokken">was &amp; blokken</span><small class="t" data-en="lanolin bath and blocking, no repair. the price depends on size and material." data-nl="lanolinebad en blokken, zonder reparatie. de prijs hangt af van maat en materiaal.">lanolinebad en blokken, zonder reparatie. de prijs hangt af van maat en materiaal.</small></div>
         <span class="price-dots" aria-hidden="true"></span>
         <span class="price-amt t" data-en="from €34" data-nl="vanaf €34">vanaf €34</span>
       </div>
@@ -576,9 +605,6 @@
         <span class="price-dots" aria-hidden="true"></span>
         <span class="price-amt t" data-en="on quote" data-nl="op offerte">op offerte</span>
       </div>
-    </div>
-    <div class="price-incl">
-      <p class="t" data-en="several pieces? one €30 deposit and one parcel for all of them. the exact price is in your treatment proposal, before we start." data-nl="meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.">meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.</p>
     </div>
   </section>
 
@@ -593,10 +619,6 @@
       <details class="faq">
         <summary><span class="t" data-en="how long does it take?" data-nl="hoe lang duurt het?">hoe lang duurt het?</span></summary>
         <p class="t" data-en="usually 2 to 4 weeks, counted from when you approve the proposal and pay the balance. for larger restorations we tell you upfront if it will take longer." data-nl="meestal 2 tot 4 weken, gerekend vanaf het moment dat je het voorstel goedkeurt en de rest betaalt. bij grotere restauraties zeggen we het er vooraf bij als het langer wordt.">meestal 2 tot 4 weken, gerekend vanaf het moment dat je het voorstel goedkeurt en de rest betaalt. bij grotere restauraties zeggen we het er vooraf bij als het langer wordt.</p>
-      </details>
-      <details class="faq">
-        <summary><span class="t" data-en="what does shipping cost?" data-nl="wat kost verzenden?">wat kost verzenden?</span></summary>
-        <p class="t" data-en="nothing extra. we send you a PostNL label for the trip to us and send your piece back with track &amp; trace. shipping both ways is in the price." data-nl="niets extra. we sturen je een PostNL-label voor de heenreis en sturen je stuk terug met track &amp; trace. verzending heen en terug zit in de prijs.">niets extra. we sturen je een PostNL-label voor de heenreis en sturen je stuk terug met track &amp; trace. verzending heen en terug zit in de prijs.</p>
       </details>
       <details class="faq">
         <summary><span class="t" data-en="what if i don't want the proposal?" data-nl="wat als ik het voorstel niet wil?">wat als ik het voorstel niet wil?</span></summary>
@@ -624,7 +646,6 @@
   <div class="footer-inner">
     <div class="footer-top">
       <span>© <span id="year">2026</span> knitfix</span>
-      <em class="t" data-en="all by hand. no machines." data-nl="alles met de hand. geen machines.">alles met de hand. geen machines.</em>
       <a href="/privacy.html" class="t" data-en="privacy policy" data-nl="privacybeleid" style="font-size:10px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">privacybeleid</a>
       <a href="/voorwaarden.html" class="t" data-en="terms" data-nl="voorwaarden" style="font-size:10px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">voorwaarden</a>
     </div>
@@ -781,6 +802,42 @@
         .catch(function () { showError("Er is iets misgegaan. Probeer opnieuw."); btn.textContent = "bevestig & betaal →"; btn.disabled = false; });
     });
   })();
+</script>
+
+<script>
+(function () {
+  var pc = document.querySelector("[name=postal_code]"), hn = document.querySelector("[name=house_number]"),
+      st = document.querySelector("[name=street]"), ci = document.querySelector("[name=city]");
+  if (!pc || !hn || !st || !ci || !window.fetch) return;
+  var timer, last = "";
+  [st, ci].forEach(function (el) { el.addEventListener("input", function () { el.dataset.auto = ""; }); });
+  function fill(el, val) { if (!val) return; if (el.value && el.dataset.auto !== "1") return; el.value = val; el.dataset.auto = "1"; }
+  function run() {
+    var code = pc.value.replace(/\s+/g, "").toUpperCase(), num = hn.value.replace(/\s+/g, "");
+    if (!/^[1-9][0-9]{3}[A-Z]{2}$/.test(code) || !/^[0-9]+/.test(num)) return;
+    var key = code + "|" + num; if (key === last) return; last = key;
+    var digits = num.match(/^[0-9]+/)[0];
+    var url = "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?fq=type:adres&rows=1&fl=straatnaam,woonplaatsnaam,postcode,huisnummer&q=" + encodeURIComponent(code + " " + num);
+    fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var d = j && j.response && j.response.docs && j.response.docs[0];
+      if (!d || String(d.postcode).toUpperCase() !== code || String(d.huisnummer) !== digits) return;
+      fill(st, d.straatnaam); fill(ci, d.woonplaatsnaam);
+    }).catch(function () {});
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(run, 350); }
+  [pc, hn].forEach(function (el) { el.addEventListener("input", later); el.addEventListener("change", run); el.addEventListener("blur", run); });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector(".menu-btn"), menu = document.getElementById("mobile-menu");
+  if (!btn || !menu) return;
+  function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function () { var open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a.mm-link")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest("header")) close(); });
+})();
 </script>
 </body>
 </html>

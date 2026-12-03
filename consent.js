@@ -83,7 +83,10 @@
       "#kf-cookie button{font:inherit;border-radius:999px;padding:8px 16px;cursor:pointer;border:1px solid #c9c3b8;background:transparent;color:#1a1714}" +
       "#kf-cookie button.kf-yes{background:#b85c38;border-color:#b85c38;color:#fff}" +
       "#kf-cookie button.kf-yes:hover{background:#d4795a;border-color:#d4795a}" +
-      "#kf-cookie button.kf-yes:active{background:#8a3e22}";
+      "#kf-cookie button.kf-yes:active{background:#8a3e22}#kf-cookie button{min-height:40px}" +
+      "#kf-cookie a{display:inline-block;padding:10px 4px;margin:-10px 0}" +
+      "@media (max-width:640px){#kf-cookie{left:10px;right:10px;bottom:10px;padding:12px 14px;font-size:13px}" +
+      "#kf-cookie p{margin:0 0 6px}#kf-cookie .kf-row{justify-content:stretch}#kf-cookie button{flex:1;min-height:44px;padding:8px 12px}}";
     document.head.appendChild(css);
 
     var box = document.createElement("div");

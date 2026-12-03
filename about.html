@@ -142,6 +142,31 @@
     .js-ready .reveal.visible { opacity: 1; transform: none; }
     .js-ready .reveal-d1 { transition-delay: 0.1s; }
     .js-ready .reveal-d2 { transition-delay: 0.2s; }
+  
+    /* ── mobile menu + phone polish ── */
+    .menu-btn { display: none; width: 44px; height: 44px; margin-left: -10px; border: 0; background: transparent; color: #1a1714; cursor: pointer; align-items: center; justify-content: center; border-radius: 50%; }
+    .menu-btn svg { width: 24px; height: 24px; }
+    .menu-btn:focus-visible { outline: 2px solid #b85c38; outline-offset: 1px; }
+    .mobile-menu { display: none; }
+    @media (max-width: 640px) {
+      .menu-btn { display: inline-flex; }
+      .header-inner .cta-pill { padding: 9px 14px; font-size: 12px; letter-spacing: 0.03em; }
+      .mobile-menu:not([hidden]) { display: block; position: absolute; top: 100%; left: 0; right: 0; background: #f5f2ee; border-bottom: 1px solid #e8e3db; box-shadow: 0 14px 24px rgba(26,23,20,0.08); padding: 6px 18px 18px; }
+      .mobile-menu a.mm-link { display: flex; align-items: center; min-height: 52px; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 300; color: #1a1714; border-bottom: 1px solid #e8e3db; text-decoration: none; }
+      .mobile-menu a.mm-link:hover, .mobile-menu a.mm-link.current { color: #b85c38; }
+      .mobile-menu .lang-toggle { display: inline-flex; margin-top: 16px; }
+      .mobile-menu .lang-button { padding: 8px 16px; font-size: 13px; min-height: 36px; }
+      input, select, textarea { font-size: 16px !important; }
+      select { min-height: 48px; }
+      footer a { display: inline-block; padding: 13px 0; font-size: 12px !important; }
+      .btn-ghost { display: inline-block; padding: 14px 0 12px; }
+      .faq-foot a { display: inline-block; padding: 12px 0; }
+      .section-label, .hero-eyebrow, .form-label, .knot small, .contact-link-label, .lbl, .service-num, .service-tag, .service-price, .plate-meta, .service-plate-meta, .masthead-inner, .footer-legal, .step-num::before { font-size: 11.5px !important; letter-spacing: 0.12em; }
+      .report-row span, .report-head span, .page-eyebrow, .contact-strip-eyebrow, .values-head-eyebrow, .eyebrow, .last-updated, .footer-top span, .footer-top em { font-size: 12px !important; }
+      .wordmark { display: inline-block; padding: 12px 0; }
+      .header-inner .cta-pill { padding: 11px 14px; }
+      .plate-caption, .service-plate-caption, .report-foot, .steps-note, .price-name small { font-size: 12.5px !important; }
+    }
   </style>
 </head>
 <body>
@@ -149,6 +174,7 @@
 <header>
   <div class="header-inner">
     <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
       <div class="lang-toggle">
         <button class="lang-button" data-lang="en" type="button">en</button>
         <button class="lang-button active" data-lang="nl" type="button">nl</button>
@@ -163,16 +189,13 @@
       <a class="cta-pill t" href="/#book" data-en="book a repair" data-nl="reparatie boeken">reparatie boeken</a>
     </div>
   </div>
+<nav class="mobile-menu" id="mobile-menu" hidden aria-label="menu">
+      <a href="/services.html" class="mm-link t" data-en="services" data-nl="diensten">diensten</a>
+      <a href="/about.html" class="mm-link current t" data-en="about" data-nl="over">over</a>
+      <a href="/#prices" class="mm-link t" data-en="prices" data-nl="tarieven">tarieven</a>
+      <div class="lang-toggle"><button class="lang-button" data-lang="en" type="button">en</button><button class="lang-button active" data-lang="nl" type="button">nl</button></div>
+    </nav>
 </header>
-
-<div class="masthead">
-  <div class="masthead-inner">
-    <span class="masthead-left">no. 03</span>
-    <span class="masthead-center t" data-en="a journal of hand repair" data-nl="een tijdschrift van handwerk">een tijdschrift van handwerk</span>
-    <span class="masthead-section t" data-en="the atelier" data-nl="het atelier">het atelier</span>
-    <span class="masthead-date t" data-en="winter 2026" data-nl="winter 2026">winter 2026</span>
-  </div>
-</div>
 
 <main>
 
@@ -181,7 +204,7 @@
       <div class="page-eyebrow reveal t" data-en="about" data-nl="over">over</div>
       <span class="page-eyebrow-sub reveal t" data-en="our atelier" data-nl="ons atelier">ons atelier</span>
     </div>
-    <h1 class="page-title reveal reveal-d1 t" data-en="a studio for <em>knitwear that matters.</em>" data-nl="een atelier voor <em>breiwerk dat telt.</em>">een atelier voor <em>breiwerk dat telt.</em></h1>
+    <h1 class="page-title reveal reveal-d1 t" data-en="an atelier for <em>knitwear you want to keep.</em>" data-nl="een atelier voor <em>breiwerk dat je wilt houden.</em>">een atelier voor <em>breiwerk dat je wilt houden.</em></h1>
   </section>
 
   <section class="spread">
@@ -194,13 +217,11 @@
     </aside>
 
     <div class="spread-body reveal reveal-d1">
-      <p class="spread-intro t" data-en="knitfix is a knitwear repair atelier in amsterdam. we work with knitwear at <em>every stage of its life,</em> from a first moth hole to a full restoration." data-nl="knitfix is een breiwerk reparatie atelier in amsterdam. we werken met breiwerk in <em>elke fase van zijn leven,</em> van een eerste motgaatje tot een complete restauratie.">knitfix is een breiwerk reparatie atelier in amsterdam. we werken met breiwerk in <em>elke fase van zijn leven,</em> van een eerste motgaatje tot een complete restauratie.</p>
+      <p class="spread-intro t" data-en="knitfix is an atelier in amsterdam that repairs knitwear, <em>from a first moth hole</em> to a full restoration." data-nl="knitfix is een atelier in amsterdam dat breiwerk herstelt, <em>van een eerste motgaatje</em> tot een complete restauratie.">knitfix is een atelier in amsterdam dat breiwerk herstelt, <em>van een eerste motgaatje</em> tot een complete restauratie.</p>
 
-      <p class="t" data-en="the focus is on <strong>doing things properly:</strong> repairing damage, adjusting fit, and sending every piece back washed and blocked. knitfix was founded by alejandro, with a background in fashion design (ba hons, anglia ruskin university). garment construction, the feel of a good seam, the patience it takes to make something last." data-nl="de focus ligt op <strong>het goed doen:</strong> schade herstellen, pasvorm aanpassen, en elk stuk gewassen en geblokt teruggeven. knitfix is opgericht door alejandro, met een achtergrond in modeontwerp (ba hons, anglia ruskin university). de constructie van kleding, de tactiliteit van een goede naad, het geduld dat nodig is om iets te laten duren.">de focus ligt op <strong>het goed doen:</strong> schade herstellen, pasvorm aanpassen, en elk stuk gewassen en geblokt teruggeven. knitfix is opgericht door alejandro, met een achtergrond in modeontwerp (ba hons, anglia ruskin university). de constructie van kleding, de tactiliteit van een goede naad, het geduld dat nodig is om iets te laten duren.</p>
+      <p class="t" data-en="knitfix was founded by alejandro, a <strong>fashion designer</strong> (ba hons, anglia ruskin university). that world is where the attention comes from: how clothes are constructed, how a good seam feels, and the patience it takes to make something last." data-nl="knitfix is opgericht door alejandro, <strong>modeontwerper</strong> (ba hons, anglia ruskin university). uit die wereld komt de aandacht voor hoe kleding in elkaar zit, voor hoe een goede naad aanvoelt, en voor het geduld dat nodig is om iets lang mee te laten gaan.">knitfix is opgericht door alejandro, <strong>modeontwerper</strong> (ba hons, anglia ruskin university). uit die wereld komt de aandacht voor hoe kleding in elkaar zit, voor hoe een goede naad aanvoelt, en voor het geduld dat nodig is om iets lang mee te laten gaan.</p>
 
-      <p class="t" data-en="every repair is done <em>by hand.</em> no machines, no shortcuts. after assessment you get a treatment proposal with the price, and we only start once you agree. every piece goes back with a lanolin wash and a treatment report." data-nl="elke reparatie wordt <em>met de hand</em> gedaan. geen machines, geen snelkoppelingen. na de beoordeling krijg je een behandelvoorstel met de prijs, en pas na je akkoord beginnen we. elk stuk gaat terug met een lanolinewas en een behandelrapport.">elke reparatie wordt <em>met de hand</em> gedaan. geen machines, geen snelkoppelingen. na de beoordeling krijg je een behandelvoorstel met de prijs, en pas na je akkoord beginnen we. elk stuk gaat terug met een lanolinewas en een behandelrapport.</p>
-
-      <p class="t" data-en="we work with wool, cashmere, merino, mohair and most other natural fibres. everything goes by post, from anywhere in the netherlands. you can write to us in english, dutch, spanish or italian." data-nl="we werken met wol, kasjmier, merino, mohair en de meeste andere natuurvezels. alles gaat per post, vanuit heel nederland. je kunt ons schrijven in het engels, nederlands, spaans of italiaans.">we werken met wol, kasjmier, merino, mohair en de meeste andere natuurvezels. alles gaat per post, vanuit heel nederland. je kunt ons schrijven in het engels, nederlands, spaans of italiaans.</p>
+      <p class="t" data-en="we work with wool, cashmere, merino, mohair and most other natural fibres. you can write to us in english, dutch, spanish or italian." data-nl="we werken met wol, kasjmier, merino, mohair en de meeste andere natuurvezels. je kunt ons schrijven in het engels, nederlands, spaans of italiaans.">we werken met wol, kasjmier, merino, mohair en de meeste andere natuurvezels. je kunt ons schrijven in het engels, nederlands, spaans of italiaans.</p>
     </div>
 
   </section>
@@ -246,12 +267,12 @@
       <div class="value-item reveal reveal-d1">
         <div class="value-num">02</div>
         <h3 class="value-title t" data-en="price up front" data-nl="prijs vooraf">prijs vooraf</h3>
-        <p class="value-desc t" data-en="you get a treatment proposal with the price first. we only start <em>once you agree.</em> no surprises afterwards." data-nl="je krijgt eerst een behandelvoorstel met de prijs. we beginnen pas <em>als je akkoord bent.</em> geen verrassingen achteraf.">je krijgt eerst een behandelvoorstel met de prijs. we beginnen pas <em>als je akkoord bent.</em> geen verrassingen achteraf.</p>
+        <p class="value-desc t" data-en="the price is fixed before we make the first stitch. we only start <em>once you agree.</em>" data-nl="de prijs staat vast voordat we de eerste steek zetten. we beginnen pas <em>als je akkoord bent.</em>">de prijs staat vast voordat we de eerste steek zetten. we beginnen pas <em>als je akkoord bent.</em></p>
       </div>
       <div class="value-item reveal reveal-d2">
         <div class="value-num">03</div>
-        <h3 class="value-title t" data-en="pieces worth keeping" data-nl="stukken die het waard zijn">stukken die het waard zijn</h3>
-        <p class="value-desc t" data-en="the goal is always to give a garment <em>more life.</em> whether that&rsquo;s invisible mending or a visible repair, the result should be worth wearing." data-nl="het doel is altijd om een kledingstuk <em>meer leven</em> te geven. of dat nu onzichtbaar stopwerk is of een zichtbare reparatie, het resultaat moet de moeite waard zijn om te dragen.">het doel is altijd om een kledingstuk <em>meer leven</em> te geven. of dat nu onzichtbaar stopwerk is of een zichtbare reparatie, het resultaat moet de moeite waard zijn om te dragen.</p>
+        <h3 class="value-title t" data-en="honest when it can&rsquo;t be done" data-nl="eerlijk als het niet kan">eerlijk als het niet kan</h3>
+        <p class="value-desc t" data-en="sometimes a piece can&rsquo;t be saved. then we tell you, <em>instead of starting anyway.</em>" data-nl="soms is een stuk niet te redden. dan zeggen we dat, <em>in plaats van er toch aan te beginnen.</em>">soms is een stuk niet te redden. dan zeggen we dat, <em>in plaats van er toch aan te beginnen.</em></p>
       </div>
     </div>
   </section>
@@ -262,7 +283,6 @@
   <div class="footer-inner">
     <div class="footer-top">
       <span>© <span id="year">2026</span> knitfix</span>
-      <em class="t" data-en="all by hand. no machines." data-nl="alles met de hand. geen machines.">alles met de hand. geen machines.</em>
       <a href="/privacy.html" class="t" data-en="privacy policy" data-nl="privacybeleid" style="font-size:10px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">privacybeleid</a>
       <a href="/voorwaarden.html" class="t" data-en="terms" data-nl="voorwaarden" style="font-size:10px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">voorwaarden</a>
     </div>
@@ -306,6 +326,18 @@
     }, { threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   })();
+</script>
+
+<script>
+(function () {
+  var btn = document.querySelector(".menu-btn"), menu = document.getElementById("mobile-menu");
+  if (!btn || !menu) return;
+  function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function () { var open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a.mm-link")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest("header")) close(); });
+})();
 </script>
 </body>
 </html>
