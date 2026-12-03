@@ -139,8 +139,8 @@ module.exports = async function handler(req, res) {
       price_data: {
         currency: "eur",
         product_data: {
-          name: "KnitFix — Reparatie Aanbetaling",
-          description: `${garment} (${material || "—"}) · retourverzending inbegrepen`,
+          name: "KnitFix · aanbetaling",
+          description: `${garment} (${material || "n.t.b."}) · retourverzending inbegrepen`,
         },
         unit_amount: 3000,
       },
@@ -178,7 +178,7 @@ module.exports = async function handler(req, res) {
     reply_to: "hello.knitfix@gmail.com",
     to: email,
     subject: `KnitFix · je offerte (${ref})`,
-    html: quoteEmail(name.split(" ")[0], ref, garment, material || "—", damage || "—", price, payUrl),
+    html: quoteEmail(name.split(" ")[0], ref, garment, material || "n.t.b.", damage || "n.t.b.", price, payUrl),
   });
 
   return res.status(200).json({ ok: true, ref, quote_url: payUrl });

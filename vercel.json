@@ -1,20 +1,45 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/api/pay", "destination": "/api/create-checkout" }
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/api/pay",
+      "destination": "/api/create-checkout"
+    }
   ],
   "functions": {
-    "api/create-checkout.js":      { "maxDuration": 15 },
-    "api/webhook.js":              { "maxDuration": 30 },
-    "api/label.js":                { "maxDuration": 15 },
-    "api/admin-orders.js":         { "maxDuration": 15 },
-    "api/admin-workflow.js":         { "maxDuration": 15 },
-    "api/admin-auth.js":           { "maxDuration": 10 },
-    "api/review-email.js":         { "maxDuration": 10 },
-    "api/admin-quote.js":          { "maxDuration": 15 },
-    "api/admin-final-invoice.js":  { "maxDuration": 15 },
-    "api/admin-send-label.js":     { "maxDuration": 15 },
-    "api/admin-update-email.js":   { "maxDuration": 10 }
+    "api/create-checkout.js": {
+      "maxDuration": 15
+    },
+    "api/webhook.js": {
+      "maxDuration": 30
+    },
+    "api/admin-orders.js": {
+      "maxDuration": 15
+    },
+    "api/admin-workflow.js": {
+      "maxDuration": 15
+    },
+    "api/admin-auth.js": {
+      "maxDuration": 10
+    },
+    "api/review-email.js": {
+      "maxDuration": 10
+    },
+    "api/admin-quote.js": {
+      "maxDuration": 15
+    },
+    "api/admin-final-invoice.js": {
+      "maxDuration": 15
+    },
+    "api/admin-send-label.js": {
+      "maxDuration": 15
+    },
+    "api/admin-update-email.js": {
+      "maxDuration": 10
+    }
   }
 }

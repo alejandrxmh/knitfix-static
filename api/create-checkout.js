@@ -30,7 +30,7 @@ function generateRef() {
 /* ── several pieces under one deposit ──
    the form sends items: [{ garment_type }] plus one shared description and
    repair style. we fold them into the existing single-garment fields so the
-   admin panel, emails and moneybird keep working unchanged. */
+   admin panel and emails keep working unchanged. */
 const MAX_ITEMS = 8;
 const clip = (v, n) => String(v || "").substring(0, n);
 

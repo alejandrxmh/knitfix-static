@@ -6,7 +6,7 @@ const { authCheck } = require("./_auth");
 
 const GOOGLE_REVIEW_URL = process.env.GOOGLE_REVIEW_URL;
 if (!GOOGLE_REVIEW_URL) {
-  console.warn("GOOGLE_REVIEW_URL env var is not set — review emails will have a broken link");
+  console.warn("GOOGLE_REVIEW_URL env var is not set, review emails will have a broken link");
 }
 
 const LOGO_URL  = "https://knitfix.nl/knitfix_logo.jpg";

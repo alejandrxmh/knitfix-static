@@ -589,12 +589,6 @@ let showArchived = false;
 // via manual override). Both display as "Quoted" to the admin — the specific
 // internal status doesn't matter once a quote has been sent.
 
-const STATUS_EN = {
-  'ontvangen':      'Received',
-  'in behandeling': 'Quoted',
-  'klaar':          'Quoted',
-  'verzonden':      'Shipped',
-};
 
 const STATUS_RANK = {
   'ontvangen':      0,
@@ -783,30 +777,6 @@ function nextAction(o){
 }
 
 // Short label for the table "Next step" column
-function nextActionShort(o){
-  const a = nextAction(o);
-  const SHORT = {
-    'send-label':     'Send label',
-    'final-quote':    'Send quote',
-    'ship':           'Ship to customer',
-    'request-review': 'Request review',
-    'await-payment':  'Awaiting payment',
-    'archive':        'Archive',
-    'unarchive':      'Archived',
-    'noop':           'Done',
-  };
-  // Review within the 14-day auto-send window: show as passive wait, not "todo"
-  let done = a.key === 'noop' || a.key === 'unarchive' || a.key === 'await-payment';
-  let text = SHORT[a.key] || a.label;
-  if (a.key === 'request-review') {
-    const days = o.shipped_at ? Math.floor((Date.now() - o.shipped_at) / 86400000) : 0;
-    if (days < 14) {
-      text = 'Awaiting review';
-      done = true; // render in muted style (no red dot)
-    }
-  }
-  return { text, done };
-}
 
 // ─── AUTH ──────────────────────────────────────────────────────────────
 async function login(){
@@ -1612,10 +1582,9 @@ async function shipOrder(){
 
 // ─── INTERNAL RECORDS: PRINT SUMMARY + CSV EXPORT ──────────────────────
 //
-// These are bookkeeping helpers — they don't send anything to the customer
-// or to the Belastingdienst. Moneybird already creates the real BTW invoices
-// for tax purposes; these are for your own internal reconciliation against
-// Bunq + Moneybird.
+// These are bookkeeping helpers. They don't send anything to the customer
+// or to the Belastingdienst; official invoices are made by hand. These are
+// for your own reconciliation against Bunq.
 
 /** Open a printable summary of the current order in a new window.
  * Shows deposit, final total, balance, and key timestamps. The new window
@@ -1729,7 +1698,7 @@ function printOrderSummary(){
   </div>
 
   <div class="note">
-    Internal record only \u2014 not a tax invoice. Official BTW invoices are issued automatically via Moneybird. Use this document for your own bookkeeping and reconciliation against Bunq business transactions.
+    Internal record only, not a tax invoice. Use this document for your own bookkeeping and reconciliation against Bunq business transactions.
   </div>
 
   <div class="footer">
@@ -1899,10 +1868,9 @@ async function sendFinalQuote(){
   btn.textContent = 'Sending\u2026'; btn.disabled = true;
   msg.style.display = 'none';
 
-  // The endpoint creates a Stripe checkout, sends a Resend email, AND files a
-  // Moneybird invoice — three sequential network calls. On Hobby plan Vercel
-  // kills serverless functions at 10s, so we wait up to 25s before giving up
-  // (the function may have completed even if our request was already aborted).
+  // The endpoint creates a Stripe checkout and sends a Resend email. We wait
+  // up to 25s before giving up (the function may have completed even if our
+  // request was already aborted).
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 25000);
 

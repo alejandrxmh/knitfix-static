@@ -1,6 +1,5 @@
 const Stripe = require("stripe");
 const { Resend } = require("resend");
-const createMoneybirdInvoice = require("./_moneybird-invoice");
 const { findSessionByRef } = require("./_stripe-helpers");
 const { authCheck } = require("./_auth");
 const { payLinkUrl } = require("./_pay-link");
@@ -180,7 +179,7 @@ module.exports = async function handler(req, res) {
 
   const meta = original.metadata || {};
   if (!meta.customer_name || !meta.customer_email) {
-    return res.status(400).json({ error: "Order is missing customer info — cannot send quote." });
+    return res.status(400).json({ error: "Order is missing customer info, cannot send quote." });
   }
   const name = meta.customer_name.split(" ")[0];
 
@@ -192,8 +191,8 @@ module.exports = async function handler(req, res) {
         price_data: {
           currency: "eur",
           product_data: {
-            name: "KnitFix — Final quote for repair",
-            description: `${meta.garment_type || "garment"} (${meta.material || "—"}) · ref: ${ref}`,
+            name: "KnitFix · restbedrag reparatie",
+            description: `${meta.garment_type || "garment"} (${meta.material || "n.t.b."}) · ref: ${ref}`,
           },
           unit_amount: Math.round(remainder * 100),
         },
@@ -256,24 +255,6 @@ module.exports = async function handler(req, res) {
     }
   } catch (err) {
     console.error("Failed to mark final quote sent:", err.message);
-  }
-
-  // Moneybird invoice creation is a "nice to have" — file it but don't let it
-  // block the response. We race it against a 4s deadline; if it doesn't finish
-  // in time, log and move on. The customer email + Stripe metadata + checkout
-  // URL are the things that actually matter for the user.
-  try {
-    await Promise.race([
-      createMoneybirdInvoice({
-        ...meta,
-        reference_code: ref + "-FINAL",
-        _override_description: `KnitFix — final quote for repair — ${meta.garment_type} (${meta.material})\nRef: ${ref} · Total: €${totalPrice.toFixed(2)} · Deposit: −€${depositPaid.toFixed(2)}${readyByFormatted ? ` · Ready by: ${readyByFormatted}` : ''}`,
-        _override_price: remainder.toFixed(2),
-      }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("moneybird timeout (4s)")), 4000)),
-    ]);
-  } catch (err) {
-    console.error("Moneybird final quote invoice failed (non-fatal):", err.message);
   }
 
   return res.status(200).json({ ok: true, remainder, payment_url: payUrl, ready_by_formatted: readyByFormatted });
