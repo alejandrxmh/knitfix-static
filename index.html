@@ -13,13 +13,12 @@
     } catch(e) {}
   </script>
   <title>knitfix · breiwerk reparatie atelier, amsterdam</title>
-  <meta name="description" content="knitfix is een breiwerk reparatie atelier in amsterdam. motgaatjes, vermoeide boorden, ellebogen, met de hand hersteld. bezorging binnen nederland." />
-  <meta name="description" lang="en" content="knitfix is a knitwear repair studio in amsterdam. moth holes, worn cuffs, elbows, repaired by hand. delivery within the netherlands." />
+  <meta name="description" content="gat in je trui? knitfix herstelt motgaatjes, versleten boorden en ellebogen met de hand. alles per post, prijs vooraf, verzending heen en terug inbegrepen." />
   <link rel="alternate" hreflang="nl" href="https://knitfix.nl/" />
   <link rel="alternate" hreflang="en" href="https://knitfix.nl/" />
   <link rel="alternate" hreflang="x-default" href="https://knitfix.nl/" />
   <meta property="og:title" content="knitfix · breiwerk reparatie atelier amsterdam" />
-  <meta property="og:description" content="breiwerk reparaties in amsterdam. motgaatjes, vermoeide boorden en meer. bezorging door heel nederland." />
+  <meta property="og:description" content="breiwerk met de hand hersteld, alles per post. prijs vooraf, verzending heen en terug inbegrepen." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://knitfix.nl/" />
   <meta property="og:image" content="https://knitfix.nl/images/cable-knit-1100.jpg" />
@@ -198,21 +197,51 @@
     .js-ready .reveal-d1 { transition-delay: 0.12s; }
     .js-ready .reveal-d2 { transition-delay: 0.24s; }
     .js-ready .reveal-d3 { transition-delay: 0.36s; }
-    .thread { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding-top: 36px; margin-left: 212px; }
-    .thread::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; border-top: 1px dashed var(--terracotta); }
-    .knot { position: relative; }
-    .knot::before { content: ""; position: absolute; top: -33px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--linen); border: 1.5px solid var(--terracotta); }
+    .thread { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-left: 212px; }
+    .thread::before { content: ""; position: absolute; top: 27px; left: 27px; right: 0; border-top: 2px dotted var(--clay); opacity: 0.7; }
+    .knot { position: relative; padding-top: 34px; }
+    .knot-card { position: relative; height: 100%; padding: 36px 20px 22px; border-radius: 20px; background: var(--tint, #f8ece4); border: 1px solid rgba(184,92,56,0.12); transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s; }
+    .knot:nth-child(1) { --tint: #f8e9df; } .knot:nth-child(2) { --tint: #f5ecd9; } .knot:nth-child(3) { --tint: #f7e6e2; } .knot:nth-child(4) { --tint: #efe9dd; }
+    .knot:nth-child(odd) .knot-card { transform: rotate(-0.8deg); } .knot:nth-child(even) .knot-card { transform: rotate(0.8deg); }
+    .knot:hover .knot-card { transform: rotate(0) translateY(-3px); box-shadow: 0 10px 24px rgba(184,92,56,0.12); }
+    .knot-icon { position: absolute; top: 0; left: 18px; width: 54px; height: 54px; border-radius: 50%; background: var(--linen); border: 1.5px solid var(--terracotta); display: grid; place-items: center; z-index: 2; }
+    .knot-icon svg { width: 30px; height: 30px; }
+    .knot:hover .knot-icon svg { animation: knotWiggle 0.6s ease-in-out; }
+    @keyframes knotWiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
     .knot small { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember); }
-    .knot h3 { font-family: var(--serif); font-weight: 300; font-size: 21px; line-height: 1.2; margin: 6px 0 8px; }
-    .knot p { font-size: 13px; color: var(--stone); line-height: 1.7; }
-    #how-it-works .steps-note { margin-left: 212px; }
-    @media (max-width: 860px) { .thread, #how-it-works .steps-note { margin-left: 0; } .thread { grid-template-columns: 1fr; gap: 26px; padding: 0 0 0 30px; } .thread::before { top: 4px; bottom: 4px; left: 5px; right: auto; border-top: 0; border-left: 1px dashed var(--terracotta); } .knot::before { top: 6px; left: -30px; } }
+    .knot h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.2; margin: 6px 0 8px; }
+    .knot p { font-size: 13px; color: #6d655c; line-height: 1.7; }
+    #how-it-works .steps-note { margin-left: 212px; display: flex; gap: 14px; align-items: center; border: 1px solid rgba(184,92,56,0.14); border-left: 1px solid rgba(184,92,56,0.14); border-radius: 18px; background: #fbf4ee; padding: 14px 20px; font-size: 13px; }
+    .steps-note svg { width: 28px; height: 28px; flex-shrink: 0; }
+    .steps-note .note-text { display: block; }
+    @media (prefers-reduced-motion: reduce) { .knot:hover .knot-icon svg { animation: none; } .knot-card { transition: none; } }
+    @media (max-width: 860px) {
+      .thread, #how-it-works .steps-note { margin-left: 0; }
+      .thread { grid-template-columns: 1fr; gap: 14px; padding-left: 28px; }
+      .thread::before { top: 27px; bottom: 27px; left: 27px; right: auto; border-top: 0; border-left: 2px dotted var(--clay); }
+      .knot { padding-top: 0; margin-left: 28px; }
+      .knot-icon { left: -28px; top: 14px; }
+      .knot-card { padding: 20px 18px 20px 40px; transform: none !important; }
+    }
     .price-list { margin-left: 212px; border-top: 1px solid var(--ink); }
     .price-row { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--parchment); }
     .price-name span { font-family: var(--serif); font-weight: 300; font-size: 22px; }
     .price-name small { display: block; font-size: 13px; color: var(--stone); margin-top: 2px; }
     .price-dots { border-bottom: 1px dotted var(--dust); transform: translateY(-6px); min-width: 24px; }
     .price-amt { font-family: var(--serif); font-size: 20px; color: var(--ember); white-space: nowrap; }
+
+    /* ── faq ── */
+    .faq-list { margin-left: 212px; border-top: 1px solid var(--ink); max-width: 640px; }
+    .faq { border-bottom: 1px solid var(--parchment); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; font-family: var(--serif); font-weight: 300; font-size: 20px; line-height: 1.3; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; flex-shrink: 0; font-family: var(--sans); font-size: 20px; color: var(--terracotta); transition: transform 0.2s; }
+    .faq[open] summary::after { transform: rotate(45deg); }
+    .faq summary:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+    .faq p { font-size: 14px; color: var(--stone); line-height: 1.75; padding: 0 36px 20px 0; }
+    .faq-foot { margin: 22px 0 0 212px; font-size: 13px; color: var(--stone); }
+    .faq-foot a { color: var(--terracotta); border-bottom: 1px solid var(--dust); }
+    @media (max-width: 860px) { .faq-list, .faq-foot { margin-left: 0; } .faq summary { font-size: 18px; } }
     .price-incl { margin: 26px 0 0 212px; max-width: 560px; font-size: 13px; color: var(--stone); line-height: 1.75; }
     .price-incl em { font-family: var(--serif); color: var(--ink); }
     @media (max-width: 860px) { .price-list, .price-incl { margin-left: 0; } .price-incl { grid-template-columns: 1fr; gap: 12px; } .price-name span { font-size: 19px; } }
@@ -247,7 +276,7 @@
     "telephone": "+31616120895",
     "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" },
     "areaServed": { "@type": "Country", "name": "Netherlands" },
-    "priceRange": "€85,50+",
+    "priceRange": "€64+",
     "sameAs": ["https://instagram.com/knitfix.nl"]
   }
   </script>
@@ -321,27 +350,39 @@
 
     <div class="thread">
       <div class="knot reveal">
+        <span class="knot-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#b85c38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6 6 9 3 15l4 2 2-3v12h14V14l2 3 4-2-3-6-5-3c-1 2-3 3-5 3s-4-1-5-3Z"/><path d="M16 22c-3-2-4-3.5-4-4.8 0-1.3 1-2.2 2.100-2.200.900 0 1.600.500 1.900 1.200.300-.700 1-1.200 1.900-1.200 1.100 0 2.100.900 2.100 2.200 0 1.300-1 2.800-4 4.800Z"/></svg></span>
+        <div class="knot-card">
         <small class="t" data-en="book" data-nl="boeken">boeken</small>
         <h3 class="t" data-en="online, in two minutes" data-nl="online, in twee minuten">online, in twee minuten</h3>
         <p class="t" data-en="one piece or several: one deposit, one parcel. it&rsquo;s deducted from the final price." data-nl="één stuk of meerdere: één aanbetaling, één pakket. die gaat van de eindprijs af.">één stuk of meerdere: één aanbetaling, één pakket. die gaat van de eindprijs af.</p>
+        </div>
       </div>
       <div class="knot reveal reveal-d1">
+        <span class="knot-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#b85c38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="20" height="13" rx="2"/><path d="M6 17h20M16 13v13M16 13C12 6 7 9 12.500 13M16 13c4-7 9-4 3.500 0"/></svg></span>
+        <div class="knot-card">
         <small class="t" data-en="send" data-nl="versturen">versturen</small>
         <h3 class="t" data-en="with a postnl label" data-nl="met een postnl-label">met een postnl-label</h3>
         <p class="t" data-en="we email you the label. no printer needed, just drop it at a postnl point." data-nl="je krijgt het label per mail. geen printer nodig, gewoon afgeven bij een postnl-punt.">je krijgt het label per mail. geen printer nodig, gewoon afgeven bij een postnl-punt.</p>
+        </div>
       </div>
       <div class="knot reveal reveal-d2">
+        <span class="knot-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#b85c38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h10l12 12-9 9L5 14Z"/><circle cx="10" cy="11" r="1.400"/><path d="M10 11C10 5 4 4 4 8" /><text x="17.500" y="19.500" font-size="8" font-family="Georgia,serif" fill="#b85c38" stroke="none" transform="rotate(45 17.500 17)">€</text></svg></span>
+        <div class="knot-card">
         <small class="t" data-en="proposal" data-nl="voorstel">voorstel</small>
         <h3 class="t" data-en="price up front" data-nl="prijs vooraf">prijs vooraf</h3>
         <p class="t" data-en="after assessment you get a treatment proposal. we only start once you agree." data-nl="na beoordeling krijg je een behandelvoorstel. pas na je akkoord beginnen we.">na beoordeling krijg je een behandelvoorstel. pas na je akkoord beginnen we.</p>
+        </div>
       </div>
       <div class="knot reveal reveal-d3">
+        <span class="knot-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#b85c38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="19" height="13" rx="3"/><path d="m11 13 3.500 5L18 13M27 4v6M24 7h6M6 4v4M4 6h4"/></svg></span>
+        <div class="knot-card">
         <small class="t" data-en="back" data-nl="terug">terug</small>
         <h3 class="t" data-en="with a report" data-nl="met rapport">met rapport</h3>
         <p class="t" data-en="repaired, lanolin wash, blocked. back by post with a treatment report." data-nl="hersteld, lanolinewas, geblokt. per post terug met een behandelrapport.">hersteld, lanolinewas, geblokt. per post terug met een behandelrapport.</p>
+        </div>
       </div>
     </div>
-    <p class="steps-note t" data-en="<em>can i drop it off or have it collected?</em> no, the atelier isn&rsquo;t a shop, so everything goes by post." data-nl="<em>kan ik het langsbrengen of laten ophalen?</em> nee, het atelier is geen winkel, dus alles gaat per post."><em>kan ik het langsbrengen of laten ophalen?</em> nee, het atelier is geen winkel, dus alles gaat per post.</p>
+    <p class="steps-note"><svg viewBox="0 0 32 32" fill="none" stroke="#b85c38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="22" height="14" rx="2"/><path d="M5 12 16 5l11 7M11 18h10"/></svg><span class="note-text t" data-en="<em>can i drop it off or have it collected?</em> no, the atelier isn&rsquo;t a shop, so everything goes by post." data-nl="<em>kan ik het langsbrengen of laten ophalen?</em> nee, het atelier is geen winkel, dus alles gaat per post."><em>kan ik het langsbrengen of laten ophalen?</em> nee, het atelier is geen winkel, dus alles gaat per post.</span></p>
   </section>
 
   <section id="every-repair" class="section">
@@ -365,46 +406,6 @@
         <div class="report-row"><span class="t" data-en="care" data-nl="verzorging">verzorging</span><span class="t" data-en="air out, store folded" data-nl="luchten, gevouwen bewaren">luchten, gevouwen bewaren</span></div>
         <div class="report-foot t" data-en="fig. 02, detail from a real report" data-nl="fig. 02, detail uit een echt rapport">fig. 02, detail uit een echt rapport</div>
       </div>
-    </div>
-  </section>
-
-  <section id="prices" class="section">
-    <div class="section-head">
-      <div>
-        <div class="section-label t" data-en="prices" data-nl="tarieven">tarieven</div>
-        <span class="section-label-sub t" data-en="winter 2026" data-nl="winter 2026">winter 2026</span>
-      </div>
-      <h2 class="section-title t" data-en="what it <em>costs.</em>" data-nl="wat het <em>kost.</em>">wat het <em>kost.</em></h2>
-    </div>
-    <div class="price-list">
-      <div class="price-row reveal">
-        <div class="price-name"><span class="t" data-en="small repair" data-nl="kleine reparatie">kleine reparatie</span><small class="t" data-en="one or two moth holes, a pulled thread, a loose stitch" data-nl="een of twee motgaatjes, een uitgetrokken draad, een losse steek">een of twee motgaatjes, een uitgetrokken draad, een losse steek</small></div>
-        <span class="price-dots" aria-hidden="true"></span>
-        <span class="price-amt t" data-en="from €85.50" data-nl="vanaf €85,50">vanaf €85,50</span>
-      </div>
-      <div class="price-row reveal reveal-d1">
-        <div class="price-name"><span class="t" data-en="extended repair" data-nl="uitgebreide reparatie">uitgebreide reparatie</span><small class="t" data-en="several holes, worn elbows or cuffs, a reknitted edge" data-nl="meerdere gaten, versleten ellebogen of boorden, een opnieuw gebreide rand">meerdere gaten, versleten ellebogen of boorden, een opnieuw gebreide rand</small></div>
-        <span class="price-dots" aria-hidden="true"></span>
-        <span class="price-amt t" data-en="from €125" data-nl="vanaf €125">vanaf €125</span>
-      </div>
-      <div class="price-row reveal reveal-d2">
-        <div class="price-name"><span class="t" data-en="restoration" data-nl="restauratie">restauratie</span><small class="t" data-en="fair isle, cashmere, reweaving over a larger area" data-nl="fair isle, kasjmier, herweven over een groter oppervlak">fair isle, kasjmier, herweven over een groter oppervlak</small></div>
-        <span class="price-dots" aria-hidden="true"></span>
-        <span class="price-amt t" data-en="from €185" data-nl="vanaf €185">vanaf €185</span>
-      </div>
-      <div class="price-row reveal reveal-d3">
-        <div class="price-name"><span class="t" data-en="wash &amp; block" data-nl="was &amp; blokken">was &amp; blokken</span><small class="t" data-en="lanolin bath and blocking, no repair. depends on the piece." data-nl="lanolinebad en blokken, zonder reparatie. hangt af van het stuk.">lanolinebad en blokken, zonder reparatie. hangt af van het stuk.</small></div>
-        <span class="price-dots" aria-hidden="true"></span>
-        <span class="price-amt t" data-en="from €45" data-nl="vanaf €45">vanaf €45</span>
-      </div>
-      <div class="price-row reveal reveal-d3">
-        <div class="price-name"><span class="t" data-en="alterations" data-nl="aanpassingen">aanpassingen</span><small class="t" data-en="taking in, shortening, neckline" data-nl="innemen, korter maken, halslijn">innemen, korter maken, halslijn</small></div>
-        <span class="price-dots" aria-hidden="true"></span>
-        <span class="price-amt t" data-en="on quote" data-nl="op offerte">op offerte</span>
-      </div>
-    </div>
-    <div class="price-incl">
-      <p class="t" data-en="several pieces? one €30 deposit and one parcel for all of them. the exact price is in your treatment proposal, before we start." data-nl="meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.">meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.</p>
     </div>
   </section>
 
@@ -529,7 +530,7 @@
 
     <div class="contact-alt reveal">
       <span class="contact-alt-text t" data-en="prefer to message directly?" data-nl="liever direct berichten?">liever direct berichten?</span>
-      <a class="wa-btn" href="https://wa.me/31616120895?text=Hi%2C%20I%27d%20like%20a%20repair%20quote.%20I%27ll%20send%20some%20photos." target="_blank" rel="noreferrer">
+      <a class="wa-btn" href="https://wa.me/31616120895?text=Hoi%2C%20ik%20wil%20graag%20een%20offerte%20voor%20een%20reparatie.%20Ik%20stuur%20foto%27s%20mee." target="_blank" rel="noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.118 1.528 5.847L.057 23.886a.5.5 0 0 0 .611.61l6.084-1.46A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.504-5.23-1.383l-.374-.218-3.873.93.958-3.801-.236-.385A9.946 9.946 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
         whatsapp
       </a>
@@ -541,6 +542,82 @@
     </div>
   </section>
 
+  <section id="prices" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-label t" data-en="prices" data-nl="tarieven">tarieven</div>
+        <span class="section-label-sub t" data-en="winter 2026" data-nl="winter 2026">winter 2026</span>
+      </div>
+      <h2 class="section-title t" data-en="what it <em>costs.</em>" data-nl="wat het <em>kost.</em>">wat het <em>kost.</em></h2>
+    </div>
+    <div class="price-list">
+      <div class="price-row reveal">
+        <div class="price-name"><span class="t" data-en="small repair" data-nl="kleine reparatie">kleine reparatie</span><small class="t" data-en="one or two moth holes, a pulled thread, a loose stitch" data-nl="een of twee motgaatjes, een uitgetrokken draad, een losse steek">een of twee motgaatjes, een uitgetrokken draad, een losse steek</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €64" data-nl="vanaf €64">vanaf €64</span>
+      </div>
+      <div class="price-row reveal reveal-d1">
+        <div class="price-name"><span class="t" data-en="extended repair" data-nl="uitgebreide reparatie">uitgebreide reparatie</span><small class="t" data-en="several holes, worn elbows or cuffs, a reknitted edge" data-nl="meerdere gaten, versleten ellebogen of boorden, een opnieuw gebreide rand">meerdere gaten, versleten ellebogen of boorden, een opnieuw gebreide rand</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €94" data-nl="vanaf €94">vanaf €94</span>
+      </div>
+      <div class="price-row reveal reveal-d2">
+        <div class="price-name"><span class="t" data-en="restoration" data-nl="restauratie">restauratie</span><small class="t" data-en="fair isle, cashmere, reweaving over a larger area" data-nl="fair isle, kasjmier, herweven over een groter oppervlak">fair isle, kasjmier, herweven over een groter oppervlak</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €139" data-nl="vanaf €139">vanaf €139</span>
+      </div>
+      <div class="price-row reveal reveal-d3">
+        <div class="price-name"><span class="t" data-en="wash &amp; block" data-nl="was &amp; blokken">was &amp; blokken</span><small class="t" data-en="lanolin bath and blocking, no repair. depends on the piece." data-nl="lanolinebad en blokken, zonder reparatie. hangt af van het stuk.">lanolinebad en blokken, zonder reparatie. hangt af van het stuk.</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="from €34" data-nl="vanaf €34">vanaf €34</span>
+      </div>
+      <div class="price-row reveal reveal-d3">
+        <div class="price-name"><span class="t" data-en="alterations" data-nl="aanpassingen">aanpassingen</span><small class="t" data-en="taking in, shortening, neckline" data-nl="innemen, korter maken, halslijn">innemen, korter maken, halslijn</small></div>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amt t" data-en="on quote" data-nl="op offerte">op offerte</span>
+      </div>
+    </div>
+    <div class="price-incl">
+      <p class="t" data-en="several pieces? one €30 deposit and one parcel for all of them. the exact price is in your treatment proposal, before we start." data-nl="meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.">meerdere stukken? één aanbetaling van €30 en één pakket voor alles. de precieze prijs staat in je behandelvoorstel, voordat we beginnen.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-label t" data-en="faq" data-nl="veelgesteld">veelgesteld</div>
+      </div>
+      <h2 class="section-title t" data-en="good to <em>know.</em>" data-nl="goed om <em>te weten.</em>">goed om <em>te weten.</em></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary><span class="t" data-en="how long does it take?" data-nl="hoe lang duurt het?">hoe lang duurt het?</span></summary>
+        <p class="t" data-en="usually 2 to 4 weeks, counted from when you approve the proposal and pay the balance. for larger restorations we tell you upfront if it will take longer." data-nl="meestal 2 tot 4 weken, gerekend vanaf het moment dat je het voorstel goedkeurt en de rest betaalt. bij grotere restauraties zeggen we het er vooraf bij als het langer wordt.">meestal 2 tot 4 weken, gerekend vanaf het moment dat je het voorstel goedkeurt en de rest betaalt. bij grotere restauraties zeggen we het er vooraf bij als het langer wordt.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="t" data-en="what does shipping cost?" data-nl="wat kost verzenden?">wat kost verzenden?</span></summary>
+        <p class="t" data-en="nothing extra. we send you a PostNL label for the trip to us and send your piece back with track &amp; trace. shipping both ways is in the price." data-nl="niets extra. we sturen je een PostNL-label voor de heenreis en sturen je stuk terug met track &amp; trace. verzending heen en terug zit in de prijs.">niets extra. we sturen je een PostNL-label voor de heenreis en sturen je stuk terug met track &amp; trace. verzending heen en terug zit in de prijs.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="t" data-en="what if i don't want the proposal?" data-nl="wat als ik het voorstel niet wil?">wat als ik het voorstel niet wil?</span></summary>
+        <p class="t" data-en="then we send your piece back at no further cost. we keep the €30 deposit for inspecting your piece and writing the proposal." data-nl="dan sturen we je stuk terug zonder verdere kosten. de aanbetaling van €30 houden we in voor het beoordelen van je stuk en het opstellen van het voorstel.">dan sturen we je stuk terug zonder verdere kosten. de aanbetaling van €30 houden we in voor het beoordelen van je stuk en het opstellen van het voorstel.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="t" data-en="and if something can't be repaired?" data-nl="en als iets niet te repareren is?">en als iets niet te repareren is?</span></summary>
+        <p class="t" data-en="then we say so honestly, and you get the full deposit back. we don't charge for a repair we can't stand behind." data-nl="dan zeggen we dat eerlijk, en je krijgt de volledige aanbetaling terug. we rekenen niets voor een reparatie die we niet kunnen verantwoorden.">dan zeggen we dat eerlijk, en je krijgt de volledige aanbetaling terug. we rekenen niets voor een reparatie die we niet kunnen verantwoorden.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="t" data-en="what if i'm not happy with the result?" data-nl="wat als ik niet tevreden ben met het resultaat?">wat als ik niet tevreden ben met het resultaat?</span></summary>
+        <p class="t" data-en="let us know within 14 days of receiving it. we'll look at it and fix or improve where needed, at no extra cost." data-nl="laat het ons binnen 14 dagen na ontvangst weten. we kijken ernaar en herstellen of verbeteren waar nodig, zonder extra kosten.">laat het ons binnen 14 dagen na ontvangst weten. we kijken ernaar en herstellen of verbeteren waar nodig, zonder extra kosten.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="t" data-en="is my parcel insured?" data-nl="is mijn pakket verzekerd?">is mijn pakket verzekerd?</span></summary>
+        <p class="t" data-en="your piece travels with track &amp; trace. if it has a high value, tell us before you send it and we'll look at insured shipping together." data-nl="je stuk reist met track &amp; trace. heeft het een hoge waarde, laat het ons dan weten voordat je het verstuurt, dan kijken we samen naar verzekerd versturen.">je stuk reist met track &amp; trace. heeft het een hoge waarde, laat het ons dan weten voordat je het verstuurt, dan kijken we samen naar verzekerd versturen.</p>
+      </details>
+    </div>
+    <p class="faq-foot"><a href="/voorwaarden.html" class="t" data-en="read the full terms" data-nl="lees de volledige voorwaarden">lees de volledige voorwaarden</a></p>
+  </section>
+
 </main>
 
 <footer>
@@ -549,6 +626,7 @@
       <span>© <span id="year">2026</span> knitfix</span>
       <em class="t" data-en="all by hand. no machines." data-nl="alles met de hand. geen machines.">alles met de hand. geen machines.</em>
       <a href="/privacy.html" class="t" data-en="privacy policy" data-nl="privacybeleid" style="font-size:10px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">privacybeleid</a>
+      <a href="/voorwaarden.html" class="t" data-en="terms" data-nl="voorwaarden" style="font-size:10px;color:var(--stone);letter-spacing:0.08em;text-transform:uppercase;">voorwaarden</a>
     </div>
     <div class="footer-legal">
       <span><span class="lbl t" data-en="trade name" data-nl="handelsnaam">handelsnaam</span> knitfix</span>
@@ -580,6 +658,8 @@
         var val = el.dataset[key];
         if (val !== undefined) el.setAttribute("placeholder", val);
       });
+      var wa = document.querySelector(".wa-btn");
+      if (wa) wa.href = "https://wa.me/31616120895?text=" + encodeURIComponent(lang === "nl" ? "Hoi, ik wil graag een offerte voor een reparatie. Ik stuur foto's mee." : "Hi, I'd like a repair quote. I'll send some photos.");
       try { localStorage.setItem("knitfix-lang", lang); } catch (e) {}
     }
     buttons.forEach(function (btn) { btn.addEventListener("click", function () { setLang(btn.dataset.lang); }); });
