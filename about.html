@@ -73,9 +73,10 @@
     .plate-caption em { font-family: var(--serif); font-style: italic; color: var(--ink); }
 
     .spread-body { }
-    .spread-intro { font-family: var(--serif); font-weight: 300; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.45; color: var(--ink); margin-bottom: 34px; letter-spacing: -0.005em; }
-    .spread-intro em { color: var(--ember); font-style: italic; font-weight: 300; }
-    .spread-body p { font-size: 15px; color: var(--stone); line-height: 1.85; margin-bottom: 20px; max-width: 560px; }
+    .spread-intro { font-family: var(--serif); }
+    .spread-body p { font-size: 15px; font-weight: 400; color: #5c554d; line-height: 1.85; margin-bottom: 20px; max-width: 560px; }
+    .spread-body p.spread-intro { font-size: clamp(20px, 2.4vw, 26px); font-weight: 300; color: var(--ink); line-height: 1.45; margin-bottom: 34px; letter-spacing: -0.005em; max-width: none; }
+    .spread-body p.spread-intro em { color: var(--ember); font-style: italic; font-weight: 300; }
     .spread-body p strong { color: var(--ink); font-weight: 400; }
     .spread-body p em { font-family: var(--serif); color: var(--ink); font-style: italic; }
     .spread-body p:last-child { margin-bottom: 0; }
@@ -83,6 +84,7 @@
     @media (max-width: 820px) {
       .spread { grid-template-columns: 1fr; gap: 40px; padding: 48px 24px 56px; }
       .spread-plate { position: static; max-width: 380px; }
+      .spread-body { order: -1; }
     }
 
     /* ── contact strip (replaces sidebar) ── */
@@ -117,7 +119,7 @@
     .value-num { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 32px; color: var(--terracotta); line-height: 1; margin-bottom: 18px; letter-spacing: -0.01em; }
     .value-num::before { content: ""; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); vertical-align: 7px; margin-right: 4px; }
     .value-title { font-family: var(--serif); font-weight: 400; font-size: 20px; letter-spacing: -0.005em; color: var(--ink); margin-bottom: 12px; line-height: 1.25; }
-    .value-desc { font-size: 13px; color: var(--stone); line-height: 1.8; }
+    .value-desc { font-size: 14px; color: #5c554d; line-height: 1.8; }
     .value-desc em { font-family: var(--serif); color: var(--ink); font-style: italic; }
     @media (max-width: 820px) {
       .values { padding: 56px 24px; }
@@ -217,11 +219,13 @@
     </aside>
 
     <div class="spread-body reveal reveal-d1">
-      <p class="spread-intro t" data-en="knitfix is an atelier in amsterdam that repairs knitwear, <em>from a first moth hole</em> to a full restoration." data-nl="knitfix is een atelier in amsterdam dat breiwerk herstelt, <em>van een eerste motgaatje</em> tot een complete restauratie.">knitfix is een atelier in amsterdam dat breiwerk herstelt, <em>van een eerste motgaatje</em> tot een complete restauratie.</p>
+      <p class="spread-intro t" data-en="every stitch has a place. <em>we put it back.</em>" data-nl="elke steek heeft een plek. <em>wij zetten hem terug.</em>">elke steek heeft een plek. <em>wij zetten hem terug.</em></p>
 
-      <p class="t" data-en="knitfix was founded by alejandro, a <strong>fashion designer</strong> (ba hons, anglia ruskin university). that world is where the attention comes from: how clothes are constructed, how a good seam feels, and the patience it takes to make something last." data-nl="knitfix is opgericht door alejandro, <strong>modeontwerper</strong> (ba hons, anglia ruskin university). uit die wereld komt de aandacht voor hoe kleding in elkaar zit, voor hoe een goede naad aanvoelt, en voor het geduld dat nodig is om iets lang mee te laten gaan.">knitfix is opgericht door alejandro, <strong>modeontwerper</strong> (ba hons, anglia ruskin university). uit die wereld komt de aandacht voor hoe kleding in elkaar zit, voor hoe een goede naad aanvoelt, en voor het geduld dat nodig is om iets lang mee te laten gaan.</p>
+      <p class="t" data-en="a knit is one thread, looped again and again into a pattern. when a piece is repaired well, that pattern carries on across the repair: the same stitches, in the same direction, in a yarn that belongs there." data-nl="een breisel is één draad, steeds opnieuw in lussen gelegd tot een patroon. is een stuk goed hersteld, dan loopt dat patroon gewoon door over de reparatie: dezelfde steken, in dezelfde richting, in garen dat erbij hoort.">een breisel is één draad, steeds opnieuw in lussen gelegd tot een patroon. is een stuk goed hersteld, dan loopt dat patroon gewoon door over de reparatie: dezelfde steken, in dezelfde richting, in garen dat erbij hoort.</p>
 
-      <p class="t" data-en="we work with wool, cashmere, merino, mohair and most other natural fibres. you can write to us in english, dutch, spanish or italian." data-nl="we werken met wol, kasjmier, merino, mohair en de meeste andere natuurvezels. je kunt ons schrijven in het engels, nederlands, spaans of italiaans.">we werken met wol, kasjmier, merino, mohair en de meeste andere natuurvezels. je kunt ons schrijven in het engels, nederlands, spaans of italiaans.</p>
+      <p class="t" data-en="alejandro came to knitfix from two directions. as a fashion designer he specialised in knitwear, which is where he learned how a knit is built. then he worked as a tailor, where he learned how garments are mended. he brought the two together, so your piece is repaired by someone who knows how it was made and how to make it whole again." data-nl="alejandro kwam bij knitfix van twee kanten. als modeontwerper specialiseerde hij zich in breiwerk en leerde hij hoe een breisel in elkaar zit. daarna werkte hij als kleermaker, waar hij leerde hoe je kleding herstelt. die twee bracht hij samen, zodat je stuk wordt hersteld door iemand die weet hoe het gemaakt is en hoe je het weer heel maakt.">alejandro kwam bij knitfix van twee kanten. als modeontwerper specialiseerde hij zich in breiwerk en leerde hij hoe een breisel in elkaar zit. daarna werkte hij als kleermaker, waar hij leerde hoe je kleding herstelt. die twee bracht hij samen, zodat je stuk wordt hersteld door iemand die weet hoe het gemaakt is en hoe je het weer heel maakt.</p>
+
+      <p class="t" data-en="what we're after is simple: a piece you can wear again without thinking about it, that still looks like itself. that's why every piece is looked at on its own before we decide anything. a cashmere scarf and a fair isle cardigan have little in common, except that someone wants to keep them." data-nl="waar we naar streven is simpel: een stuk dat je weer kunt dragen zonder erbij na te denken, en dat er nog steeds uitziet als zichzelf. daarom kijken we eerst naar elk stuk apart, voordat we iets beslissen. een kasjmier sjaal en een fair isle vest hebben weinig gemeen, behalve dat iemand ze wil houden.">waar we naar streven is simpel: een stuk dat je weer kunt dragen zonder erbij na te denken, en dat er nog steeds uitziet als zichzelf. daarom kijken we eerst naar elk stuk apart, voordat we iets beslissen. een kasjmier sjaal en een fair isle vest hebben weinig gemeen, behalve dat iemand ze wil houden.</p>
     </div>
 
   </section>
@@ -230,7 +234,7 @@
     <div class="contact-strip-inner">
       <div class="contact-strip-label">
         <div class="contact-strip-eyebrow t" data-en="get in touch" data-nl="neem contact op">neem contact op</div>
-        <span class="contact-strip-sub t" data-en="three ways to reach us" data-nl="drie manieren om ons te bereiken">drie manieren om ons te bereiken</span>
+        <span class="contact-strip-sub t" data-en="write in english, dutch, spanish or italian" data-nl="schrijf ons in het nederlands, engels, spaans of italiaans">schrijf ons in het nederlands, engels, spaans of italiaans</span>
       </div>
       <div class="contact-links">
         <a href="mailto:hello.knitfix@gmail.com" class="contact-link">
