@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <script src="/consent.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>knitfix – boeking bevestigd</title>
+  <title>boeking bevestigd · knitfix</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f7f2ed; --ink: #1f1811; --soft: #7a5e50; --muted: #b0998a;
+      --bg: #f7f2ed; --ink: #1f1811; --soft: #7a5e50; --muted: #6f675e; --serif: "Fraunces", Georgia, serif;
       --line: #ede9e3; --accent: #b85c38; --note: #fdf8f5; --white: #fff;
     }
     body {
@@ -22,6 +22,9 @@
       align-items: center; justify-content: center;
       padding: 40px 24px; line-height: 1.7;
     }
+    .wordmark { font-family: var(--serif); font-weight: 400; font-size: 20px; letter-spacing: 0.005em; color: var(--ink); text-decoration: none; transition: color 0.18s; }
+    .wordmark em { color: var(--accent); font-style: italic; }
+    .wordmark:hover { color: #8a3e22; }
     .card {
       max-width: 480px; width: 100%;
       border-radius: 20px;
@@ -160,9 +163,7 @@
 </script>
 
   <div style="margin-top:24px;text-align:center;">
-    <a href="/" style="display:inline-flex;align-items:center;opacity:0.6;transition:opacity 0.18s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.6">
-      <img src="/knitfix_logo.png" alt="knitfix" width="32" height="32" style="font-size:0;color:transparent;">
-    </a>
+    <a href="/" class="wordmark" aria-label="knitfix · home">knit<em>fix</em></a>
   </div>
 </body>
 </html>
