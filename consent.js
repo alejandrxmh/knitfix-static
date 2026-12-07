@@ -31,11 +31,30 @@
   gtag("config", GA_ID);
   gtag("config", ADS_ID);
 
-  // conversion: deposit paid (stripe redirects to /success.html?ref=XXXX)
+  // conversion: deposit paid (stripe redirects to /success.html?ref=XXXX&session_id=cs_...).
+  // we ask the server whether this is a really paid, new deposit (not a balance payment,
+  // test payment or made-up url) and only then send the conversion, once per order.
   if (/\/success(\.html)?$/.test(location.pathname)) {
-    var ref = new URLSearchParams(location.search).get("ref");
-    if (ref) {
-      gtag("event", "conversion", { send_to: ADS_CONVERSION, transaction_id: ref });
+    var q = new URLSearchParams(location.search);
+    var ref = q.get("ref");
+    var sid = q.get("session_id");
+    var doneKey = "knitfix-conv-" + ref;
+    var already = false;
+    try { already = !!sessionStorage.getItem(doneKey); } catch (e) {}
+    if (ref && sid && !already) {
+      fetch("/api/verify-order?session_id=" + encodeURIComponent(sid))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.counts || d.ref !== ref) return;
+          try { sessionStorage.setItem(doneKey, "1"); } catch (e) {}
+          gtag("event", "conversion", {
+            send_to: ADS_CONVERSION,
+            transaction_id: ref,
+            value: d.value,
+            currency: d.currency
+          });
+        })
+        .catch(function () {});
     }
   }
 

@@ -40,6 +40,9 @@
     },
     "api/admin-update-email.js": {
       "maxDuration": 10
+    },
+    "api/verify-order.js": {
+      "maxDuration": 10
     }
   }
 }

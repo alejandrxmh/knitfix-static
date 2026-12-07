@@ -106,17 +106,17 @@
 <div class="card">
   <div class="card-top">
     <div class="eyebrow">knitfix · breiwerk reparatie atelier</div>
-    <h1>boeking bevestigd.</h1>
+    <h1 id="page-title">boeking bevestigd.</h1>
   </div>
 
   <div class="card-body">
     <div class="ref-box">
       <div class="ref-label">jouw referentiecode</div>
       <div class="ref-code" id="ref-code">…</div>
-      <p class="ref-note">Check je inbox: je bevestiging is onderweg. Doe een briefje met deze code bij je pakket.</p>
+      <p class="ref-note" id="ref-note">Check je inbox: je bevestiging is onderweg. Doe een briefje met deze code bij je pakket.</p>
     </div>
 
-    <ul class="steps">
+    <ul class="steps" id="steps">
       <li class="step">
         <span class="step-num">01</span>
         <span class="step-text"><strong>Binnen 48 uur je label</strong>: we mailen je een PostNL-verzendlabel. Verzending heen en terug is inbegrepen.</span>
@@ -140,7 +140,7 @@
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/>
         <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.118 1.528 5.847L.057 23.886a.5.5 0 0 0 .611.61l6.084-1.46A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.504-5.23-1.383l-.374-.218-3.873.93.958-3.801-.236-.385A9.946 9.946 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
       </svg>
-      stuur foto's via whatsapp
+      <span id="wa-text">stuur foto's via whatsapp</span>
     </a>
 
     <br/>
@@ -155,10 +155,24 @@
 <script>
   var params = new URLSearchParams(window.location.search);
   var ref    = params.get("ref");
+  var isFinal = params.get("final") === "1"; // balance payment after the treatment proposal
   if (ref) {
     document.getElementById("ref-code").textContent = ref;
     var waLink = document.getElementById("wa-link");
     waLink.href = "https://wa.me/31616120895?text=" + encodeURIComponent("Hi KnitFix! Ik heb zojuist een boeking gedaan (" + ref + ") en stuur hierbij de foto's van de schade.");
+  }
+  if (isFinal) {
+    document.title = "betaling ontvangen · knitfix";
+    document.getElementById("page-title").textContent = "betaling ontvangen.";
+    document.getElementById("ref-note").textContent = "Check je inbox: je betalingsbevestiging is onderweg.";
+    document.getElementById("steps").innerHTML =
+      '<li class="step"><span class="step-num">01</span><span class="step-text"><strong>We starten je reparatie</strong>: nu de betaling binnen is, gaan we aan de slag met je breiwerk.</span></li>' +
+      '<li class="step"><span class="step-num">02</span><span class="step-text"><strong>Zorgvuldig hersteld</strong>: elke reparatie bevat een wasbeurt met lanoline.</span></li>' +
+      '<li class="step"><span class="step-num">03</span><span class="step-text"><strong>Terug naar jou</strong>: zodra het klaar is sturen we je breiwerk met PostNL terug. Verzending is inbegrepen.</span></li>';
+    document.getElementById("wa-text").textContent = "heb je een vraag? app ons";
+    if (ref) {
+      document.getElementById("wa-link").href = "https://wa.me/31616120895?text=" + encodeURIComponent("Hi KnitFix! Ik heb zojuist de betaling gedaan voor mijn reparatie (" + ref + ").");
+    }
   }
 </script>
 

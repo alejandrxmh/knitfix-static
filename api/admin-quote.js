@@ -165,7 +165,7 @@ module.exports = async function handler(req, res) {
       city:               city || "",
       quote_price:        String(price),
     },
-    success_url: `${baseUrl}/success.html?ref=${ref}`,
+    success_url: `${baseUrl}/success.html?ref=${ref}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url:  `${baseUrl}/#book`,
   });
 
