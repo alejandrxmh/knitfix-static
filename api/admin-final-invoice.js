@@ -210,7 +210,7 @@ module.exports = async function handler(req, res) {
         is_final_payment: "true",
         ...(readyByFormatted ? { ready_by_formatted: readyByFormatted } : {}),
       },
-      success_url: `${baseUrl}/success.html?ref=${ref}`,
+      success_url: `${baseUrl}/success.html?ref=${ref}&final=1`,
       cancel_url:  `${baseUrl}/`,
     });
   } catch (err) {

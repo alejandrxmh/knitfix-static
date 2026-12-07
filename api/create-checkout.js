@@ -116,7 +116,7 @@ module.exports = async function handler(req, res) {
         postal_code:        postal_code,
         city:               city,
       },
-      success_url: `${baseUrl}/success.html?ref=${referenceCode}`,
+      success_url: `${baseUrl}/success.html?ref=${referenceCode}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${baseUrl}/#book`,
     });
 
