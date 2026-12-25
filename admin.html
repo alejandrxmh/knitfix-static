@@ -1290,6 +1290,8 @@ function renderCustomerInfo(o){
     <div class="detail-row"><span class="detail-label">Email</span><span class="detail-val editable" onclick="editEmail()" title="Click to edit">${escapeHtml(o.email)} &#9998;</span></div>
     ${o.phone?`<div class="detail-row"><span class="detail-label">Phone</span><span class="detail-val">${escapeHtml(o.phone)}</span></div>`:''}
     <div class="detail-row"><span class="detail-label">Return address</span><span class="detail-val">${escapeHtml(o.address)}</span></div>
+    ${o.heard_via?`<div class="detail-row"><span class="detail-label">Found us via</span><span class="detail-val">${escapeHtml(o.heard_via)}</span></div>`:''}
+    ${o.visit_source?`<div class="detail-row"><span class="detail-label">Came from</span><span class="detail-val">${escapeHtml(o.visit_source)}</span></div>`:''}
   `;
   document.getElementById('panel-customer').innerHTML = html;
 }
@@ -1751,6 +1753,8 @@ function exportOrdersCsv(){
     'Review sent',
     'Archived',
     'Return address',
+    'Found us via',
+    'Came from',
   ];
 
   const isoDate = ts => ts ? new Date(ts).toISOString().slice(0,10) : '';
@@ -1792,6 +1796,8 @@ function exportOrdersCsv(){
       o.review_sent ? 'yes' : 'no',
       o.archived ? 'yes' : 'no',
       o.address || '',
+      o.heard_via || '',
+      o.visit_source || '',
     ].map(esc).join(',');
   });
 

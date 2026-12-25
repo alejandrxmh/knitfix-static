@@ -31,6 +31,31 @@
   gtag("config", GA_ID);
   gtag("config", ADS_ID);
 
+  // where did this visit come from? shown with the order in the admin panel.
+  // only a short label ("google ads", "instagram.com"), never the click id itself.
+  // it is remembered between pages only after cookies are accepted.
+  var SRC_KEY = "knitfix-source";
+  function readSource() {
+    var q = new URLSearchParams(location.search);
+    if (q.get("gclid") || q.get("gbraid") || q.get("wbraid")) return "google ads";
+    if (q.get("utm_source")) return q.get("utm_source").slice(0, 60);
+    try {
+      var host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+      if (host && host !== location.hostname.replace(/^www\./, "") && !/(^|\.)stripe\.com$/.test(host)) return host.slice(0, 60);
+    } catch (e) {}
+    return "";
+  }
+  var source = readSource();
+  function rememberSource() {
+    if (!source) return;
+    try { sessionStorage.setItem(SRC_KEY, source); } catch (e) {}
+  }
+  if (saved === "granted") rememberSource();
+  window.knitfixSource = function () {
+    if (source) return source;
+    try { return sessionStorage.getItem(SRC_KEY) || ""; } catch (e) { return ""; }
+  };
+
   // conversion: deposit paid (stripe redirects to /success.html?ref=XXXX&session_id=cs_...).
   // we ask the server whether this is a really paid, new deposit (not a balance payment,
   // test payment or made-up url) and only then send the conversion, once per order.
@@ -60,6 +85,8 @@
 
   function setConsent(value) {
     try { localStorage.setItem(KEY, value); } catch (e) {}
+    if (value === "granted") rememberSource();
+    else { try { sessionStorage.removeItem(SRC_KEY); } catch (e) {} }
     gtag("consent", "update", {
       ad_storage: value,
       ad_user_data: value,

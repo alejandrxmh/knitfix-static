@@ -33,6 +33,7 @@ function generateRef() {
    admin panel and emails keep working unchanged. */
 const MAX_ITEMS = 8;
 const clip = (v, n) => String(v || "").substring(0, n);
+const plain = (v) => clip(String(v || "").replace(/[^\w .-]/g, ""), 60);
 
 function readItems(body) {
   if (Array.isArray(body.items)) {
@@ -115,6 +116,8 @@ module.exports = async function handler(req, res) {
         house_number:       house_number,
         postal_code:        postal_code,
         city:               city,
+        heard_via:          plain(body.heard_via),     // what the customer says
+        visit_source:       plain(body.visit_source),  // what the browser says
       },
       success_url: `${baseUrl}/success.html?ref=${referenceCode}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${baseUrl}/#book`,
