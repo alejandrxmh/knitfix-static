@@ -169,6 +169,8 @@ module.exports = async function handler(req, res) {
       damage:      s.metadata.damage_type,
       description: s.metadata.damage_description || "",
       style:       s.metadata.repair_preference,
+      heard_via:    s.metadata.heard_via || "",
+      visit_source: s.metadata.visit_source || "",
       address:     `${s.metadata.street} ${s.metadata.house_number}, ${s.metadata.postal_code} ${s.metadata.city}`,
       amount:      (s.amount_total / 100).toFixed(2),
       date:        new Date(s.created * 1000).toLocaleDateString("nl-NL", { day: "numeric", month: "short" }),

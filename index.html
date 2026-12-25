@@ -533,6 +533,18 @@
             <input class="form-input" type="text" name="city" autocomplete="address-level2" />
           </div>
         </div>
+        <div class="form-group">
+          <label class="form-label t" for="heard_via" data-en="how did you find us? (optional)" data-nl="hoe heb je ons gevonden? (optioneel)">hoe heb je ons gevonden? (optioneel)</label>
+          <select class="form-select" id="heard_via" name="heard_via">
+            <option value="" class="t" data-en="choose…" data-nl="kies…">kies…</option>
+            <option value="google" class="t" data-en="google" data-nl="google">google</option>
+            <option value="instagram" class="t" data-en="instagram" data-nl="instagram">instagram</option>
+            <option value="friend or family" class="t" data-en="friend or family" data-nl="vrienden of familie">vrienden of familie</option>
+            <option value="returning customer" class="t" data-en="i&rsquo;ve been here before" data-nl="ik was al klant">ik was al klant</option>
+            <option value="chatgpt or other ai" class="t" data-en="chatgpt or other ai" data-nl="chatgpt of andere ai">chatgpt of andere ai</option>
+            <option value="other" class="t" data-en="somewhere else" data-nl="ergens anders">ergens anders</option>
+          </select>
+        </div>
         <div class="form-actions">
           <button type="button" class="btn-back t" data-en="← back" data-nl="← terug">← terug</button>
           <button type="button" class="btn-next t" data-en="review →" data-nl="overzicht →">overzicht →</button>
@@ -744,6 +756,7 @@
       var data = {};
       form.querySelectorAll("[name]").forEach(function (el) { if (el.type === "radio") { if (el.checked) data[el.name] = el.value; } else data[el.name] = el.value.trim(); });
       data.items = readItems();
+      data.visit_source = window.knitfixSource ? window.knitfixSource() : "";
       return data;
     }
     function validateStep1() {
